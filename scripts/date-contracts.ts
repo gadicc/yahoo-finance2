@@ -1,6 +1,6 @@
 // Shared by ordinary schema generation and the trusted schema-repair verifier.
 // Inspect candidate text only; never import or execute candidate source.
-import { dirname, join, normalize, relative, resolve } from "@std/path";
+import { dirname, join, normalize, relative, resolve } from "node:path";
 import { ts } from "ts-json-schema-generator";
 
 export interface DateContractException {
@@ -160,7 +160,7 @@ export function assertDateContracts(
   text: string,
   exceptions: readonly DateContractException[] = dateContractExceptions,
 ): void {
-  const fileName = relative(Deno.cwd(), resolve(file)).replaceAll("\\", "/");
+  const fileName = relative(process.cwd(), resolve(file)).replaceAll("\\", "/");
   const source = ts.createSourceFile(
     fileName,
     text,

@@ -1,4 +1,5 @@
-import { expect } from "@std/expect";
+import { test } from "../tests/helpers/runner.ts";
+import { expect } from "../tests/helpers/assertions.ts";
 import {
   assertDateContracts,
   type DateContractException,
@@ -8,7 +9,7 @@ const file = "src/modules/example.ts";
 const result = (type: string, name = "eventDate") =>
   `export interface Result { ${name}?: ${type}; }`;
 
-Deno.test("date contracts accept dates, aliases, arrays and observed absence", () => {
+test("date contracts accept dates, aliases, arrays and observed absence", () => {
   for (
     const type of [
       "Date",
@@ -37,7 +38,7 @@ Deno.test("date contracts accept dates, aliases, arrays and observed absence", (
   ).not.toThrow();
 });
 
-Deno.test("date contracts reject raw, broad, mixed and unresolved date types", () => {
+test("date contracts reject raw, broad, mixed and unresolved date types", () => {
   for (
     const type of [
       "string",
@@ -89,7 +90,7 @@ Deno.test("date contracts reject raw, broad, mixed and unresolved date types", (
   ).toThrow();
 });
 
-Deno.test("date contracts inspect quoted, nested, and type-alias properties", () => {
+test("date contracts inspect quoted, nested, and type-alias properties", () => {
   for (
     const source of [
       result("string", '"newListingDate"'),
@@ -116,7 +117,7 @@ const exception: DateContractException = {
   reason: "A quarter label in this synthetic test.",
 };
 
-Deno.test("date exceptions are exact, frozen, and must not go stale", () => {
+test("date exceptions are exact, frozen, and must not go stale", () => {
   expect(() => assertDateContracts(file, result("string"), [exception])).not
     .toThrow();
   for (const type of ["number", "Date", "string | null"]) {
@@ -139,7 +140,7 @@ Deno.test("date exceptions are exact, frozen, and must not go stale", () => {
     .toThrow(/Duplicate date exception/);
 });
 
-Deno.test("temporary exceptions also freeze related timestamp and inverse-count debt", () => {
+test("temporary exceptions also freeze related timestamp and inverse-count debt", () => {
   for (
     const [member, type, targetType] of [
       ["lastUpdated", "number", "DateInMs"],
@@ -162,7 +163,7 @@ Deno.test("temporary exceptions also freeze related timestamp and inverse-count 
   }
 });
 
-Deno.test("candidate comments cannot grant exceptions", () => {
+test("candidate comments cannot grant exceptions", () => {
   expect(() =>
     assertDateContracts(
       file,
