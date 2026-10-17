@@ -32,7 +32,7 @@ Replay remains offline; fixture capture requires its explicit operational flow.
 | 012  | Preserve and enforce consumer date contracts                    | P1       | M      | —                      | IN PROGRESS (checker/guidance implemented; migration tracked in #1040 for v5) |
 | 012  | Offline Deno/Bun/Vitest/node:test migration experiments          | P1       | L      | —                      | DONE |
 | 013  | Resolve adversarial Bun migration follow-up                    | P1       | M/L    | 012                    | DONE |
-| 014  | Reconcile Bun coverage before merge                           | P1       | M      | 013                    | IN PROGRESS |
+| 014  | Reconcile Bun coverage before merge                           | P1       | M      | 013                    | DONE        |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) |
 REJECTED (with one-line rationale).
