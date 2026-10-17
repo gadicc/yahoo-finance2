@@ -62,7 +62,7 @@ permissions:
 jobs:
   branch-policy:
     name: Validate recache branch
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: read
@@ -77,7 +77,7 @@ jobs:
     needs: branch-policy
     if: ${{ !inputs.repair_only }}
     name: Re-cache Yahoo fixtures
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
       issues: write
@@ -531,7 +531,7 @@ jobs:
     # repair_only intentionally skips recache; override the implicit success()
     # check across ancestors, while still requiring a successful proposal job.
     if: ${{ !cancelled() && needs.repair.result == 'success' && needs.repair.outputs.proposal != '' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read
@@ -566,7 +566,7 @@ jobs:
     name: Open draft schema repair PR
     needs: [repair, verify-repair]
     if: ${{ !cancelled() && needs.repair.result == 'success' && needs.verify-repair.result == 'success' && needs.verify-repair.outputs.ready == 'true' && !inputs.dry_run }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write
