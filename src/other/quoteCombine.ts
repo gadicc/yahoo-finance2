@@ -23,6 +23,8 @@
  * ### Notes:
  * - Each `quoteCombine()` call receives the result for only the symbol it asked for.
  *
+ * - Batching is scoped to each `YahooFinance` instance. Calls made through different instances are not combined, even when they request the same symbols and quote options.
+ *
  * - Query options (i.e. `fields`, above) and the shape of the return result are identical to that of quote().
  *
  * - If you call `quoteCombine()` multiple times with different {@linkcode QuoteOptions}, `quote()` will be called separately for each unique set of queryOptions and its associated set of symbols.
@@ -31,7 +33,7 @@
  *
  * - You can override the defaults with `const yahooFinance = new YahooFinance({
  *     quoteCombine: QuoteCombineOptions
- *   })`, see {@linkcode QuoteCombineOptions} for more details.
+ *   })`, see {@linkcode QuoteCombineOptions} for more details. These batching options apply to the instance and are not passed as per-call quote options.
  *
  * @module quoteCombine
  */
