@@ -12,21 +12,21 @@
     "status": 200,
     "statusText": "OK",
     "headers": {
-      "age": "1",
+      "age": "0",
       "cache-control": "public, max-age=10, stale-while-revalidate=20",
-      "content-length": "1486",
+      "content-length": "1495",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 03 Oct 2026 08:18:25 GMT",
+      "date": "Thu, 10 Dec 2026 18:57:48 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-bf1.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "2",
+      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "5",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "1arpi5llc1eii"
+      "y-rid": "66kpj9tlhlthc"
     },
     "bodyJson": {
       "chart": {
@@ -36,23 +36,24 @@
               "currency": "USD",
               "symbol": "EURUSD=X",
               "exchangeName": "CCY",
+              "isCMEFuture": false,
               "fullExchangeName": "CCY",
               "instrumentType": "CURRENCY",
               "firstTradeDate": 1070236800,
-              "regularMarketTime": 1790976545,
+              "regularMarketTime": 1796929029,
               "hasPrePostMarketData": false,
-              "gmtoffset": 3600,
-              "timezone": "BST",
+              "gmtoffset": 0,
+              "timezone": "GMT",
               "exchangeTimezoneName": "Europe/London",
-              "regularMarketPrice": 1.1257,
-              "regularMarketChangePercent": 0.1126,
-              "fulldayPrice": 1.1257,
-              "fulldayChange": 0.0013,
-              "fulldayChangePercent": 0.1126,
+              "regularMarketPrice": 1.0789,
+              "regularMarketChangePercent": -0.9818,
+              "fulldayPrice": 1.0789,
+              "fulldayChange": -0.0107,
+              "fulldayChangePercent": -0.9818,
               "fiftyTwoWeekHigh": 1.2024,
-              "fiftyTwoWeekLow": 1.1219,
-              "regularMarketDayHigh": 1.1288,
-              "regularMarketDayLow": 1.1225,
+              "fiftyTwoWeekLow": 1.0785,
+              "regularMarketDayHigh": 1.09,
+              "regularMarketDayLow": 1.0785,
               "regularMarketVolume": 0,
               "longName": "EUR/USD",
               "shortName": "EUR/USD",
@@ -60,22 +61,22 @@
               "priceHint": 4,
               "currentTradingPeriod": {
                 "pre": {
-                  "timezone": "BST",
-                  "end": 1790895600,
-                  "start": 1790895600,
-                  "gmtoffset": 3600
+                  "timezone": "GMT",
+                  "start": 1796860800,
+                  "end": 1796860800,
+                  "gmtoffset": 0
                 },
                 "regular": {
-                  "timezone": "BST",
-                  "end": 1790981940,
-                  "start": 1790895600,
-                  "gmtoffset": 3600
+                  "timezone": "GMT",
+                  "start": 1796860800,
+                  "end": 1796947140,
+                  "gmtoffset": 0
                 },
                 "post": {
-                  "timezone": "BST",
-                  "end": 1790981940,
-                  "start": 1790981940,
-                  "gmtoffset": 3600
+                  "timezone": "GMT",
+                  "start": 1796947140,
+                  "end": 1796947140,
+                  "gmtoffset": 0
                 }
               },
               "dataGranularity": "1d",
@@ -102,16 +103,6 @@
             "indicators": {
               "quote": [
                 {
-                  "close": [
-                    1.1220825910568237,
-                    1.1220825910568237,
-                    1.1171437501907349
-                  ],
-                  "low": [
-                    1.115946888923645,
-                    1.1166820526123047,
-                    1.112569808959961
-                  ],
                   "high": [
                     1.1228384971618652,
                     1.12271249294281,
@@ -122,10 +113,20 @@
                     1.1218937635421753,
                     1.1170812845230103
                   ],
+                  "close": [
+                    1.1220825910568237,
+                    1.1220825910568237,
+                    1.1171437501907349
+                  ],
                   "volume": [
                     0,
                     0,
                     0
+                  ],
+                  "low": [
+                    1.115946888923645,
+                    1.1166820526123047,
+                    1.112569808959961
                   ]
                 }
               ],

@@ -14,19 +14,19 @@
     "headers": {
       "age": "0",
       "cache-control": "public, max-age=10, stale-while-revalidate=20",
-      "content-length": "1291",
+      "content-length": "1319",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 03 Oct 2026 08:18:11 GMT",
+      "date": "Thu, 10 Dec 2026 18:57:06 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-bf1.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "33",
+      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "30",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "2hn6bltlc1ei3"
+      "y-rid": "1niup09lhltg2"
     },
     "bodyJson": {
       "chart": {
@@ -36,46 +36,47 @@
               "currency": "USD",
               "symbol": "AAPL",
               "exchangeName": "NMS",
+              "isCMEFuture": false,
               "fullExchangeName": "NasdaqGS",
               "instrumentType": "EQUITY",
               "firstTradeDate": 345479400,
-              "regularMarketTime": 1790971201,
+              "regularMarketTime": 1796929025,
               "hasPrePostMarketData": true,
-              "gmtoffset": -14400,
-              "timezone": "EDT",
+              "gmtoffset": -18000,
+              "timezone": "EST",
               "exchangeTimezoneName": "America/New_York",
-              "regularMarketPrice": 333.69,
-              "regularMarketChangePercent": 1.02,
-              "fulldayPrice": 333.54,
-              "fulldayChange": 3.37,
-              "fulldayChangePercent": 1.02,
-              "fiftyTwoWeekHigh": 345.34,
+              "regularMarketPrice": 343.025,
+              "regularMarketChangePercent": -2.624,
+              "fulldayPrice": 343.025,
+              "fulldayChange": -9.245,
+              "fulldayChangePercent": -2.624,
+              "fiftyTwoWeekHigh": 360.83,
               "fiftyTwoWeekLow": 243.42,
-              "regularMarketDayHigh": 334.54,
-              "regularMarketDayLow": 330.61,
-              "regularMarketVolume": 31878433,
+              "regularMarketDayHigh": 351.78,
+              "regularMarketDayLow": 342.15,
+              "regularMarketVolume": 17061785,
               "longName": "Apple Inc.",
               "shortName": "Apple Inc.",
               "chartPreviousClose": 73.412,
               "priceHint": 2,
               "currentTradingPeriod": {
                 "pre": {
-                  "timezone": "EDT",
-                  "end": 1790947800,
-                  "start": 1790928000,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "start": 1796893200,
+                  "end": 1796913000,
+                  "gmtoffset": -18000
                 },
                 "regular": {
-                  "timezone": "EDT",
-                  "end": 1790971200,
-                  "start": 1790947800,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "start": 1796913000,
+                  "end": 1796936400,
+                  "gmtoffset": -18000
                 },
                 "post": {
-                  "timezone": "EDT",
-                  "end": 1790985600,
-                  "start": 1790971200,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "start": 1796936400,
+                  "end": 1796950800,
+                  "gmtoffset": -18000
                 }
               },
               "dataGranularity": "1d",
@@ -100,17 +101,17 @@
             "indicators": {
               "quote": [
                 {
-                  "close": [
-                    75.0875015258789
-                  ],
-                  "volume": [
-                    135480400
-                  ],
                   "high": [
                     75.1500015258789
                   ],
                   "low": [
                     73.79750061035156
+                  ],
+                  "close": [
+                    75.0875015258789
+                  ],
+                  "volume": [
+                    135480400
                   ],
                   "open": [
                     74.05999755859375
@@ -120,7 +121,7 @@
               "adjclose": [
                 {
                   "adjclose": [
-                    72.27152252197266
+                    72.21666717529297
                   ]
                 }
               ]

@@ -12,21 +12,21 @@
     "status": 200,
     "statusText": "OK",
     "headers": {
-      "age": "1",
+      "age": "0",
       "cache-control": "public, max-age=10, stale-while-revalidate=20",
-      "content-length": "1292",
+      "content-length": "1317",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 03 Oct 2026 08:18:12 GMT",
+      "date": "Thu, 10 Dec 2026 18:57:12 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-bf1.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "3",
+      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "8",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "08vu869lc1ei5"
+      "y-rid": "6fug6u5lhltg8"
     },
     "bodyJson": {
       "chart": {
@@ -36,46 +36,47 @@
               "currency": "USD",
               "symbol": "AMZN",
               "exchangeName": "NMS",
+              "isCMEFuture": false,
               "fullExchangeName": "NasdaqGS",
               "instrumentType": "EQUITY",
               "firstTradeDate": 863703000,
-              "regularMarketTime": 1790971201,
+              "regularMarketTime": 1796929032,
               "hasPrePostMarketData": true,
-              "gmtoffset": -14400,
-              "timezone": "EDT",
+              "gmtoffset": -18000,
+              "timezone": "EST",
               "exchangeTimezoneName": "America/New_York",
-              "regularMarketPrice": 251.52,
-              "regularMarketChangePercent": 1.325,
-              "fulldayPrice": 251.37,
-              "fulldayChange": 3.29,
-              "fulldayChangePercent": 1.325,
+              "regularMarketPrice": 249.995,
+              "regularMarketChangePercent": -2.933,
+              "fulldayPrice": 249.995,
+              "fulldayChange": -7.555,
+              "fulldayChangePercent": -2.933,
               "fiftyTwoWeekHigh": 287.2,
               "fiftyTwoWeekLow": 196,
-              "regularMarketDayHigh": 253.558,
-              "regularMarketDayLow": 250.02,
-              "regularMarketVolume": 33047205,
+              "regularMarketDayHigh": 258.53,
+              "regularMarketDayLow": 249.43,
+              "regularMarketVolume": 17361343,
               "longName": "Amazon.com, Inc.",
               "shortName": "Amazon.com, Inc.",
               "chartPreviousClose": 92.392,
               "priceHint": 2,
               "currentTradingPeriod": {
                 "pre": {
-                  "timezone": "EDT",
-                  "end": 1790947800,
-                  "start": 1790928000,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "end": 1796913000,
+                  "start": 1796893200,
+                  "gmtoffset": -18000
                 },
                 "regular": {
-                  "timezone": "EDT",
-                  "end": 1790971200,
-                  "start": 1790947800,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "end": 1796936400,
+                  "start": 1796913000,
+                  "gmtoffset": -18000
                 },
                 "post": {
-                  "timezone": "EDT",
-                  "end": 1790985600,
-                  "start": 1790971200,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "end": 1796950800,
+                  "start": 1796936400,
+                  "gmtoffset": -18000
                 }
               },
               "dataGranularity": "1d",
@@ -100,20 +101,20 @@
             "indicators": {
               "quote": [
                 {
-                  "open": [
-                    93.75
+                  "close": [
+                    94.90049743652344
                   ],
                   "high": [
                     94.90049743652344
+                  ],
+                  "open": [
+                    93.75
                   ],
                   "volume": [
                     80580000
                   ],
                   "low": [
                     93.2074966430664
-                  ],
-                  "close": [
-                    94.90049743652344
                   ]
                 }
               ],

@@ -14,19 +14,19 @@
     "headers": {
       "age": "0",
       "cache-control": "public, max-age=10, stale-while-revalidate=20",
-      "content-length": "1505",
+      "content-length": "1521",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 03 Oct 2026 08:17:19 GMT",
+      "date": "Thu, 10 Dec 2026 18:54:42 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-bf1.finance-k8s:4080/*",
+      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-use1.finance-k8s:4080/*",
       "x-envoy-upstream-service-time": "4",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "361ff9dlc1egf"
+      "y-rid": "5cvhd89lhltbi"
     },
     "bodyJson": {
       "chart": {
@@ -36,24 +36,25 @@
               "currency": "USD",
               "symbol": "BTC-USD",
               "exchangeName": "CCC",
+              "isCMEFuture": false,
               "fullExchangeName": "CCC",
               "instrumentType": "CRYPTOCURRENCY",
               "firstTradeDate": 1410912000,
-              "regularMarketTime": 1791015434,
+              "regularMarketTime": 1796928879,
               "hasPrePostMarketData": false,
               "gmtoffset": 0,
               "timezone": "UTC",
               "exchangeTimezoneName": "UTC",
-              "regularMarketPrice": 84613.16,
-              "regularMarketChangePercent": -1.881,
-              "fulldayPrice": 84613.16,
-              "fulldayChange": -1622.492,
-              "fulldayChangePercent": -1.881,
-              "fiftyTwoWeekHigh": 126198.07,
-              "fiftyTwoWeekLow": 57747.766,
-              "regularMarketDayHigh": 84713.72,
-              "regularMarketDayLow": 84434.45,
-              "regularMarketVolume": 35846152192,
+              "regularMarketPrice": 47380.44,
+              "regularMarketChangePercent": -6.938,
+              "fulldayPrice": 47380.44,
+              "fulldayChange": -3532.16,
+              "fulldayChangePercent": -6.938,
+              "fiftyTwoWeekHigh": 97860.6,
+              "fiftyTwoWeekLow": 40863.93,
+              "regularMarketDayHigh": 50426.25,
+              "regularMarketDayLow": 47209.37,
+              "regularMarketVolume": 35865518080,
               "longName": "Bitcoin USD",
               "shortName": "Bitcoin USD",
               "chartPreviousClose": 7200.174,
@@ -61,20 +62,20 @@
               "currentTradingPeriod": {
                 "pre": {
                   "timezone": "UTC",
-                  "end": 1790985600,
-                  "start": 1790985600,
+                  "end": 1796860800,
+                  "start": 1796860800,
                   "gmtoffset": 0
                 },
                 "regular": {
                   "timezone": "UTC",
-                  "end": 1791071940,
-                  "start": 1790985600,
+                  "end": 1796947140,
+                  "start": 1796860800,
                   "gmtoffset": 0
                 },
                 "post": {
                   "timezone": "UTC",
-                  "end": 1791071940,
-                  "start": 1791071940,
+                  "end": 1796947140,
+                  "start": 1796947140,
                   "gmtoffset": 0
                 }
               },
@@ -107,25 +108,25 @@
                     20802083465,
                     28111481032
                   ],
-                  "low": [
-                    7174.9443359375,
-                    6935.27001953125,
-                    6914.99609375
-                  ],
                   "open": [
                     7194.89208984375,
                     7202.55126953125,
                     6984.4287109375
                   ],
-                  "high": [
-                    7254.33056640625,
-                    7212.1552734375,
-                    7413.71533203125
+                  "low": [
+                    7174.9443359375,
+                    6935.27001953125,
+                    6914.99609375
                   ],
                   "close": [
                     7200.17431640625,
                     6985.47021484375,
                     7344.88427734375
+                  ],
+                  "high": [
+                    7254.33056640625,
+                    7212.1552734375,
+                    7413.71533203125
                   ]
                 }
               ],

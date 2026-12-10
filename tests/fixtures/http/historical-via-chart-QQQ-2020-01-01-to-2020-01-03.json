@@ -12,21 +12,21 @@
     "status": 200,
     "statusText": "OK",
     "headers": {
-      "age": "1",
+      "age": "0",
       "cache-control": "public, max-age=10, stale-while-revalidate=20",
-      "content-length": "1319",
+      "content-length": "1341",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 03 Oct 2026 08:18:19 GMT",
+      "date": "Thu, 10 Dec 2026 18:57:30 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-chart-api--mtls-baseline-production-bf1.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "24",
+      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "22",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "04od32tlc1eic"
+      "y-rid": "08leog1lhltgq"
     },
     "bodyJson": {
       "chart": {
@@ -36,46 +36,47 @@
               "currency": "USD",
               "symbol": "QQQ",
               "exchangeName": "NGM",
+              "isCMEFuture": false,
               "fullExchangeName": "NasdaqGM",
               "instrumentType": "ETF",
               "firstTradeDate": 921076200,
-              "regularMarketTime": 1790971200,
+              "regularMarketTime": 1796929048,
               "hasPrePostMarketData": true,
-              "gmtoffset": -14400,
-              "timezone": "EDT",
+              "gmtoffset": -18000,
+              "timezone": "EST",
               "exchangeTimezoneName": "America/New_York",
-              "regularMarketPrice": 749.58,
-              "regularMarketChangePercent": 1.017,
-              "fulldayPrice": 749.56,
-              "fulldayChange": 7.55,
-              "fulldayChangePercent": 1.017,
-              "fiftyTwoWeekHigh": 754.53,
+              "regularMarketPrice": 634.97,
+              "regularMarketChangePercent": -2.864,
+              "fulldayPrice": 634.97,
+              "fulldayChange": -18.72,
+              "fulldayChangePercent": -2.864,
+              "fiftyTwoWeekHigh": 762.86,
               "fiftyTwoWeekLow": 555.6,
-              "regularMarketDayHigh": 754.53,
-              "regularMarketDayLow": 747.535,
-              "regularMarketVolume": 34175024,
+              "regularMarketDayHigh": 657.43,
+              "regularMarketDayLow": 633.74,
+              "regularMarketVolume": 36443854,
               "longName": "Invesco QQQ Trust",
               "shortName": "Invesco QQQ Trust, Series 1",
               "chartPreviousClose": 212.61,
               "priceHint": 2,
               "currentTradingPeriod": {
                 "pre": {
-                  "timezone": "EDT",
-                  "start": 1790928000,
-                  "end": 1790947800,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "start": 1796893200,
+                  "end": 1796913000,
+                  "gmtoffset": -18000
                 },
                 "regular": {
-                  "timezone": "EDT",
-                  "start": 1790947800,
-                  "end": 1790971200,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "start": 1796913000,
+                  "end": 1796936400,
+                  "gmtoffset": -18000
                 },
                 "post": {
-                  "timezone": "EDT",
-                  "start": 1790971200,
-                  "end": 1790985600,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "start": 1796936400,
+                  "end": 1796950800,
+                  "gmtoffset": -18000
                 }
               },
               "dataGranularity": "1d",
@@ -100,17 +101,17 @@
             "indicators": {
               "quote": [
                 {
-                  "open": [
-                    214.39999389648438
+                  "volume": [
+                    30969400
                   ],
                   "low": [
                     213.97999572753906
                   ],
-                  "volume": [
-                    30969400
-                  ],
                   "high": [
                     216.16000366210938
+                  ],
+                  "open": [
+                    214.39999389648438
                   ],
                   "close": [
                     216.16000366210938
@@ -120,7 +121,7 @@
               "adjclose": [
                 {
                   "adjclose": [
-                    207.87228393554688
+                    207.8722381591797
                   ]
                 }
               ]

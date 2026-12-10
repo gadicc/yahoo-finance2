@@ -12,21 +12,21 @@
     "status": 200,
     "statusText": "OK",
     "headers": {
-      "age": "1",
+      "age": "0",
       "cache-control": "public, max-age=10, stale-while-revalidate=20",
-      "content-length": "1246",
+      "content-length": "1252",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 03 Oct 2026 08:18:17 GMT",
+      "date": "Thu, 10 Dec 2026 18:57:24 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-bf1.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "3",
+      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "5",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "34at5jllc1eia"
+      "y-rid": "1240v35lhltgk"
     },
     "bodyJson": {
       "chart": {
@@ -36,46 +36,47 @@
               "currency": "GBp",
               "symbol": "OCDO.L",
               "exchangeName": "LSE",
+              "isCMEFuture": false,
               "fullExchangeName": "LSE",
               "instrumentType": "EQUITY",
               "firstTradeDate": 1279695600,
-              "regularMarketTime": 1790955319,
+              "regularMarketTime": 1796920886,
               "hasPrePostMarketData": false,
-              "gmtoffset": 3600,
-              "timezone": "BST",
+              "gmtoffset": 0,
+              "timezone": "GMT",
               "exchangeTimezoneName": "Europe/London",
-              "regularMarketPrice": 260.4,
-              "regularMarketChangePercent": 0.774,
-              "fulldayPrice": 260.4,
+              "regularMarketPrice": 296,
+              "regularMarketChangePercent": 0.68,
+              "fulldayPrice": 296,
               "fulldayChange": 2,
-              "fulldayChangePercent": 0.774,
-              "fiftyTwoWeekHigh": 299.3,
+              "fulldayChangePercent": 0.68,
+              "fiftyTwoWeekHigh": 361.6,
               "fiftyTwoWeekLow": 140.3,
-              "regularMarketDayHigh": 268.5,
-              "regularMarketDayLow": 259.2,
-              "regularMarketVolume": 3585488,
+              "regularMarketDayHigh": 322.2,
+              "regularMarketDayLow": 291.2,
+              "regularMarketVolume": 3271582,
               "longName": "Ocado Group plc",
               "shortName": "OCADO GROUP PLC ORD 2P",
               "chartPreviousClose": 1279,
               "priceHint": 2,
               "currentTradingPeriod": {
                 "pre": {
-                  "timezone": "BST",
-                  "end": 1790924400,
-                  "start": 1790921700,
-                  "gmtoffset": 3600
+                  "timezone": "GMT",
+                  "end": 1796889600,
+                  "start": 1796886900,
+                  "gmtoffset": 0
                 },
                 "regular": {
-                  "timezone": "BST",
-                  "end": 1790955000,
-                  "start": 1790924400,
-                  "gmtoffset": 3600
+                  "timezone": "GMT",
+                  "end": 1796920200,
+                  "start": 1796889600,
+                  "gmtoffset": 0
                 },
                 "post": {
-                  "timezone": "BST",
-                  "end": 1790957700,
-                  "start": 1790955000,
-                  "gmtoffset": 3600
+                  "timezone": "GMT",
+                  "end": 1796922900,
+                  "start": 1796920200,
+                  "gmtoffset": 0
                 }
               },
               "dataGranularity": "1d",
@@ -103,17 +104,17 @@
                   "high": [
                     1286.5699462890625
                   ],
-                  "close": [
-                    1259.5
+                  "open": [
+                    1279.5
                   ],
                   "low": [
                     1258
                   ],
+                  "close": [
+                    1259.5
+                  ],
                   "volume": [
                     728520
-                  ],
-                  "open": [
-                    1279.5
                   ]
                 }
               ],

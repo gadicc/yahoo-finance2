@@ -12,21 +12,21 @@
     "status": 200,
     "statusText": "OK",
     "headers": {
-      "age": "1",
+      "age": "0",
       "cache-control": "public, max-age=10, stale-while-revalidate=20",
-      "content-length": "1205",
+      "content-length": "1225",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 03 Oct 2026 08:18:20 GMT",
+      "date": "Thu, 10 Dec 2026 18:57:33 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-bf1.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "13",
+      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "16",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "01t50thlc1eid"
+      "y-rid": "4u6mlc5lhltgt"
     },
     "bodyJson": {
       "chart": {
@@ -36,20 +36,21 @@
               "currency": "CAD",
               "symbol": "0P000071W8.TO",
               "exchangeName": "TOR",
+              "isCMEFuture": false,
               "fullExchangeName": "Toronto",
               "instrumentType": "MUTUALFUND",
               "firstTradeDate": 1514903400,
-              "regularMarketTime": 1790971200,
+              "regularMarketTime": 1796763600,
               "hasPrePostMarketData": false,
-              "gmtoffset": -14400,
-              "timezone": "EDT",
+              "gmtoffset": -18000,
+              "timezone": "EST",
               "exchangeTimezoneName": "America/Toronto",
-              "regularMarketPrice": 195.29,
-              "regularMarketChangePercent": 0.956,
-              "fulldayPrice": 195.29,
-              "fulldayChange": 1.85,
-              "fulldayChangePercent": 0.956,
-              "fiftyTwoWeekHigh": 194.26,
+              "regularMarketPrice": 183.58,
+              "regularMarketChangePercent": 0.531,
+              "fulldayPrice": 183.58,
+              "fulldayChange": 0.97,
+              "fulldayChangePercent": 0.531,
+              "fiftyTwoWeekHigh": 197.75,
               "fiftyTwoWeekLow": 155.77,
               "longName": "TD US Index e",
               "shortName": "0P000071W8.TO",
@@ -57,22 +58,22 @@
               "priceHint": 2,
               "currentTradingPeriod": {
                 "pre": {
-                  "timezone": "EDT",
-                  "start": 1790942400,
-                  "end": 1790947800,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "start": 1796907600,
+                  "end": 1796913000,
+                  "gmtoffset": -18000
                 },
                 "regular": {
-                  "timezone": "EDT",
-                  "start": 1790947800,
-                  "end": 1790971200,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "start": 1796913000,
+                  "end": 1796936400,
+                  "gmtoffset": -18000
                 },
                 "post": {
-                  "timezone": "EDT",
-                  "start": 1790971200,
-                  "end": 1790974800,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "start": 1796936400,
+                  "end": 1796940000,
+                  "gmtoffset": -18000
                 }
               },
               "dataGranularity": "1d",
@@ -95,27 +96,27 @@
             "indicators": {
               "quote": [
                 {
+                  "low": [
+                    73.72000122070312
+                  ],
                   "close": [
                     73.72000122070312
                   ],
-                  "low": [
-                    73.72000122070312
+                  "volume": [
+                    0
                   ],
                   "open": [
                     73.72000122070312
                   ],
                   "high": [
                     73.72000122070312
-                  ],
-                  "volume": [
-                    0
                   ]
                 }
               ],
               "adjclose": [
                 {
                   "adjclose": [
-                    69.64035034179688
+                    69.64034271240234
                   ]
                 }
               ]

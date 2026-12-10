@@ -12,21 +12,21 @@
     "status": 200,
     "statusText": "OK",
     "headers": {
-      "age": "1",
+      "age": "0",
       "cache-control": "public, max-age=10, stale-while-revalidate=20",
-      "content-length": "1296",
+      "content-length": "1319",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 03 Oct 2026 08:18:23 GMT",
+      "date": "Thu, 10 Dec 2026 18:57:42 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-bf1.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "26",
+      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "17",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "0p7gi79lc1eig"
+      "y-rid": "74eo45tlhlth6"
     },
     "bodyJson": {
       "chart": {
@@ -36,46 +36,47 @@
               "currency": "USD",
               "symbol": "EPAC",
               "exchangeName": "NYQ",
+              "isCMEFuture": false,
               "fullExchangeName": "NYSE",
               "instrumentType": "EQUITY",
               "firstTradeDate": 964445400,
-              "regularMarketTime": 1790971203,
+              "regularMarketTime": 1796928868,
               "hasPrePostMarketData": true,
-              "gmtoffset": -14400,
-              "timezone": "EDT",
+              "gmtoffset": -18000,
+              "timezone": "EST",
               "exchangeTimezoneName": "America/New_York",
-              "regularMarketPrice": 35.64,
-              "regularMarketChangePercent": 1.916,
-              "fulldayPrice": 35.64,
-              "fulldayChange": 0.67,
-              "fulldayChangePercent": 1.916,
-              "fiftyTwoWeekHigh": 45,
+              "regularMarketPrice": 35.675,
+              "regularMarketChangePercent": -5.246,
+              "fulldayPrice": 35.675,
+              "fulldayChange": -1.975,
+              "fulldayChangePercent": -5.246,
+              "fiftyTwoWeekHigh": 43.97,
               "fiftyTwoWeekLow": 32.35,
-              "regularMarketDayHigh": 35.925,
-              "regularMarketDayLow": 35.1,
-              "regularMarketVolume": 344385,
+              "regularMarketDayHigh": 37.38,
+              "regularMarketDayLow": 35.56,
+              "regularMarketVolume": 125826,
               "longName": "Enerpac Tool Group Corp.",
               "shortName": "Enerpac Tool Group Corp.",
               "chartPreviousClose": 26.03,
               "priceHint": 2,
               "currentTradingPeriod": {
                 "pre": {
-                  "timezone": "EDT",
-                  "end": 1790947800,
-                  "start": 1790928000,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "start": 1796893200,
+                  "end": 1796913000,
+                  "gmtoffset": -18000
                 },
                 "regular": {
-                  "timezone": "EDT",
-                  "end": 1790971200,
-                  "start": 1790947800,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "start": 1796913000,
+                  "end": 1796936400,
+                  "gmtoffset": -18000
                 },
                 "post": {
-                  "timezone": "EDT",
-                  "end": 1790985600,
-                  "start": 1790971200,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "start": 1796936400,
+                  "end": 1796950800,
+                  "gmtoffset": -18000
                 }
               },
               "dataGranularity": "1d",
@@ -100,27 +101,27 @@
             "indicators": {
               "quote": [
                 {
-                  "volume": [
-                    407900
+                  "close": [
+                    26.15999984741211
                   ],
                   "open": [
                     26.190000534057617
                   ],
-                  "low": [
-                    25.75
-                  ],
                   "high": [
                     26.34000015258789
                   ],
-                  "close": [
-                    26.15999984741211
+                  "low": [
+                    25.75
+                  ],
+                  "volume": [
+                    407900
                   ]
                 }
               ],
               "adjclose": [
                 {
                   "adjclose": [
-                    25.917940139770508
+                    25.88916015625
                   ]
                 }
               ]

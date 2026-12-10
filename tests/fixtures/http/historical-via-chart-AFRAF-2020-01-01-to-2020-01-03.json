@@ -12,21 +12,21 @@
     "status": 200,
     "statusText": "OK",
     "headers": {
-      "age": "1",
+      "age": "0",
       "cache-control": "public, max-age=10, stale-while-revalidate=20",
-      "content-length": "1298",
+      "content-length": "1316",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 03 Oct 2026 08:18:11 GMT",
+      "date": "Thu, 10 Dec 2026 18:57:09 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-bf1.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "4",
+      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "5",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "717mc81lc1ei4"
+      "y-rid": "5hjktt5lhltg5"
     },
     "bodyJson": {
       "chart": {
@@ -36,46 +36,47 @@
               "currency": "USD",
               "symbol": "AFRAF",
               "exchangeName": "OID",
+              "isCMEFuture": false,
               "fullExchangeName": "OTC Markets OTCID",
               "instrumentType": "EQUITY",
               "firstTradeDate": 1331731800,
-              "regularMarketTime": 1790971200,
+              "regularMarketTime": 1796850000,
               "hasPrePostMarketData": false,
-              "gmtoffset": -14400,
-              "timezone": "EDT",
+              "gmtoffset": -18000,
+              "timezone": "EST",
               "exchangeTimezoneName": "America/New_York",
-              "regularMarketPrice": 13.38,
+              "regularMarketPrice": 15.49,
               "regularMarketChangePercent": 0,
-              "fulldayPrice": 13.38,
+              "fulldayPrice": 15.49,
               "fulldayChange": 0,
               "fulldayChangePercent": 0,
-              "fiftyTwoWeekHigh": 15.71,
+              "fiftyTwoWeekHigh": 16,
               "fiftyTwoWeekLow": 10.58,
-              "regularMarketDayHigh": 13.38,
-              "regularMarketDayLow": 13.38,
-              "regularMarketVolume": 460,
+              "regularMarketDayHigh": 12.73,
+              "regularMarketDayLow": 12.73,
+              "regularMarketVolume": 50,
               "longName": "Air France-KLM SA",
               "shortName": "Air France-KLM",
               "chartPreviousClose": 112.7,
               "priceHint": 2,
               "currentTradingPeriod": {
                 "pre": {
-                  "timezone": "EDT",
-                  "start": 1790928000,
-                  "end": 1790947800,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "start": 1796893200,
+                  "end": 1796913000,
+                  "gmtoffset": -18000
                 },
                 "regular": {
-                  "timezone": "EDT",
-                  "start": 1790947800,
-                  "end": 1790971200,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "start": 1796913000,
+                  "end": 1796936400,
+                  "gmtoffset": -18000
                 },
                 "post": {
-                  "timezone": "EDT",
-                  "start": 1790971200,
-                  "end": 1790985600,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "start": 1796936400,
+                  "end": 1796950800,
+                  "gmtoffset": -18000
                 }
               },
               "dataGranularity": "1d",
@@ -100,20 +101,20 @@
             "indicators": {
               "quote": [
                 {
+                  "high": [
+                    112.69999694824219
+                  ],
                   "close": [
                     112.69999694824219
+                  ],
+                  "volume": [
+                    0
                   ],
                   "low": [
                     112.69999694824219
                   ],
                   "open": [
                     112.69999694824219
-                  ],
-                  "high": [
-                    112.69999694824219
-                  ],
-                  "volume": [
-                    0
                   ]
                 }
               ],

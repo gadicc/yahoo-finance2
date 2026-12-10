@@ -14,19 +14,19 @@
     "headers": {
       "age": "0",
       "cache-control": "public, max-age=10, stale-while-revalidate=20",
-      "content-length": "1300",
+      "content-length": "1316",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 03 Oct 2026 08:17:08 GMT",
+      "date": "Thu, 10 Dec 2026 18:54:12 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-bf1.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "3",
+      "x-envoy-decorator-operation": "finance-chart-api--mtls-canary-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "7",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "4kksue1lc1eg4"
+      "y-rid": "2jmd4u1lhltak"
     },
     "bodyJson": {
       "chart": {
@@ -36,46 +36,47 @@
               "currency": "NOK",
               "symbol": "AZT.OL",
               "exchangeName": "OSL",
+              "isCMEFuture": false,
               "fullExchangeName": "Oslo",
               "instrumentType": "EQUITY",
               "firstTradeDate": 1131091200,
-              "regularMarketTime": 1790951125,
+              "regularMarketTime": 1796916305,
               "hasPrePostMarketData": false,
-              "gmtoffset": 7200,
-              "timezone": "CEST",
+              "gmtoffset": 3600,
+              "timezone": "CET",
               "exchangeTimezoneName": "Europe/Oslo",
-              "regularMarketPrice": 19.9,
-              "regularMarketChangePercent": -1.485,
-              "fulldayPrice": 19.9,
+              "regularMarketPrice": 24.5,
+              "regularMarketChangePercent": -1.21,
+              "fulldayPrice": 24.5,
               "fulldayChange": -0.3,
-              "fulldayChangePercent": -1.485,
-              "fiftyTwoWeekHigh": 31.4,
+              "fulldayChangePercent": -1.21,
+              "fiftyTwoWeekHigh": 26.6,
               "fiftyTwoWeekLow": 18.3,
-              "regularMarketDayHigh": 20.7,
-              "regularMarketDayLow": 20,
-              "regularMarketVolume": 19349,
+              "regularMarketDayHigh": 25.7,
+              "regularMarketDayLow": 24.2,
+              "regularMarketVolume": 2819023,
               "longName": "ArcticZymes Technologies ASA",
               "shortName": "ARCTICZYMES TECHNOLOGIES",
               "chartPreviousClose": 4.75,
               "priceHint": 2,
               "currentTradingPeriod": {
                 "pre": {
-                  "timezone": "CEST",
-                  "end": 1790924400,
-                  "start": 1790924400,
-                  "gmtoffset": 7200
+                  "timezone": "CET",
+                  "end": 1796889600,
+                  "start": 1796889600,
+                  "gmtoffset": 3600
                 },
                 "regular": {
-                  "timezone": "CEST",
-                  "end": 1790950800,
-                  "start": 1790924400,
-                  "gmtoffset": 7200
+                  "timezone": "CET",
+                  "end": 1796916000,
+                  "start": 1796889600,
+                  "gmtoffset": 3600
                 },
                 "post": {
-                  "timezone": "CEST",
-                  "end": 1790950800,
-                  "start": 1790950800,
-                  "gmtoffset": 7200
+                  "timezone": "CET",
+                  "end": 1796916000,
+                  "start": 1796916000,
+                  "gmtoffset": 3600
                 }
               },
               "dataGranularity": "1d",
@@ -100,20 +101,20 @@
             "indicators": {
               "quote": [
                 {
+                  "high": [
+                    5.360000133514404
+                  ],
                   "open": [
                     4.940000057220459
+                  ],
+                  "close": [
+                    4.989999771118164
                   ],
                   "low": [
                     4.880000114440918
                   ],
                   "volume": [
                     151382
-                  ],
-                  "high": [
-                    5.360000133514404
-                  ],
-                  "close": [
-                    4.989999771118164
                   ]
                 }
               ],

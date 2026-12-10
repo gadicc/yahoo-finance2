@@ -12,21 +12,21 @@
     "status": 200,
     "statusText": "OK",
     "headers": {
-      "age": "1",
+      "age": "0",
       "cache-control": "public, max-age=10, stale-while-revalidate=20",
-      "content-length": "1333",
+      "content-length": "1351",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 03 Oct 2026 08:18:18 GMT",
+      "date": "Thu, 10 Dec 2026 18:57:27 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-bf1.finance-k8s:4080/*",
+      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-use1.finance-k8s:4080/*",
       "x-envoy-upstream-service-time": "6",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "1hqgkn1lc1eib"
+      "y-rid": "3j82bktlhltgn"
     },
     "bodyJson": {
       "chart": {
@@ -36,46 +36,47 @@
               "currency": "USD",
               "symbol": "BABA",
               "exchangeName": "NYQ",
+              "isCMEFuture": false,
               "fullExchangeName": "NYSE",
               "instrumentType": "EQUITY",
               "firstTradeDate": 1411133400,
-              "regularMarketTime": 1790971336,
+              "regularMarketTime": 1796929030,
               "hasPrePostMarketData": true,
-              "gmtoffset": -14400,
-              "timezone": "EDT",
+              "gmtoffset": -18000,
+              "timezone": "EST",
               "exchangeTimezoneName": "America/New_York",
-              "regularMarketPrice": 105.85,
-              "regularMarketChangePercent": -1.489,
-              "fulldayPrice": 105.85,
-              "fulldayChange": -1.6,
-              "fulldayChangePercent": -1.489,
-              "fiftyTwoWeekHigh": 189.61,
-              "fiftyTwoWeekLow": 91.99,
-              "regularMarketDayHigh": 106.965,
-              "regularMarketDayLow": 105.15,
-              "regularMarketVolume": 7768242,
+              "regularMarketPrice": 85.395,
+              "regularMarketChangePercent": -2.461,
+              "fulldayPrice": 85.395,
+              "fulldayChange": -2.155,
+              "fulldayChangePercent": -2.461,
+              "fiftyTwoWeekHigh": 181.1,
+              "fiftyTwoWeekLow": 80.96,
+              "regularMarketDayHigh": 88.08,
+              "regularMarketDayLow": 85.33,
+              "regularMarketVolume": 4451810,
               "longName": "Alibaba Group Holding Limited",
               "shortName": "Alibaba Group Holding Limited",
               "chartPreviousClose": 212.1,
               "priceHint": 2,
               "currentTradingPeriod": {
                 "pre": {
-                  "timezone": "EDT",
-                  "start": 1790928000,
-                  "end": 1790947800,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "start": 1796893200,
+                  "end": 1796913000,
+                  "gmtoffset": -18000
                 },
                 "regular": {
-                  "timezone": "EDT",
-                  "start": 1790947800,
-                  "end": 1790971200,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "start": 1796913000,
+                  "end": 1796936400,
+                  "gmtoffset": -18000
                 },
                 "post": {
-                  "timezone": "EDT",
-                  "start": 1790971200,
-                  "end": 1790985600,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "start": 1796936400,
+                  "end": 1796950800,
+                  "gmtoffset": -18000
                 }
               },
               "dataGranularity": "1d",
@@ -100,27 +101,27 @@
             "indicators": {
               "quote": [
                 {
-                  "open": [
-                    216.60000610351562
-                  ],
-                  "low": [
-                    216.5399932861328
+                  "close": [
+                    219.77000427246094
                   ],
                   "volume": [
                     15873500
                   ],
+                  "open": [
+                    216.60000610351562
+                  ],
                   "high": [
                     219.97999572753906
                   ],
-                  "close": [
-                    219.77000427246094
+                  "low": [
+                    216.5399932861328
                   ]
                 }
               ],
               "adjclose": [
                 {
                   "adjclose": [
-                    206.81507873535156
+                    206.81509399414062
                   ]
                 }
               ]

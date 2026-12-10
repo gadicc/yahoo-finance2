@@ -12,21 +12,21 @@
     "status": 200,
     "statusText": "OK",
     "headers": {
-      "age": "1",
+      "age": "0",
       "cache-control": "public, max-age=10, stale-while-revalidate=20",
-      "content-length": "1277",
+      "content-length": "1293",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 03 Oct 2026 08:18:26 GMT",
+      "date": "Thu, 10 Dec 2026 18:57:51 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-bf1.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "11",
+      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "14",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "77i7h1llc1eij"
+      "y-rid": "6hdu3v9lhlthf"
     },
     "bodyJson": {
       "chart": {
@@ -36,46 +36,47 @@
               "currency": "DKK",
               "symbol": "ORSTED.CO",
               "exchangeName": "CPH",
+              "isCMEFuture": false,
               "fullExchangeName": "Copenhagen",
               "instrumentType": "EQUITY",
               "firstTradeDate": 1465455600,
-              "regularMarketTime": 1790953172,
+              "regularMarketTime": 1796918381,
               "hasPrePostMarketData": false,
-              "gmtoffset": 7200,
-              "timezone": "CEST",
+              "gmtoffset": 3600,
+              "timezone": "CET",
               "exchangeTimezoneName": "Europe/Copenhagen",
-              "regularMarketPrice": 139.45,
-              "regularMarketChangePercent": 3.296,
-              "fulldayPrice": 139.45,
-              "fulldayChange": 4.45,
-              "fulldayChangePercent": 3.296,
+              "regularMarketPrice": 150.95,
+              "regularMarketChangePercent": 2.443,
+              "fulldayPrice": 150.95,
+              "fulldayChange": 3.6,
+              "fulldayChangePercent": 2.443,
               "fiftyTwoWeekHigh": 172.2,
-              "fiftyTwoWeekLow": 111,
-              "regularMarketDayHigh": 139.45,
-              "regularMarketDayLow": 134.4,
-              "regularMarketVolume": 804923,
+              "fiftyTwoWeekLow": 113,
+              "regularMarketDayHigh": 152.1,
+              "regularMarketDayLow": 148,
+              "regularMarketVolume": 1411121,
               "longName": "Ørsted A/S",
-              "shortName": "ORSTED A/S",
+              "shortName": "Ørsted A/S",
               "chartPreviousClose": 689,
               "priceHint": 2,
               "currentTradingPeriod": {
                 "pre": {
-                  "timezone": "CEST",
-                  "start": 1790924400,
-                  "end": 1790924400,
-                  "gmtoffset": 7200
+                  "timezone": "CET",
+                  "end": 1796889600,
+                  "start": 1796889600,
+                  "gmtoffset": 3600
                 },
                 "regular": {
-                  "timezone": "CEST",
-                  "start": 1790924400,
-                  "end": 1790953200,
-                  "gmtoffset": 7200
+                  "timezone": "CET",
+                  "end": 1796918400,
+                  "start": 1796889600,
+                  "gmtoffset": 3600
                 },
                 "post": {
-                  "timezone": "CEST",
-                  "start": 1790953200,
-                  "end": 1790953200,
-                  "gmtoffset": 7200
+                  "timezone": "CET",
+                  "end": 1796918400,
+                  "start": 1796918400,
+                  "gmtoffset": 3600
                 }
               },
               "dataGranularity": "1d",
@@ -100,6 +101,9 @@
             "indicators": {
               "quote": [
                 {
+                  "open": [
+                    685.7999877929688
+                  ],
                   "volume": [
                     340491
                   ],
@@ -108,9 +112,6 @@
                   ],
                   "close": [
                     681
-                  ],
-                  "open": [
-                    685.7999877929688
                   ],
                   "high": [
                     688.4000244140625

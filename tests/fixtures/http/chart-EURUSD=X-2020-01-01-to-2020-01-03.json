@@ -14,19 +14,19 @@
     "headers": {
       "age": "0",
       "cache-control": "public, max-age=10, stale-while-revalidate=20",
-      "content-length": "1486",
+      "content-length": "1491",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 03 Oct 2026 08:17:20 GMT",
+      "date": "Thu, 10 Dec 2026 18:54:45 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-bf1.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "3",
+      "x-envoy-decorator-operation": "finance-chart-api--mtls-baseline-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "5",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "739dbhdlc1egg"
+      "y-rid": "2vqfuidlhltbl"
     },
     "bodyJson": {
       "chart": {
@@ -36,23 +36,24 @@
               "currency": "USD",
               "symbol": "EURUSD=X",
               "exchangeName": "CCY",
+              "isCMEFuture": false,
               "fullExchangeName": "CCY",
               "instrumentType": "CURRENCY",
               "firstTradeDate": 1070236800,
-              "regularMarketTime": 1790976545,
+              "regularMarketTime": 1796928849,
               "hasPrePostMarketData": false,
-              "gmtoffset": 3600,
-              "timezone": "BST",
+              "gmtoffset": 0,
+              "timezone": "GMT",
               "exchangeTimezoneName": "Europe/London",
-              "regularMarketPrice": 1.1257,
-              "regularMarketChangePercent": 0.1126,
-              "fulldayPrice": 1.1257,
-              "fulldayChange": 0.0013,
-              "fulldayChangePercent": 0.1126,
+              "regularMarketPrice": 1.079,
+              "regularMarketChangePercent": -0.971,
+              "fulldayPrice": 1.079,
+              "fulldayChange": -0.0106,
+              "fulldayChangePercent": -0.971,
               "fiftyTwoWeekHigh": 1.2024,
-              "fiftyTwoWeekLow": 1.1219,
-              "regularMarketDayHigh": 1.1288,
-              "regularMarketDayLow": 1.1225,
+              "fiftyTwoWeekLow": 1.0785,
+              "regularMarketDayHigh": 1.09,
+              "regularMarketDayLow": 1.0785,
               "regularMarketVolume": 0,
               "longName": "EUR/USD",
               "shortName": "EUR/USD",
@@ -60,22 +61,22 @@
               "priceHint": 4,
               "currentTradingPeriod": {
                 "pre": {
-                  "timezone": "BST",
-                  "end": 1790895600,
-                  "start": 1790895600,
-                  "gmtoffset": 3600
+                  "timezone": "GMT",
+                  "start": 1796860800,
+                  "end": 1796860800,
+                  "gmtoffset": 0
                 },
                 "regular": {
-                  "timezone": "BST",
-                  "end": 1790981940,
-                  "start": 1790895600,
-                  "gmtoffset": 3600
+                  "timezone": "GMT",
+                  "start": 1796860800,
+                  "end": 1796947140,
+                  "gmtoffset": 0
                 },
                 "post": {
-                  "timezone": "BST",
-                  "end": 1790981940,
-                  "start": 1790981940,
-                  "gmtoffset": 3600
+                  "timezone": "GMT",
+                  "start": 1796947140,
+                  "end": 1796947140,
+                  "gmtoffset": 0
                 }
               },
               "dataGranularity": "1d",

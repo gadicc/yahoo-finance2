@@ -14,19 +14,19 @@
     "headers": {
       "age": "0",
       "cache-control": "public, max-age=10, stale-while-revalidate=20",
-      "content-length": "1343",
+      "content-length": "1363",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 03 Oct 2026 08:18:32 GMT",
+      "date": "Thu, 10 Dec 2026 18:58:06 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-bf1.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "3",
+      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "7",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "0an6afllc1eio"
+      "y-rid": "6pbmro5lhlthu"
     },
     "bodyJson": {
       "chart": {
@@ -36,43 +36,44 @@
               "currency": "USD",
               "symbol": "0P0000XTS7",
               "exchangeName": "PNK",
+              "isCMEFuture": false,
               "fullExchangeName": "OTC Markets OTCPK",
               "instrumentType": "MUTUALFUND",
               "firstTradeDate": 1546353000,
               "regularMarketTime": 1721419200,
               "hasPrePostMarketData": false,
-              "gmtoffset": -14400,
-              "timezone": "EDT",
+              "gmtoffset": -18000,
+              "timezone": "EST",
               "exchangeTimezoneName": "America/New_York",
               "regularMarketPrice": 11796.7,
               "regularMarketChangePercent": 0.043,
               "fulldayPrice": 11796.7,
               "fulldayChange": 5.101,
               "fulldayChangePercent": 0.043,
-              "fiftyTwoWeekHigh": 12932.27,
-              "fiftyTwoWeekLow": 12462.99,
+              "fiftyTwoWeekHigh": 13026.63,
+              "fiftyTwoWeekLow": 12554.06,
               "longName": "GS USD Liquid Reserve R Acc",
               "shortName": "Goldman Sachs US$ Liquid Reserv",
               "chartPreviousClose": 11885.41,
               "priceHint": 2,
               "currentTradingPeriod": {
                 "pre": {
-                  "timezone": "EDT",
-                  "start": 1790928000,
-                  "end": 1790947800,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "end": 1796913000,
+                  "start": 1796893200,
+                  "gmtoffset": -18000
                 },
                 "regular": {
-                  "timezone": "EDT",
-                  "start": 1790947800,
-                  "end": 1790971200,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "end": 1796936400,
+                  "start": 1796913000,
+                  "gmtoffset": -18000
                 },
                 "post": {
-                  "timezone": "EDT",
-                  "start": 1790971200,
-                  "end": 1790985600,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "end": 1796950800,
+                  "start": 1796936400,
+                  "gmtoffset": -18000
                 }
               },
               "dataGranularity": "1d",
@@ -96,23 +97,23 @@
             "indicators": {
               "quote": [
                 {
-                  "open": [
-                    11887.099609375,
-                    11892.1904296875
+                  "volume": [
+                    0,
+                    0
                   ],
                   "low": [
                     11887.099609375,
                     11892.1904296875
-                  ],
-                  "volume": [
-                    0,
-                    0
                   ],
                   "high": [
                     11887.099609375,
                     11892.1904296875
                   ],
                   "close": [
+                    11887.099609375,
+                    11892.1904296875
+                  ],
+                  "open": [
                     11887.099609375,
                     11892.1904296875
                   ]

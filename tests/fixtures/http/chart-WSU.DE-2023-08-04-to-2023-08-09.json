@@ -14,19 +14,19 @@
     "headers": {
       "age": "0",
       "cache-control": "public, max-age=10, stale-while-revalidate=20",
-      "content-length": "1468",
+      "content-length": "1484",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 03 Oct 2026 08:17:24 GMT",
+      "date": "Thu, 10 Dec 2026 18:54:57 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-bf1.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "32",
+      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "31",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "3isnqq9lc1egk"
+      "y-rid": "4norrj9lhltc1"
     },
     "bodyJson": {
       "chart": {
@@ -36,46 +36,47 @@
               "currency": "EUR",
               "symbol": "WSU.DE",
               "exchangeName": "GER",
+              "isCMEFuture": false,
               "fullExchangeName": "XETRA",
               "instrumentType": "EQUITY",
               "firstTradeDate": 910598400,
-              "regularMarketTime": 1790955341,
+              "regularMarketTime": 1796920516,
               "hasPrePostMarketData": false,
-              "gmtoffset": 7200,
-              "timezone": "CEST",
+              "gmtoffset": 3600,
+              "timezone": "CET",
               "exchangeTimezoneName": "Europe/Berlin",
-              "regularMarketPrice": 33,
-              "regularMarketChangePercent": -0.901,
-              "fulldayPrice": 33,
-              "fulldayChange": -0.3,
-              "fulldayChangePercent": -0.901,
+              "regularMarketPrice": 30.3,
+              "regularMarketChangePercent": -0.329,
+              "fulldayPrice": 30.3,
+              "fulldayChange": -0.1,
+              "fulldayChangePercent": -0.329,
               "fiftyTwoWeekHigh": 51.6,
-              "fiftyTwoWeekLow": 33,
-              "regularMarketDayHigh": 33.9,
-              "regularMarketDayLow": 33,
-              "regularMarketVolume": 3803,
+              "fiftyTwoWeekLow": 28.3,
+              "regularMarketDayHigh": 31.1,
+              "regularMarketDayLow": 30.2,
+              "regularMarketVolume": 10563,
               "longName": "WashTec AG",
               "shortName": "WashTec AG                    I",
               "chartPreviousClose": 34.25,
               "priceHint": 2,
               "currentTradingPeriod": {
                 "pre": {
-                  "timezone": "CEST",
-                  "start": 1790917200,
-                  "end": 1790924400,
-                  "gmtoffset": 7200
+                  "timezone": "CET",
+                  "end": 1796889600,
+                  "start": 1796882400,
+                  "gmtoffset": 3600
                 },
                 "regular": {
-                  "timezone": "CEST",
-                  "start": 1790924400,
-                  "end": 1790955000,
-                  "gmtoffset": 7200
+                  "timezone": "CET",
+                  "end": 1796920200,
+                  "start": 1796889600,
+                  "gmtoffset": 3600
                 },
                 "post": {
-                  "timezone": "CEST",
-                  "start": 1790955000,
-                  "end": 1790965800,
-                  "gmtoffset": 7200
+                  "timezone": "CET",
+                  "end": 1796931000,
+                  "start": 1796920200,
+                  "gmtoffset": 3600
                 }
               },
               "dataGranularity": "1d",
@@ -102,25 +103,25 @@
             "indicators": {
               "quote": [
                 {
+                  "volume": [
+                    1251,
+                    336,
+                    10846
+                  ],
                   "low": [
                     34.099998474121094,
                     34,
                     32.900001525878906
-                  ],
-                  "close": [
-                    34.45000076293945,
-                    34,
-                    33.20000076293945
                   ],
                   "high": [
                     34.54999923706055,
                     34.79999923706055,
                     34.20000076293945
                   ],
-                  "volume": [
-                    1251,
-                    336,
-                    10846
+                  "close": [
+                    34.45000076293945,
+                    34,
+                    33.20000076293945
                   ],
                   "open": [
                     34.25,
@@ -132,9 +133,9 @@
               "adjclose": [
                 {
                   "adjclose": [
-                    28.983633041381836,
+                    28.98363494873047,
                     28.605037689208984,
-                    27.931976318359375
+                    27.931978225708008
                   ]
                 }
               ]

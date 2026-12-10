@@ -12,21 +12,21 @@
     "status": 200,
     "statusText": "OK",
     "headers": {
-      "age": "1",
+      "age": "0",
       "cache-control": "public, max-age=10, stale-while-revalidate=20",
-      "content-length": "1305",
+      "content-length": "1329",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 03 Oct 2026 08:18:15 GMT",
+      "date": "Thu, 10 Dec 2026 18:57:18 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-bf1.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "3",
+      "x-envoy-decorator-operation": "finance-chart-api--mtls-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "5",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "2ebie8dlc1ei8"
+      "y-rid": "3lmr4dllhltge"
     },
     "bodyJson": {
       "chart": {
@@ -36,46 +36,47 @@
               "currency": "USD",
               "symbol": "SPOT",
               "exchangeName": "NYQ",
+              "isCMEFuture": false,
               "fullExchangeName": "NYSE",
               "instrumentType": "EQUITY",
               "firstTradeDate": 1522762200,
-              "regularMarketTime": 1790971203,
+              "regularMarketTime": 1796929031,
               "hasPrePostMarketData": true,
-              "gmtoffset": -14400,
-              "timezone": "EDT",
+              "gmtoffset": -18000,
+              "timezone": "EST",
               "exchangeTimezoneName": "America/New_York",
-              "regularMarketPrice": 472.89,
-              "regularMarketChangePercent": -3.767,
-              "fulldayPrice": 472.87,
-              "fulldayChange": -18.51,
-              "fulldayChangePercent": -3.767,
-              "fiftyTwoWeekHigh": 708.55,
+              "regularMarketPrice": 634.945,
+              "regularMarketChangePercent": -2.069,
+              "fulldayPrice": 634.945,
+              "fulldayChange": -13.415,
+              "fulldayChangePercent": -2.069,
+              "fiftyTwoWeekHigh": 657.49,
               "fiftyTwoWeekLow": 405,
-              "regularMarketDayHigh": 492,
-              "regularMarketDayLow": 470.51,
-              "regularMarketVolume": 1891417,
+              "regularMarketDayHigh": 647.092,
+              "regularMarketDayLow": 625.56,
+              "regularMarketVolume": 566598,
               "longName": "Spotify Technology S.A.",
               "shortName": "Spotify Technology S.A.",
               "chartPreviousClose": 149.55,
               "priceHint": 2,
               "currentTradingPeriod": {
                 "pre": {
-                  "timezone": "EDT",
-                  "start": 1790928000,
-                  "end": 1790947800,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "start": 1796893200,
+                  "end": 1796913000,
+                  "gmtoffset": -18000
                 },
                 "regular": {
-                  "timezone": "EDT",
-                  "start": 1790947800,
-                  "end": 1790971200,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "start": 1796913000,
+                  "end": 1796936400,
+                  "gmtoffset": -18000
                 },
                 "post": {
-                  "timezone": "EDT",
-                  "start": 1790971200,
-                  "end": 1790985600,
-                  "gmtoffset": -14400
+                  "timezone": "EST",
+                  "start": 1796936400,
+                  "end": 1796950800,
+                  "gmtoffset": -18000
                 }
               },
               "dataGranularity": "1d",
@@ -100,20 +101,20 @@
             "indicators": {
               "quote": [
                 {
+                  "close": [
+                    151.6199951171875
+                  ],
                   "low": [
                     149.61000061035156
                   ],
                   "open": [
                     151
                   ],
-                  "high": [
-                    152.8000030517578
-                  ],
-                  "close": [
-                    151.6199951171875
-                  ],
                   "volume": [
                     662600
+                  ],
+                  "high": [
+                    152.8000030517578
                   ]
                 }
               ],
