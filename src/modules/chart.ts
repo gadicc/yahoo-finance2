@@ -188,6 +188,8 @@ export interface ChartMeta {
   currency: string; // "USD"
   symbol: string; // "AAPL",
   exchangeName: string; // "NMS",
+  /** Whether Yahoo identifies the instrument as a CME future. */
+  isCMEFuture?: boolean;
   instrumentType: string; // "EQUITY",
   fiftyTwoWeekHigh?: number; // 226.8
   fiftyTwoWeekLow?: number; // 223.324
