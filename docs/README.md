@@ -6,6 +6,7 @@
 1. [CLI](./cli.md)
 1. [MCP](./mcp.md)
 1. [Modules](#modules)
+1. [View daily chart quotes in a browser](./other/chart-viewer.md)
 1. [Util Methods](#utils)
 1. [Error Handling](#error-handling)
 1. [Validation](./validation.md)
