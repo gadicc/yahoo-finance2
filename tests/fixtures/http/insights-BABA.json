@@ -3,7 +3,7 @@
     "url": "https://query2.finance.yahoo.com/ws/insights/v2/finance/insights?lang=en-US&region=US&getAllResearchReports=true&reportsCount=2&symbol=BABA",
     "method": "GET",
     "headers": {
-      "cookie": "dflow=477",
+      "cookie": "[REDACTED]",
       "user-agent": "Mozilla/5.0 (compatible; yahoo-finance2/0.0.1)"
     }
   },
@@ -14,75 +14,28 @@
     "headers": {
       "age": "0",
       "cache-control": "public, max-age=300, stale-while-revalidate=120",
+      "content-encoding": "gzip",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 11 Jul 2026 09:30:51 GMT",
+      "date": "Thu, 17 Dec 2026 10:35:29 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-market-analytics-api--mtls-production-ir2.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "15",
+      "x-envoy-decorator-operation": "finance-market-analytics-api--mtls-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "12",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "2r27jlpl543ab"
+      "y-rid": "6cp4tmlli7enh"
     },
     "bodyJson": {
       "finance": {
         "result": {
           "symbol": "BABA",
           "instrumentInfo": {
-            "technicalEvents": {
-              "provider": "Trading Central",
-              "sector": "Consumer Cyclical",
-              "shortTermOutlook": {
-                "stateDescription": "Recent bullish events outweigh bearish events.",
-                "direction": "Bullish",
-                "score": 4,
-                "scoreDescription": "Very Strong Bullish Evidence",
-                "sectorDirection": "Bullish",
-                "sectorScore": 3,
-                "sectorScoreDescription": "Strong Bullish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 3,
-                "indexScoreDescription": "Strong Bullish Evidence"
-              },
-              "intermediateTermOutlook": {
-                "stateDescription": "Bearish events outweigh bullish events.",
-                "direction": "Bearish",
-                "score": 2,
-                "scoreDescription": "Bearish Evidence",
-                "sectorDirection": "Bullish",
-                "sectorScore": 1,
-                "sectorScoreDescription": "Weak Bullish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 2,
-                "indexScoreDescription": "Bullish Evidence"
-              },
-              "longTermOutlook": {
-                "stateDescription": "Recent bearish events outweigh bullish events.",
-                "direction": "Bearish",
-                "score": 2,
-                "scoreDescription": "Bearish Evidence",
-                "sectorDirection": "Neutral",
-                "sectorScore": 0,
-                "sectorScoreDescription": "Neutral Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 2,
-                "indexScoreDescription": "Bullish Evidence"
-              }
-            },
-            "keyTechnicals": {
-              "provider": "Trading Central",
-              "support": 84.9,
-              "resistance": 119.81,
-              "stopLoss": 100.795735
-            },
             "valuation": {
               "color": 1,
               "description": "Undervalued",
-              "discount": "76%",
-              "relativeValue": "Discount",
               "provider": "Trading Central"
             }
           },
@@ -92,8 +45,8 @@
               "innovativeness": 0.951,
               "hiring": 0.1326,
               "sustainability": 0.2532,
-              "insiderSentiments": 0.4299,
-              "dividends": 0.0776
+              "insiderSentiments": 0.9103,
+              "dividends": 0.1609
             },
             "sector": {
               "innovativeness": 0.5,
@@ -104,87 +57,524 @@
               "dividends": 0.5
             }
           },
-          "recommendation": {
-            "provider": "Argus Research",
-            "rating": "HOLD"
-          },
           "upsell": {
-            "msBullishSummary": [
-              "Alibaba is able to maintain or increase its gross merchandise volume share in China's e-commerce space, demonstrating its ability to execute its turnaround strategy.",
-              "Alibaba successfully increases key metrics such as customer retention, purchase frequency, and average order value, driving GMV growth to outperform the growth of China's online retail sales of physical goods.\n",
-              "Alibaba delivers better-than-expected adjusted EBITA margins despite competition and reinvestment."
-            ],
-            "msBearishSummary": [
-              "Alibaba's GMV share in China decreases faster than we expect as competitors such as Douyin successfully enter the search-based e-commerce business.",
-              "Expansion into the nonphysical goods marketplace businesses and other regions leads to lower-than-expected margins, and the timing of profitability is delayed.",
-              "Alibaba fails in its globalization, public cloud, and artificial intelligence efforts and delivers slower-than-expected earnings growth."
-            ],
             "companyName": "Alibaba Group Holding Limited",
-            "msBullishBearishSummariesPublishDate": 1783312415000,
             "upsellReportType": "MORNINGSTAR_ANALYST"
           },
           "upsellSearchDD": {
             "researchReports": {
-              "reportId": "MS_0P00013K81_AnalystReport_1783312415000",
+              "reportId": "MS_0P00013K81_AnalystReport_1795171613000",
               "provider": "Morningstar",
-              "title": "Alibaba: State-Led Data Center Could Reduce Cloud Revenue; Fair Value Estimate Cut by 7%",
-              "reportDate": "2026-07-06T04:33:35Z",
-              "summary": "Alibaba is the world’s largest online and mobile commerce company as measured by gross merchandise volume. It operates China’s online marketplaces, including Taobao (consumer-to-consumer) and Tmall (business-to-consumer). The China retail e-commerce platform is the most valuable cash flow-generating business at Alibaba. Additional revenue sources include China wholesale e-commerce, international retail and wholesale e-commerce, local consumer services, travel services, cloud computing, digital media and entertainment, Cainiao logistics services, and other businesses. ",
-              "investmentRating": "Bullish"
+              "title": "Alibaba Earnings: Stricter Compute Export Controls Hurt Cloud Profit; Fair Value Estimate Cut by 26%",
+              "reportDate": "2026-11-20T10:46:53Z",
+              "summary": "Alibaba is the world’s largest online and mobile commerce company as measured by gross merchandise volume. It operates China’s online marketplaces, including Taobao (consumer-to-consumer) and Tmall (business-to-consumer). The China retail e-commerce platform is the most valuable cash flow-generating business at Alibaba. Additional revenue sources include China wholesale e-commerce, international retail and wholesale e-commerce, local consumer services, travel services, cloud computing, digital media and entertainment, Cainiao logistics services, and other businesses."
             }
           },
-          "events": [
-            {
-              "eventType": "Relative Strength Index (RSI)",
-              "pricePeriod": "W",
-              "tradingHorizon": "I",
-              "tradeType": "L",
-              "imageUrl": "https://s.yimg.com/uc/fin/img/assets/generic.svg",
-              "startDate": 1783085400,
-              "endDate": 1783085400
-            }
-          ],
           "reports": [
             {
-              "id": "47500_Top/Bottom Insider Activity_1782991526000",
-              "headHtml": "Daily – Vickers Top Buyers & Sellers for 07/02/2026",
-              "provider": "Argus Research",
-              "reportDate": "2026-07-02T11:25:26Z",
-              "reportTitle": "The Vickers Top Buyers & Sellers is a daily report that identifies the five companies the largest insider purchase transactions based on the dollar value of the transactions as well as the five companies the largest insider sales transactions based on the dollar value of the transactions.",
-              "tickers": [
-                "BABA",
-                "AMAT",
-                "FIVE",
-                "ATLC",
-                "PBF",
-                "PRM",
-                "PSNY",
-                "SHPH",
-                "INLF",
-                "NVCT"
-              ],
-              "title": "The Vickers Top Buyers & Sellers is a daily report that identifies the five companies the largest insider purchase transactions based on the dollar value of the transactions as well as the five companies the largest insider sales transactions based on the dollar value of the transactions."
-            },
-            {
-              "id": "3758_Analyst Report_1779816229000",
-              "headHtml": "Analyst Report: Alibaba Group Holding Ltd",
-              "provider": "Argus Research",
-              "reportDate": "2026-05-26T17:23:49Z",
-              "reportTitle": "Alibaba provides Chinese and international e-commerce platforms, logistics, and ancillary services. The company operates in four segments (Core Commerce; Cloud Computing; Digital Media & Entertainment; and Innovation Initiatives), and has announced plans to split into six businesses. Key marketplaces include Taobao, a consumer marketplace; Tmall, a third-party platform for brands and retailers; Alibaba.com and 1688.com, online wholesale marketplaces; Alipay, for online payments; and Lazada, for Southeast Asia e-commerce.",
-              "investmentRating": "Neutral",
+              "id": "MS_0P00013K81_AnalystReport_1795171613000",
+              "headHtml": "Analyst Report: Alibaba Group Holding Limited",
+              "provider": "Morningstar",
+              "reportDate": "2026-11-20T10:46:53Z",
+              "reportTitle": "Alibaba is the world’s largest online and mobile commerce company as measured by gross merchandise volume. It operates China’s online marketplaces, including Taobao (consumer-to-consumer) and Tmall (business-to-consumer). The China retail e-commerce platform is the most valuable cash flow-generating business at Alibaba. Additional revenue sources include China wholesale e-commerce, international retail and wholesale e-commerce, local consumer services, travel services, cloud computing, digital media and entertainment, Cainiao logistics services, and other businesses.",
+              "reportType": "Analyst Report",
               "tickers": [
                 "BABA"
               ],
-              "title": "Alibaba provides Chinese and international e-commerce platforms, logistics, and ancillary services. The company operates in four segments (Core Commerce; Cloud Computing; Digital Media & Entertainment; and Innovation Initiatives), and has announced plans to split into six businesses. Key marketplaces include Taobao, a consumer marketplace; Tmall, a third-party platform for brands and retailers; Alibaba.com and 1688.com, online wholesale marketplaces; Alipay, for online payments; and Lazada, for Southeast Asia e-commerce."
+              "title": "Alibaba Earnings: Stricter Compute Export Controls Hurt Cloud Profit; Fair Value Estimate Cut by 26%"
+            },
+            {
+              "id": "ARGUS_3758_AnalystReport_1795113750000",
+              "headHtml": "Analyst Report: Alibaba Group Holding Ltd",
+              "provider": "Argus Research",
+              "reportDate": "2026-11-19T18:42:30Z",
+              "reportTitle": "Alibaba Group Holding Ltd. provides Chinese and international E-Commerce platforms, logistics, and ancillary services. The company operates in four segments (Alibaba E-Commerce Group, AI Cloud & Compute Services, AI Labs &Applications, and All Others). Key marketplaces include Taobao, a consumer marketplace; Tmall, a third-party platform for brands and retailers; Alibaba.com and 1688.com, online wholesale marketplaces; Alipay, for online payments; and Lazada, for Southeast Asia E-Commerce.",
+              "reportType": "Analyst Report",
+              "tickers": [
+                "BABA"
+              ],
+              "title": "Cloud growth but slow core retail"
             }
           ],
           "sigDevs": [
             {
-              "headline": "Alibaba Group Partners With UEFA Men's Club Competitions From 2027/28 To 2032/33 & UEFA Euro 2028",
-              "date": "2026-05-29"
+              "headline": "Huang's return offers China AI only brief respite",
+              "date": "2026-11-24"
             }
           ],
           "secReports": [
+            {
+              "id": "0001104659-26-134524_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1796342400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465926134524/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-26-134524_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926134524/tm2631280d1_6k.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926134524/tm2631280d1_ex99-1.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-133074_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1796083200000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465926133074/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-26-133074_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926133074/tm2630976d1_6k.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926133074/tm2630976d1_ex99-1.pdf"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-130757_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1795392000000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465926130757/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-26-130757_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926130757/tm2630460d1_6k.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926130757/tm2630460d1_ex99-1.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-130115_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1795046400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465926130115/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-26-130115_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926130115/tm2630263d1_6k.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926130115/tm2630263d1_ex99-1.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-124859_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1794268800000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465926124859/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-26-124859_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926124859/tm2629456d1_6k.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926124859/tm2629456d1_ex99-1.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-123545_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1793923200000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465926123545/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-26-123545_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926123545/tm2629189d1_6k.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926123545/tm2629189d1_ex99-1.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-122960_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1793836800000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465926122960/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-26-122960_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926122960/tm2629111d1_6k.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926122960/tm2629111d1_ex99-1.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-115478_1577552",
+              "type": "Offering Registrations",
+              "title": "S-8 : Offering Registrations",
+              "description": "Initial registration statement for securities to be offered to employees pursuant to employee benefit plans",
+              "filingDate": 1791849600000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465926115478/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-26-115478_1577552",
+              "formType": "S-8",
+              "exhibits": [
+                {
+                  "type": "EX-FILING FEES",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926115478/tm2627443d1_ex-filingfees.htm"
+                },
+                {
+                  "type": "EX-23.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926115478/tm2627443d1_ex23-2.htm"
+                },
+                {
+                  "type": "EX-5.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926115478/tm2627443d1_ex5-1.htm"
+                },
+                {
+                  "type": "S-8",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926115478/tm2627443d1_s8.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-114191_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1791331200000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465926114191/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-26-114191_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926114191/tm2627183d1_6k.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926114191/tm2627183d1_ex99-1.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-111915_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1790640000000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465926111915/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-26-111915_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926111915/tm2626567d1_6k.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926111915/tm2626567d1_ex99-1.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-109625_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1790035200000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465926109625/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-26-109625_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926109625/tm2625915d1_6k.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926109625/tm2625915d1_ex99-1.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-105208_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1788480000000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465926105208/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-26-105208_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926105208/tm2624818d1_6k.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926105208/tm2624818d1_ex99-1.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001193125-26-365894_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1787702400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000119312526365894/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001193125-26-365894_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000119312526365894/project_turing_closing.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000119312526365894/baba-ex99_1.htm"
+                },
+                {
+                  "type": "EX-99.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000119312526365894/baba-ex99_2.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-101020_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1787702400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465926101020/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-26-101020_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926101020/tm2624074d1_6k.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926101020/tm2624074d1_ex99-1.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001193125-26-361715_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1787529600000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000119312526361715/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001193125-26-361715_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000119312526361715/baba-ex99_1.htm"
+                },
+                {
+                  "type": "EX-99.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000119312526361715/baba-ex99_2.htm"
+                },
+                {
+                  "type": "EX-99.3",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000119312526361715/baba-ex99_3.htm"
+                },
+                {
+                  "type": "EX-99.4",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000119312526361715/baba-ex99_4.htm"
+                },
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000119312526361715/project_turing_launch__p.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-099873_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1787529600000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465926099873/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-26-099873_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926099873/tm2623867d1_6k.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926099873/tm2623867d1_ex99-1.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-099220_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1787184000000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465926099220/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-26-099220_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926099220/tm2623667d1_ex99-1.htm"
+                },
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926099220/tm2623667d1_6k.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-096226_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1786665600000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465926096226/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-26-096226_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926096226/tm2623260d1_6k.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926096226/tm2623260d1_ex99-1.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-092284_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1786060800000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465926092284/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-26-092284_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926092284/tm2622555d1_6k.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926092284/tm2622555d1_ex99-1.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001193125-26-336936_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1785974400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000119312526336936/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001193125-26-336936_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000119312526336936/agm_2026.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000119312526336936/baba-ex99_1.htm"
+                },
+                {
+                  "type": "EX-99.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000119312526336936/baba-ex99_2.htm"
+                },
+                {
+                  "type": "EX-99.3",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000119312526336936/baba-ex99_3.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-091990_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1785974400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465926091990/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-26-091990_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926091990/tm2622423d1_6k.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926091990/tm2622423d1_ex99-1.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-085556_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1784678400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465926085556/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-26-085556_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926085556/tm2620968d1_ex99-1.htm"
+                },
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926085556/tm2620968d1_6k.htm"
+                }
+              ]
+            },
             {
               "id": "0001104659-26-081265_1577552",
               "type": "Corporate Changes & Voting Matters",
@@ -494,26 +884,6 @@
               ]
             },
             {
-              "id": "0001104659-26-060224_1577552",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1778630400000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465926060224/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-26-060224_1577552",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926060224/tm2614494d1_ex99-1.htm"
-                },
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926060224/tm2614494d1_6k.htm"
-                }
-              ]
-            },
-            {
               "id": "0001104659-26-060229_1577552",
               "type": "Corporate Changes & Voting Matters",
               "title": "6-K : Corporate Changes & Voting Matters",
@@ -530,6 +900,26 @@
                 {
                   "type": "6-K",
                   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926060229/tm2614494d2_6k.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-060224_1577552",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1778630400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465926060224/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-26-060224_1577552",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926060224/tm2614494d1_ex99-1.htm"
+                },
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465926060224/tm2614494d1_6k.htm"
                 }
               ]
             },
@@ -754,26 +1144,6 @@
               ]
             },
             {
-              "id": "0001104659-25-118253_1577552",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1764806400000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925118253/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-118253_1577552",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925118253/tm2532733d1_ex99-1.pdf"
-                },
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925118253/tm2532733d1_6k.htm"
-                }
-              ]
-            },
-            {
               "id": "0001104659-25-118451_1577552",
               "type": "Corporate Changes & Voting Matters",
               "title": "6-K : Corporate Changes & Voting Matters",
@@ -794,466 +1164,22 @@
               ]
             },
             {
-              "id": "0001104659-25-117318_1577552",
+              "id": "0001104659-25-118253_1577552",
               "type": "Corporate Changes & Voting Matters",
               "title": "6-K : Corporate Changes & Voting Matters",
               "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1764547200000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925117318/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-117318_1577552",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925117318/tm2532433d1_6k.htm"
-                },
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925117318/tm2532433d1_ex99-1.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-25-115949_1577552",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1764028800000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925115949/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-115949_1577552",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925115949/tm2532163d1_6k.htm"
-                },
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925115949/tm2532163d1_ex99-1.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-25-109516_1577552",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1762905600000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925109516/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-109516_1577552",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925109516/tm2530988d1_6k.htm"
-                },
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925109516/tm2530988d1_ex99-1.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-25-107713_1577552",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1762387200000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925107713/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-107713_1577552",
+              "filingDate": 1764806400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925118253/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-118253_1577552",
               "formType": "6-K",
               "exhibits": [
                 {
                   "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925107713/tm2530452d1_ex99-1.htm"
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925118253/tm2532733d1_ex99-1.pdf"
                 },
                 {
                   "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925107713/tm2530452d1_6k.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-25-104922_1577552",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1761868800000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925104922/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-104922_1577552",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925104922/tm2529713d1_6k.htm"
-                },
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925104922/tm2529713d1_ex99-1.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-25-104583_1577552",
-              "type": "Offering Registrations",
-              "title": "S-8 : Offering Registrations",
-              "description": "Initial registration statement for securities to be offered to employees pursuant to employee benefit plans",
-              "filingDate": 1761868800000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925104583/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-104583_1577552",
-              "formType": "S-8",
-              "exhibits": [
-                {
-                  "type": "EX-23.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925104583/tm2529713d2_23-2.htm"
-                },
-                {
-                  "type": "EX-23.3",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925104583/tm2529713d2_23-3.htm"
-                },
-                {
-                  "type": "EX-FILING FEES",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925104583/tm2529713d2_ex-filingfees.htm"
-                },
-                {
-                  "type": "EX-5.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925104583/tm2529713d2_ex5-1.htm"
-                },
-                {
-                  "type": "S-8",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925104583/tm2529713d2_s8.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-25-098045_1577552",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1759968000000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925098045/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-098045_1577552",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925098045/tm2528377d1_6k.htm"
-                },
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925098045/tm2528377d1_ex99-1.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-25-097908_1577552",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1759881600000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925097908/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-097908_1577552",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925097908/tm2528266d1_6k.htm"
-                },
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925097908/tm2528266d1_ex99-1.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-25-095828_1577552",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1759363200000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925095828/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-095828_1577552",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925095828/tm2527817d1_ex99-1.htm"
-                },
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925095828/tm2527817d1_6k.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-25-093332_1577552",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1758758400000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925093332/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-093332_1577552",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925093332/tm2526956d1_ex99-1.htm"
-                },
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925093332/tm2526956d1_6k.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-25-090549_1577552",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1758067200000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925090549/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-090549_1577552",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925090549/tm2526302d1_ex99-1.htm"
-                },
-                {
-                  "type": "EX-99.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925090549/tm2526302d1_ex99-2.htm"
-                },
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925090549/tm2526302d1_6k.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-25-089282_1577552",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1757548800000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925089282/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-089282_1577552",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925089282/tm2525845d1_99-1.htm"
-                },
-                {
-                  "type": "EX-99.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925089282/tm2525845d1_99-2.htm"
-                },
-                {
-                  "type": "EX-99.3",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925089282/tm2525845d1_99-3.htm"
-                },
-                {
-                  "type": "EX-99.4",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925089282/tm2525845d1_99-4.htm"
-                },
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925089282/tm2525845d1_6k.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-25-087790_1577552",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1757030400000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925087790/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-087790_1577552",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925087790/tm2525366d1_ex99-1.htm"
-                },
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925087790/tm2525366d1_6k.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-25-087455_1577552",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1756944000000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925087455/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-087455_1577552",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925087455/tm2525232d1_ex99-1.htm"
-                },
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925087455/tm2525232d1_6k.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-25-087458_1577552",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1756944000000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925087458/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-087458_1577552",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925087458/tm2525232d2_ex99-1.htm"
-                },
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925087458/tm2525232d2_6k.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-25-085638_1577552",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1756425600000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925085638/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-085638_1577552",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925085638/tm2524743d1_ex99-1.htm"
-                },
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925085638/tm2524743d1_6k.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-25-085652_1577552",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1756425600000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925085652/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-085652_1577552",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925085652/tm2524743d2_ex99-1.htm"
-                },
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925085652/tm2524743d2_6k.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-25-081868_1577552",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1755820800000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925081868/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-081868_1577552",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925081868/tm2523970d1_ex99-1.htm"
-                },
-                {
-                  "type": "EX-99.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925081868/tm2523970d1_ex99-2.htm"
-                },
-                {
-                  "type": "EX-99.3",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925081868/tm2523970d1_ex99-3.htm"
-                },
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925081868/tm2523970d1_6k.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-25-081052_1577552",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1755734400000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925081052/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-081052_1577552",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925081052/tm2524076d1_6k.htm"
-                },
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925081052/tm2524076d1_ex99-1.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-25-079385_1577552",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1755475200000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925079385/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-079385_1577552",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925079385/tm2523739d1_6k.htm"
-                },
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925079385/tm2523739d1_ex99-1.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-25-079229_1577552",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1755216000000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001577552/000110465925079229/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/BABA/0001104659-25-079229_1577552",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925079229/tm2523099d1_6k.htm"
-                },
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925079229/tm2523099d1_ex99-1.htm"
-                },
-                {
-                  "type": "EX-99.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925079229/tm2523099d1_ex99-2.htm"
-                },
-                {
-                  "type": "EX-99.3",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925079229/tm2523099d1_ex99-3.htm"
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001577552/000110465925118253/tm2532733d1_6k.htm"
                 }
               ]
             }

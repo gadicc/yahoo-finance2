@@ -3,7 +3,7 @@
     "url": "https://query2.finance.yahoo.com/ws/insights/v2/finance/insights?lang=en-US&region=US&getAllResearchReports=true&reportsCount=2&symbol=RUSHA",
     "method": "GET",
     "headers": {
-      "cookie": "",
+      "cookie": "[REDACTED]",
       "user-agent": "Mozilla/5.0 (compatible; yahoo-finance2/0.0.1)"
     }
   },
@@ -14,75 +14,29 @@
     "headers": {
       "age": "0",
       "cache-control": "public, max-age=300, stale-while-revalidate=120",
+      "content-encoding": "gzip",
+      "content-length": "1085",
       "content-type": "application/json;charset=utf-8",
-      "date": "Wed, 01 Jul 2026 18:01:08 GMT",
+      "date": "Thu, 17 Dec 2026 10:36:17 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-market-analytics-api--mtls-production-ir2.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "12",
+      "x-envoy-decorator-operation": "finance-market-analytics-api--mtls-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "8",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "1dci2all4alf4"
+      "y-rid": "69sfmddli7ep1"
     },
     "bodyJson": {
       "finance": {
         "result": {
           "symbol": "RUSHA",
           "instrumentInfo": {
-            "technicalEvents": {
-              "provider": "Trading Central",
-              "sector": "Consumer Cyclical",
-              "shortTermOutlook": {
-                "stateDescription": "Recent bearish events outweigh bullish events.",
-                "direction": "Bearish",
-                "score": 1,
-                "scoreDescription": "Weak Bearish Evidence",
-                "sectorDirection": "Bearish",
-                "sectorScore": 2,
-                "sectorScoreDescription": "Bearish Evidence",
-                "indexDirection": "Bearish",
-                "indexScore": 2,
-                "indexScoreDescription": "Bearish Evidence"
-              },
-              "intermediateTermOutlook": {
-                "stateDescription": "Recent bullish events outweigh bearish events.",
-                "direction": "Bullish",
-                "score": 1,
-                "scoreDescription": "Weak Bullish Evidence",
-                "sectorDirection": "Bearish",
-                "sectorScore": 2,
-                "sectorScoreDescription": "Bearish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 2,
-                "indexScoreDescription": "Bullish Evidence"
-              },
-              "longTermOutlook": {
-                "stateDescription": "There are no events.",
-                "direction": "Neutral",
-                "score": 0,
-                "scoreDescription": "No Evidence",
-                "sectorDirection": "Bearish",
-                "sectorScore": 2,
-                "sectorScoreDescription": "Bearish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 2,
-                "indexScoreDescription": "Bullish Evidence"
-              }
-            },
-            "keyTechnicals": {
-              "provider": "Trading Central",
-              "support": 50.65,
-              "resistance": 73.76,
-              "stopLoss": 67.437445
-            },
             "valuation": {
               "color": 0,
               "description": "Overvalued",
-              "discount": "-21%",
-              "relativeValue": "Premium",
               "provider": "Trading Central"
             }
           },
@@ -92,9 +46,9 @@
               "innovativeness": 0.27699999999999997,
               "hiring": 0.7386,
               "sustainability": 0.5304,
-              "insiderSentiments": 0.29059999999999997,
-              "earningsReports": 0.8015000000000001,
-              "dividends": 0.1081
+              "insiderSentiments": 0.2372,
+              "earningsReports": 0.8194,
+              "dividends": 0.1646
             },
             "sector": {
               "innovativeness": 0.5,
@@ -104,11 +58,6 @@
               "earningsReports": 0.5,
               "dividends": 0.5
             }
-          },
-          "recommendation": {
-            "targetPrice": 73,
-            "provider": "Argus Research",
-            "rating": "HOLD"
           },
           "upsell": {
             "companyName": "Rush Enterprises, Inc."
@@ -122,49 +71,36 @@
               "summary": "Rush Enterprises is the only publicly traded, standalone commercial truck dealer in North America. With 120 locations, it sells 5.6% of new class 8 trucks as the largest truck dealer on the continent. Vehicle sales include class 4-8 new trucks as well as range of used commercial vehicles. Aftermarket parts and service are key drivers of profitability as they generate approximately 30% of revenue and 65% of gross profit. Rush’s class 8 customers include large fleets (32%), mid-size fleets (16%), vocational customers (40%), and owner-operators (12%). In 2019, Rush generated $5.8 billion in revenue."
             }
           },
-          "events": [
-            {
-              "eventType": "Commodity Channel Index",
-              "pricePeriod": "D",
-              "tradingHorizon": "S",
-              "tradeType": "L",
-              "imageUrl": "https://s.yimg.com/uc/fin/img/assets/generic.svg",
-              "startDate": 1782826200,
-              "endDate": 1782826200
-            }
-          ],
           "reports": [
             {
-              "id": "6185_Quantitative Report_1782259200000",
-              "headHtml": "Lowering target price to $73.00",
+              "id": "ARGUS_6185_QuantitativeReport_1797379200000",
+              "headHtml": "RUSHA: Lowering target price to $41.00",
               "provider": "Argus Research",
-              "reportDate": "2026-06-24T00:00:00Z",
-              "reportTitle": "Rush Enterprises Inc has an Investment Rating of HOLD; a target price of $73.000000; an Industry Subrating of High; a Management Subrating of Medium; a Safety Subrating of Medium; a Financial Strength Subrating of Medium; a Growth Subrating of Medium; and a Value Subrating of High.",
-              "targetPrice": 73,
-              "investmentRating": "Neutral",
+              "reportDate": "2026-12-16T00:00:00Z",
+              "reportTitle": "Rush Enterprises Inc has an Investment Rating of HOLD; a target price of $41.000000; an Industry Subrating of High; a Management Subrating of Medium; a Safety Subrating of Medium; a Financial Strength Subrating of Medium; a Growth Subrating of Medium; and a Value Subrating of Medium.",
+              "reportType": "Quantitative Report",
               "tickers": [
                 "RUSHA"
               ],
-              "title": "Rush Enterprises Inc has an Investment Rating of HOLD; a target price of $73.000000; an Industry Subrating of High; a Management Subrating of Medium; a Safety Subrating of Medium; a Financial Strength Subrating of Medium; a Growth Subrating of Medium; and a Value Subrating of High."
+              "title": "Lowering target price to $41.00"
             },
             {
-              "id": "6185_Quantitative Report_1781654400000",
-              "headHtml": "Raising target price to $74.00",
+              "id": "ARGUS_6185_QuantitativeReport_1796774400000",
+              "headHtml": "RUSHA: Raising target price to $51.00",
               "provider": "Argus Research",
-              "reportDate": "2026-06-17T00:00:00Z",
-              "reportTitle": "Rush Enterprises Inc has an Investment Rating of HOLD; a target price of $74.000000; an Industry Subrating of High; a Management Subrating of Medium; a Safety Subrating of Medium; a Financial Strength Subrating of Medium; a Growth Subrating of Medium; and a Value Subrating of High.",
-              "targetPrice": 74,
-              "investmentRating": "Neutral",
+              "reportDate": "2026-12-09T00:00:00Z",
+              "reportTitle": "Rush Enterprises Inc has an Investment Rating of HOLD; a target price of $51.000000; an Industry Subrating of High; a Management Subrating of Medium; a Safety Subrating of Medium; a Financial Strength Subrating of Medium; a Growth Subrating of Medium; and a Value Subrating of Medium.",
+              "reportType": "Quantitative Report",
               "tickers": [
                 "RUSHA"
               ],
-              "title": "Rush Enterprises Inc has an Investment Rating of HOLD; a target price of $74.000000; an Industry Subrating of High; a Management Subrating of Medium; a Safety Subrating of Medium; a Financial Strength Subrating of Medium; a Growth Subrating of Medium; and a Value Subrating of High."
+              "title": "Raising target price to $51.00"
             }
           ],
           "sigDevs": [
             {
-              "headline": "Rush Enterprises Q1 EPS USD 0.77",
-              "date": "2026-04-28"
+              "headline": "Rush Enterprises, Inc. Adopts $150 Million Stock Repurchase Program",
+              "date": "2026-12-01"
             }
           ]
         },

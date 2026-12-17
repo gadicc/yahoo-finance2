@@ -3,7 +3,7 @@
     "url": "https://query2.finance.yahoo.com/ws/insights/v2/finance/insights?lang=en-US&region=US&getAllResearchReports=true&reportsCount=2&symbol=AAPL",
     "method": "GET",
     "headers": {
-      "cookie": "",
+      "cookie": "[REDACTED]",
       "user-agent": "Mozilla/5.0 (compatible; yahoo-finance2/0.0.1)"
     }
   },
@@ -14,78 +14,28 @@
     "headers": {
       "age": "0",
       "cache-control": "public, max-age=300, stale-while-revalidate=120",
+      "content-encoding": "gzip",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 11 Jul 2026 09:30:48 GMT",
+      "date": "Thu, 17 Dec 2026 10:35:02 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
-      "set-cookie": [
-        "dflow=477; Expires=Sun, 11 Jul 2027 15:30:48 GMT; Max-Age=31557600; Domain=.yahoo.com; Path=/; SameSite=Lax; Secure; HttpOnly"
-      ],
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-market-analytics-api--mtls-baseline-production-ir2.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "17",
+      "x-envoy-decorator-operation": "finance-market-analytics-api--mtls-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "12",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "6o1qc15l543a8"
+      "y-rid": "2pace49li7emm"
     },
     "bodyJson": {
       "finance": {
         "result": {
           "symbol": "AAPL",
           "instrumentInfo": {
-            "technicalEvents": {
-              "provider": "Trading Central",
-              "sector": "Technology",
-              "shortTermOutlook": {
-                "stateDescription": "Recent bullish events outweigh bearish events.",
-                "direction": "Bullish",
-                "score": 4,
-                "scoreDescription": "Very Strong Bullish Evidence",
-                "sectorDirection": "Bullish",
-                "sectorScore": 3,
-                "sectorScoreDescription": "Strong Bullish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 3,
-                "indexScoreDescription": "Strong Bullish Evidence"
-              },
-              "intermediateTermOutlook": {
-                "stateDescription": "Recent bullish events outweigh bearish events.",
-                "direction": "Bullish",
-                "score": 2,
-                "scoreDescription": "Bullish Evidence",
-                "sectorDirection": "Bearish",
-                "sectorScore": 1,
-                "sectorScoreDescription": "Weak Bearish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 2,
-                "indexScoreDescription": "Bullish Evidence"
-              },
-              "longTermOutlook": {
-                "stateDescription": "There is one bullish event.",
-                "direction": "Bullish",
-                "score": 1,
-                "scoreDescription": "Weak Bullish Evidence",
-                "sectorDirection": "Bullish",
-                "sectorScore": 3,
-                "sectorScoreDescription": "Strong Bullish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 2,
-                "indexScoreDescription": "Bullish Evidence"
-              }
-            },
-            "keyTechnicals": {
-              "provider": "Trading Central",
-              "support": 271.41,
-              "resistance": 316.94,
-              "stopLoss": 289.938001
-            },
             "valuation": {
               "color": 0,
               "description": "Overvalued",
-              "discount": "-7%",
-              "relativeValue": "Premium",
               "provider": "Trading Central"
             }
           },
@@ -95,9 +45,9 @@
               "innovativeness": 0.9981,
               "hiring": 0.9512999999999999,
               "sustainability": 0.16519999999999999,
-              "insiderSentiments": 0.345,
-              "earningsReports": 0.8512000000000001,
-              "dividends": 0.065
+              "insiderSentiments": 0.0694,
+              "earningsReports": 0.8782,
+              "dividends": 0.0959
             },
             "sector": {
               "innovativeness": 0.5,
@@ -108,93 +58,226 @@
               "dividends": 0.5
             }
           },
-          "recommendation": {
-            "targetPrice": 375,
-            "provider": "Argus Research",
-            "rating": "BUY"
-          },
           "upsell": {
-            "msBullishSummary": [
-              "Apple offers an expansive ecosystem of tightly integrated hardware, software, and services that locks in customers and drives strong profitability.",
-              "We like Apple’s move to in-house chip development, which we think has accelerated its product development and increased its differentiation.",
-              "Apple has a stellar balance sheet and returns substantial cash flow to shareholders."
-            ],
-            "msBearishSummary": [
-              "Apple is prone to consumer spending and preferences, which creates cyclicality and opens the firm up to disruption.",
-              "Apple’s supply chain is highly concentrated in China and Taiwan, which opens up the firm to geopolitical risk. Attempts to diversify into other regions may pressure profitability or efficiency.",
-              "Regulators have a keen eye on Apple, and recent regulations have chipped away at parts of Apple’s sticky ecosystem. "
-            ],
             "companyName": "Apple Inc.",
-            "msBullishBearishSummariesPublishDate": 1783533976000,
             "upsellReportType": "MORNINGSTAR_ANALYST"
           },
           "upsellSearchDD": {
             "researchReports": {
-              "reportId": "MS_0P000000GY_AnalystReport_1783533976000",
-              "provider": "Morningstar",
-              "title": "Apple: Renewed Broadcom Agreement Adds AI Cherry on Top",
-              "reportDate": "2026-07-08T18:06:16Z",
-              "summary": "Apple is among the largest companies in the world, with a broad portfolio of hardware and software products targeted at consumers and businesses. Apple’s iPhone accounts for the majority of the firm's sales, and Apple’s other products, such as the Mac, iPad, and Watch, are designed around the iPhone as the focal point of an expansive software ecosystem. Apple has progressively worked to add new applications, such as streaming video, subscription bundles, and augmented reality. The firm designs its own software and semiconductors and works with subcontractors such as Foxconn and TSMC to build its products and chips. Slightly less than half of Apple’s sales come directly through its flagship stores, with the majority coming indirectly through partnerships and distribution. ",
-              "investmentRating": "Neutral"
+              "reportId": "ARGUS_2660_AnalystReport_1793708046000",
+              "provider": "Argus",
+              "title": "CEO Ternus takes over; raising target to $400",
+              "reportDate": "2026-11-03T12:14:06Z",
+              "summary": "Apple manufactures smartphones, tablets, PCs, software, and peripherals for a worldwide customer base. Its products include Mac desktop and mobile PCs, iPhone, iPad, Apple Watch, and various consumer products, including Air Pods, Beats headphones, and Apple TV. Apple services include App Store, iTunes, iCloud, Apple TV+, Apple Arcade, Apple Music, Apple Pay, and more."
             }
           },
-          "events": [
-            {
-              "eventType": "Price Crosses Moving Average",
-              "pricePeriod": "D",
-              "tradingHorizon": "S",
-              "tradeType": "L",
-              "imageUrl": "https://s.yimg.com/uc/fin/img/assets/generic.svg",
-              "startDate": 1782999000,
-              "endDate": 1782999000
-            }
-          ],
           "reports": [
             {
-              "id": "47463_Stock Picks_1782732543000",
-              "headHtml": "Weekly Stock List",
+              "id": "ARGUS_49026_TopBottomInsiderActivity_1796124384000",
+              "headHtml": "Daily – Vickers Top Buyers & Sellers for 12/01/2026",
               "provider": "Argus Research",
-              "reportDate": "2026-06-29T11:29:03Z",
-              "reportTitle": "Argus Research believes that Sustainable Impact investing is smart investing. We recently updated our Sustainable Growth Theme Model Portfolio and added just one company (Nasdaq Inc.). That might seem like a small number, but the list does turn over and the current list does look very different than it did a year ago. We dig deep when researching this theme, deploying multiple screens and analyzing many different metrics to give us confidence that the companies we select rightly deserve a spot on our roster. Companies committed to Sustainable Impact values reflect positive traits from management, and those often translate into better business. ESG (Environmental, Social, Governance) investing has come a long way and continues to grow. According to the Global Sustainable Investment Association, global assets under management in ESG strategies were $30 trillion in 2022, up from $23 trillion in 2016. The discipline, originally known as Socially Responsible Investing, focused at first on excluding companies that conducted business in South Africa, or participated in industries such as tobacco, alcohol, and firearms. In time, the list of industries to avoid increased to include soft drinks, fast food, and oil and gas, among numerous others. But the performance of these initial strategies lagged. Now, instead of merely identifying industries to avoid, the discipline promotes \"sustainable\" business practices across industries that have an \"impact\" on global issues such as climate, hunger, poverty, disease, shelter, and workers' rights. At Argus, we track ESG progress at specific companies as part of our Management analysis (one of the points in our proprietary Six-Point Valuation System). In addition to reviewing and measuring the ESG proclamations from companies under coverage, we partner with an ESG research firm, JUST Capital, and leverage its analysis and insights. JUST Capital's mission is to drive measurable corporate change to create a stakeholder-centric form of capitalism that reflects the priorities of the American public. JUST utilizes a combination of data-driven research and strategic engagement in an attempt to shift norms and practices in corporate America and the financial markets. JUST ESG Custom Ratings rank stocks in the Russell 1000 on criteria using a scale of 1-100. Drawing on the JUST Capital rankings, we have compiled focused lists of companies followed by Argus Research that are in position to have this type of \"sustainable impact\" on the environment, workplace, community, and marketplace. These firms have exemplary records not only in delivering on the bottom line, but also in improving the environment, contributing to community relations, and showing respect for their employees. Here are some of the stocks that are currently held in the Argus Sustainable Growth Model Portfolio.",
+              "reportDate": "2026-12-01T11:26:24Z",
+              "reportTitle": "The Vickers Top Buyers & Sellers is a daily report that identifies the five companies the largest insider purchase transactions based on the dollar value of the transactions as well as the five companies the largest insider sales transactions based on the dollar value of the transactions.",
+              "reportType": "Top/Bottom Insider Activity",
               "tickers": [
-                "GOOGL",
-                "DE",
+                "AON",
                 "AAPL",
-                "NDAQ",
-                "ADI",
-                "AEP",
-                "ECL",
-                "MSFT",
-                "TMUS",
-                "TFC",
-                "MA",
-                "LLY",
-                "TRV",
-                "GE",
-                "WMT"
+                "BG",
+                "RELY",
+                "ANF",
+                "APLD",
+                "RL",
+                "FIVN",
+                "ESTC",
+                "ETN"
               ],
-              "title": "Argus Research believes that Sustainable Impact investing is smart investing. We recently updated our Sustainable Growth Theme Model Portfolio and added just one company (Nasdaq Inc.). That might seem like a small number, but the list does turn over and the current list does look very different than it did a year ago. We dig deep when researching this theme, deploying multiple screens and analyzing many different metrics to give us confidence that the companies we select rightly deserve a spot on our roster. Companies committed to Sustainable Impact values reflect positive traits from management, and those often translate into better business. ESG (Environmental, Social, Governance) investing has come a long way and continues to grow. According to the Global Sustainable Investment Association, global assets under management in ESG strategies were $30 trillion in 2022, up from $23 trillion in 2016. The discipline, originally known as Socially Responsible Investing, focused at first on excluding companies that conducted business in South Africa, or participated in industries such as tobacco, alcohol, and firearms. In time, the list of industries to avoid increased to include soft drinks, fast food, and oil and gas, among numerous others. But the performance of these initial strategies lagged. Now, instead of merely identifying industries to avoid, the discipline promotes \"sustainable\" business practices across industries that have an \"impact\" on global issues such as climate, hunger, poverty, disease, shelter, and workers' rights. At Argus, we track ESG progress at specific companies as part of our Management analysis (one of the points in our proprietary Six-Point Valuation System). In addition to reviewing and measuring the ESG proclamations from companies under coverage, we partner with an ESG research firm, JUST Capital, and leverage its analysis and insights. JUST Capital's mission is to drive measurable corporate change to create a stakeholder-centric form of capitalism that reflects the priorities of the American public. JUST utilizes a combination of data-driven research and strategic engagement in an attempt to shift norms and practices in corporate America and the financial markets. JUST ESG Custom Ratings rank stocks in the Russell 1000 on criteria using a scale of 1-100. Drawing on the JUST Capital rankings, we have compiled focused lists of companies followed by Argus Research that are in position to have this type of \"sustainable impact\" on the environment, workplace, community, and marketplace. These firms have exemplary records not only in delivering on the bottom line, but also in improving the environment, contributing to community relations, and showing respect for their employees. Here are some of the stocks that are currently held in the Argus Sustainable Growth Model Portfolio."
+              "title": "Daily – Vickers Top Buyers & Sellers for 12/01/2026"
             },
             {
-              "id": "47459_Technical Analysis_1782731331000",
-              "headHtml": "Technical Assessment: Bullish in the Intermediate-Term",
+              "id": "ARGUS_49015_StockPicks_1796046421000",
+              "headHtml": "Weekly Stock List",
               "provider": "Argus Research",
-              "reportDate": "2026-06-29T11:08:51Z",
-              "reportTitle": "Since the major indices peaked at all-time closing highs (ATHs) on June 2, we have witnessed an increase in price volatility to the downside and the upside. On June 10, the six-day rate-of-change (ROC) on the S&P 500 (SPX) fell to -4.5%. By June 18, it had reversed to +3.2%, and then by June 24 it fell to -2.6%. For the Nasdaq 100 (QQQ), the sequence of six-day returns went from -7% to +6.8% to -4.4%.",
+              "reportDate": "2026-11-30T13:47:01Z",
+              "reportTitle": "Today is the final day of an incredibly volatile November on Wall Street. It's also Cyber Monday, which, together with Black Friday, kicks off the holiday spending season. In addition to offers from the big box retailers, there appear to be sales on Wall Street as well after the major downdraft in November. We believe some good companies with strong managements and sound fundamentals were swept up in the action. For our list this week, we used the Argus Screening Tool to help identify some of the biggest market-cap stocks we cover that are below their 52-week highs. The top 10 are listed here and are all rated BUY at Argus.",
+              "reportType": "Stock Picks",
               "tickers": [
+                "MSFT",
+                "NVDA",
+                "META",
+                "GOOGL",
                 "AAPL",
-                "UNH"
+                "AVGO",
+                "LLY",
+                "AMZN",
+                "WMT",
+                "TSM"
               ],
-              "title": "Since the major indices peaked at all-time closing highs (ATHs) on June 2, we have witnessed an increase in price volatility to the downside and the upside. On June 10, the six-day rate-of-change (ROC) on the S&P 500 (SPX) fell to -4.5%. By June 18, it had reversed to +3.2%, and then by June 24 it fell to -2.6%. For the Nasdaq 100 (QQQ), the sequence of six-day returns went from -7% to +6.8% to -4.4%."
+              "title": "Argus Quick Note: Weekly Stock List for 11/30/2026: Cyber Monday"
             }
           ],
           "sigDevs": [
             {
-              "headline": "Apple Introduces Updates To Apple Creator Studio",
-              "date": "2026-06-30"
+              "headline": "Soros Fund Management Cuts Stake in In Apple, Amazon, Disney; Raises in Intel",
+              "date": "2026-11-13"
             }
           ],
           "secReports": [
+            {
+              "id": "0001140361-26-042798_320193",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1794182400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0000320193/000114036126042798/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/AAPL/0001140361-26-042798_320193",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000114036126042798/ef20085077_8k.htm"
+                },
+                {
+                  "type": "EX-1.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000114036126042798/ef20085077_ex1-1.htm"
+                },
+                {
+                  "type": "EX-4.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000114036126042798/ef20085077_ex4-1.htm"
+                },
+                {
+                  "type": "EX-5.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000114036126042798/ef20085077_ex5-1.htm"
+                }
+              ]
+            },
+            {
+              "id": "0000320193-26-000026_320193",
+              "type": "Periodic Financial Reports",
+              "title": "10-K : Periodic Financial Reports",
+              "description": "Annual report pursuant to Section 13 and 15(d)",
+              "filingDate": 1793664000000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0000320193/000032019326000026/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/AAPL/0000320193-26-000026_320193",
+              "formType": "10-K",
+              "exhibits": [
+                {
+                  "type": "10-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019326000026/aapl-20260926.htm"
+                },
+                {
+                  "type": "EX-10.13",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019326000026/a10-kexhibit101309262026.htm"
+                },
+                {
+                  "type": "EX-10.14",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019326000026/a10-kexhibit101409262026.htm"
+                },
+                {
+                  "type": "EX-10.15",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019326000026/a10-kexhibit101509262026.htm"
+                },
+                {
+                  "type": "EX-10.16",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019326000026/a10-kexhibit101609262026.htm"
+                },
+                {
+                  "type": "EX-19.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019326000026/a10-kexhibit1919262026.htm"
+                },
+                {
+                  "type": "EX-21.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019326000026/a10-kexhibit21109262026.htm"
+                },
+                {
+                  "type": "EX-23.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019326000026/a10-kexhibit23109262026.htm"
+                },
+                {
+                  "type": "EX-31.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019326000026/a10-kexhibit31109262026.htm"
+                },
+                {
+                  "type": "EX-31.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019326000026/a10-kexhibit31209262026.htm"
+                },
+                {
+                  "type": "EX-32.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019326000026/a10-kexhibit32109262026.htm"
+                },
+                {
+                  "type": "EX-4.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019326000026/a10-kexhibit4109262026.htm"
+                }
+              ]
+            },
+            {
+              "id": "0000320193-26-000024_320193",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1793577600000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0000320193/000032019326000024/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/AAPL/0000320193-26-000024_320193",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019326000024/a8-kex991q4202609262026.htm"
+                },
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019326000024/aapl-20261102.htm"
+                }
+              ]
+            },
+            {
+              "id": "0000320193-26-000020_320193",
+              "type": "Periodic Financial Reports",
+              "title": "10-Q : Periodic Financial Reports",
+              "description": "Quarterly report pursuant to Section 13 or 15(d)",
+              "filingDate": 1785456000000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0000320193/000032019326000020/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/AAPL/0000320193-26-000020_320193",
+              "formType": "10-Q",
+              "exhibits": [
+                {
+                  "type": "10-Q",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019326000020/aapl-20260627.htm"
+                },
+                {
+                  "type": "EX-31.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019326000020/a10-qexhibit31106272026.htm"
+                },
+                {
+                  "type": "EX-31.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019326000020/a10-qexhibit31206272026.htm"
+                },
+                {
+                  "type": "EX-32.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019326000020/a10-qexhibit32106272026.htm"
+                }
+              ]
+            },
+            {
+              "id": "0000320193-26-000018_320193",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1785369600000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0000320193/000032019326000018/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/AAPL/0000320193-26-000018_320193",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019326000018/aapl-20260730.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019326000018/a8-kex991q3202606272026.htm"
+                }
+              ]
+            },
             {
               "id": "0000320193-26-000013_320193",
               "type": "Periodic Financial Reports",
@@ -1174,157 +1257,6 @@
                   "type": "EXCEL",
                   "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0000320193/000032019324000067/Financial_Report.xlsx",
                   "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0000320193/000032019324000067/Financial_Report.xlsx"
-                }
-              ]
-            },
-            {
-              "id": "0001140361-24-010155_320193",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1709078400000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0000320193/000114036124010155/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/AAPL/0001140361-24-010155_320193",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000114036124010155/ny20022580x1_8k.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0000320193/000114036124010155/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0000320193/000114036124010155/Financial_Report.xlsx"
-                }
-              ]
-            },
-            {
-              "id": "0001193125-24-036431_320193",
-              "type": "Tender Offer/Acquisition Reports",
-              "title": "SC 13G/A : Tender Offer/Acquisition Reports",
-              "description": "Schedule filed to report acquisition of beneficial ownership of 5% or more of a class of equity securities by passive investors and certain institutions",
-              "filingDate": 1707868800000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001067983/000119312524036431/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/AAPL/0001193125-24-036431_320193",
-              "formType": "SC 13G/A",
-              "exhibits": [
-                {
-                  "type": "EX-99.A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000119312524036431/d751537dex99a.htm"
-                },
-                {
-                  "type": "EX-99.B",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000119312524036431/d751537dex99b.htm"
-                },
-                {
-                  "type": "EX-99.A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001067983/000119312524036431/d751537dex99a.htm"
-                },
-                {
-                  "type": "EX-99.B",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001067983/000119312524036431/d751537dex99b.htm"
-                },
-                {
-                  "type": "SC 13G/A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000119312524036431/d751537dsc13ga.htm"
-                },
-                {
-                  "type": "SC 13G/A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001067983/000119312524036431/d751537dsc13ga.htm"
-                }
-              ]
-            },
-            {
-              "id": "0000320193-24-000006_320193",
-              "type": "Periodic Financial Reports",
-              "title": "10-Q : Periodic Financial Reports",
-              "description": "Quarterly report pursuant to Section 13 or 15(d)",
-              "filingDate": 1706832000000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0000320193/000032019324000006/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/AAPL/0000320193-24-000006_320193",
-              "formType": "10-Q",
-              "exhibits": [
-                {
-                  "type": "10-Q",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019324000006/aapl-20231230.htm"
-                },
-                {
-                  "type": "EX-31.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019324000006/a10-qexhibit31112302023.htm"
-                },
-                {
-                  "type": "EX-31.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019324000006/a10-qexhibit31212302023.htm"
-                },
-                {
-                  "type": "EX-32.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019324000006/a10-qexhibit32112302023.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0000320193/000032019324000006/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0000320193/000032019324000006/Financial_Report.xlsx"
-                }
-              ]
-            },
-            {
-              "id": "0000320193-24-000005_320193",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1706745600000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0000320193/000032019324000005/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/AAPL/0000320193-24-000005_320193",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019324000005/a8-kex991q1202412302023.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0000320193/000032019324000005/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0000320193/000032019324000005/Financial_Report.xlsx"
-                },
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000032019324000005/aapl-20240201.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001308179-24-000011_320193",
-              "type": "Proxy Statements",
-              "title": "DEFA14A : Proxy Statements",
-              "description": "Definitive additional proxy soliciting materials including Rule 14(a)(12) material. Note: Submission type DEFA14A can be filed as part of Form 8-K. For filers subject to 8-K filing requirements we recommend the use of the 8-K combined form type as the easiest method for fulfilling your filing requirement for both forms",
-              "filingDate": 1704931200000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0000320193/000130817924000011/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/AAPL/0001308179-24-000011_320193",
-              "formType": "DEFA14A",
-              "exhibits": [
-                {
-                  "type": "DEFA14A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000130817924000011/laapl2024_defa14a.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001308179-24-000010_320193",
-              "type": "Proxy Statements",
-              "title": "DEF 14A : Proxy Statements",
-              "description": "Definitive proxy statements",
-              "filingDate": 1704931200000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0000320193/000130817924000010/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/AAPL/0001308179-24-000010_320193",
-              "formType": "DEF 14A",
-              "exhibits": [
-                {
-                  "type": "DEF 14A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000130817924000010/laapl2024_def14a.htm"
-                },
-                {
-                  "type": "DEF 14A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000320193/000130817924000010/laapl2024_def14a.pdf"
                 }
               ]
             }

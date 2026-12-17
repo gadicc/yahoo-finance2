@@ -3,7 +3,7 @@
     "url": "https://query2.finance.yahoo.com/ws/insights/v2/finance/insights?lang=en-US&region=US&getAllResearchReports=true&reportsCount=2&symbol=AMZN",
     "method": "GET",
     "headers": {
-      "cookie": "dflow=477",
+      "cookie": "[REDACTED]",
       "user-agent": "Mozilla/5.0 (compatible; yahoo-finance2/0.0.1)"
     }
   },
@@ -14,74 +14,28 @@
     "headers": {
       "age": "0",
       "cache-control": "public, max-age=300, stale-while-revalidate=120",
+      "content-encoding": "gzip",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 11 Jul 2026 09:30:49 GMT",
+      "date": "Thu, 17 Dec 2026 10:35:08 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-market-analytics-api--mtls-production-ir2.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "16",
+      "x-envoy-decorator-operation": "finance-market-analytics-api--mtls-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "13",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "7bcme3pl543a9"
+      "y-rid": "4s44pd9li7ems"
     },
     "bodyJson": {
       "finance": {
         "result": {
           "symbol": "AMZN",
           "instrumentInfo": {
-            "technicalEvents": {
-              "provider": "Trading Central",
-              "sector": "Consumer Cyclical",
-              "shortTermOutlook": {
-                "stateDescription": "Recent bullish events outweigh bearish events.",
-                "direction": "Bullish",
-                "score": 4,
-                "scoreDescription": "Very Strong Bullish Evidence",
-                "sectorDirection": "Bullish",
-                "sectorScore": 3,
-                "sectorScoreDescription": "Strong Bullish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 3,
-                "indexScoreDescription": "Strong Bullish Evidence"
-              },
-              "intermediateTermOutlook": {
-                "stateDescription": "Recent bearish events outweigh bullish events.",
-                "direction": "Bearish",
-                "score": 2,
-                "scoreDescription": "Bearish Evidence",
-                "sectorDirection": "Bullish",
-                "sectorScore": 1,
-                "sectorScoreDescription": "Weak Bullish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 2,
-                "indexScoreDescription": "Bullish Evidence"
-              },
-              "longTermOutlook": {
-                "stateDescription": "All events are bullish.",
-                "direction": "Bullish",
-                "score": 2,
-                "scoreDescription": "Bullish Evidence",
-                "sectorDirection": "Neutral",
-                "sectorScore": 0,
-                "sectorScoreDescription": "Neutral Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 2,
-                "indexScoreDescription": "Bullish Evidence"
-              }
-            },
-            "keyTechnicals": {
-              "provider": "Trading Central",
-              "support": 228.97,
-              "resistance": 250.5,
-              "stopLoss": 226.987005
-            },
             "valuation": {
               "color": 0.5,
               "description": "Near Fair Value",
-              "discount": "8%",
               "provider": "Trading Central"
             }
           },
@@ -91,8 +45,8 @@
               "innovativeness": 0.9902,
               "hiring": 0.9773000000000001,
               "sustainability": 0.40880000000000005,
-              "insiderSentiments": 0.024900000000000002,
-              "earningsReports": 0.8752
+              "insiderSentiments": 0.0288,
+              "earningsReports": 0.8416
             },
             "sector": {
               "innovativeness": 0.5,
@@ -103,123 +57,382 @@
               "dividends": 0.5
             }
           },
-          "recommendation": {
-            "targetPrice": 325,
-            "provider": "Argus Research",
-            "rating": "BUY"
-          },
           "upsell": {
-            "msBullishSummary": [
-              "Amazon is the clear leader in e-commerce and enjoys unrivaled scale to continue to invest in growth opportunities and drive the very best customer experience.\n\n",
-              "High-margin advertising and AWS are growing faster than the corporate average, which should continue to boost profitability over the next several years.",
-              "Amazon Prime memberships help attract and retain customers who spend more with Amazon; this reinforces a powerful network effect while bringing in recurring and high-margin revenue."
-            ],
-            "msBearishSummary": [
-              "Regulatory concerns are rising for large technology firms, including Amazon. The firm may face increasing regulatory and compliance issues as it expands internationally.",
-              "New investments, notably in fulfillment, delivery, and AWS should dampen free cash flow growth. AWS investments for AI have been substantial and are likely to remain elevated for several years.",
-              "Amazon may not be as successful in penetrating new retail categories, such as luxury goods, due to consumer preferences and an improved e-commerce experience from larger retailers. The same applies to international expansion."
-            ],
             "companyName": "Amazon.com, Inc.",
-            "msBullishBearishSummariesPublishDate": 1781131995000,
             "upsellReportType": "MORNINGSTAR_ANALYST"
           },
           "upsellSearchDD": {
             "researchReports": {
-              "reportId": "MS_0P000000B7_AnalystReport_1781131995000",
+              "reportId": "MS_0P000000B7_AnalystReport_1793751126000",
               "provider": "Morningstar",
-              "title": "Amazon: Officially Launches Supply Chain Services; Unlikely to Make a Near-Term Impact",
-              "reportDate": "2026-06-10T22:53:15Z",
-              "summary": "Amazon is the leading online retailer and marketplace for third party sellers. Retail related revenue represents approximately 74% of total, followed by Amazon Web Services (17%), and advertising services (9%). International segments constitute 22% of Amazon's total revenue, led by Germany, the United Kingdom, and Japan. ",
-              "investmentRating": "Bullish"
+              "title": "Amazon Earnings: Cloud Demand Improves, but Cash Recovery Is Further Away",
+              "reportDate": "2026-11-04T00:12:06Z",
+              "summary": "Amazon.com operates an online marketplace, sells merchandise directly, and provides fulfillment and advertising services to merchants and brands. Prime combines delivery benefits with digital content to encourage repeat purchases. Amazon Web Services supplies computing, storage, databases, and artificial intelligence services. The company reports North America, international, and AWS segments; advertising and subscriptions are included within the geographic segments. AWS accounts for roughly one-fifth of revenue and the majority of operating income. "
             }
           },
-          "events": [
-            {
-              "eventType": "Price Crosses Moving Average",
-              "pricePeriod": "W",
-              "tradingHorizon": "I",
-              "tradeType": "L",
-              "imageUrl": "https://s.yimg.com/uc/fin/img/assets/generic.svg",
-              "startDate": 1783085400,
-              "endDate": 1783085400
-            }
-          ],
           "reports": [
             {
-              "id": "47259_Stock Picks_1780919958000",
+              "id": "ARGUS_49015_StockPicks_1796046421000",
               "headHtml": "Weekly Stock List",
               "provider": "Argus Research",
-              "reportDate": "2026-06-08T11:59:18Z",
-              "reportTitle": "AI is helping lift profits at consumer companies on multiple levels. It allows companies to better understand their customers, which can improve target marketing and customization. Companies can hone menus, goods, and services to achieve broader appeal and to reach new audiences. Consumer companies are also harnessing AI technology to help with processes, inventory control, and supply-chain management, and in many other ways. By way of examples, restaurants are using smart robots to take orders, and prep and serve food. They also have front and back offices, and AI is helping make both more efficient and cost effective. As well, consumer companies utilize a lot of data, and AI helps elevate the use of that data. We recently concluded our five-part webinar series on AI, looking at how different industries are using AI. Our final event spotlighted consumer companies. For this week's list, we offer details on the BUY-rated stocks we highlighted during the webinar.",
+              "reportDate": "2026-11-30T13:47:01Z",
+              "reportTitle": "Today is the final day of an incredibly volatile November on Wall Street. It's also Cyber Monday, which, together with Black Friday, kicks off the holiday spending season. In addition to offers from the big box retailers, there appear to be sales on Wall Street as well after the major downdraft in November. We believe some good companies with strong managements and sound fundamentals were swept up in the action. For our list this week, we used the Argus Screening Tool to help identify some of the biggest market-cap stocks we cover that are below their 52-week highs. The top 10 are listed here and are all rated BUY at Argus.",
+              "reportType": "Stock Picks",
               "tickers": [
-                "TJX",
-                "ULTA",
-                "KO",
-                "F",
-                "CAKE",
-                "EXPE",
-                "BUD",
-                "TOL",
-                "WSM",
-                "COST",
-                "ETSY",
-                "CAVA",
-                "CVNA",
-                "BKNG",
+                "MSFT",
+                "NVDA",
+                "META",
+                "GOOGL",
+                "AAPL",
+                "AVGO",
+                "LLY",
                 "AMZN",
-                "CART",
-                "WMT"
+                "WMT",
+                "TSM"
               ],
-              "title": "AI is helping lift profits at consumer companies on multiple levels. It allows companies to better understand their customers, which can improve target marketing and customization. Companies can hone menus, goods, and services to achieve broader appeal and to reach new audiences. Consumer companies are also harnessing AI technology to help with processes, inventory control, and supply-chain management, and in many other ways. By way of examples, restaurants are using smart robots to take orders, and prep and serve food. They also have front and back offices, and AI is helping make both more efficient and cost effective. As well, consumer companies utilize a lot of data, and AI helps elevate the use of that data. We recently concluded our five-part webinar series on AI, looking at how different industries are using AI. Our final event spotlighted consumer companies. For this week's list, we offer details on the BUY-rated stocks we highlighted during the webinar."
+              "title": "Argus Quick Note: Weekly Stock List for 11/30/2026: Cyber Monday"
             },
             {
-              "id": "47162_Thematic Portfolio_1779968001000",
-              "headHtml": "The Argus Sustainable Growth Theme Model Portfolio",
+              "id": "ARGUS_49004_ThematicPortfolio_1795795508000",
+              "headHtml": "Argus Sustainable Growth Stocks",
               "provider": "Argus Research",
-              "reportDate": "2026-05-28T11:33:21Z",
+              "reportDate": "2026-11-27T16:05:08Z",
               "reportTitle": "Sustainable Impact Investing is gaining traction not only with Argus Research clients but also with the global investment community. As assets have flowed in over the past 40 years, Sustainable Investing has evolved. The discipline, originally known as Socially Responsible Investing, first focused on excluding companies that conducted business in South Africa, or participated in industries such as tobacco, alcohol, and firearms. In time, the list of industries to avoid increased to include soft drinks, fast food, and oil and gas, among numerous others.  Performance of initial strategies lagged, and the approach has been modified. Now, instead of merely identifying industries to avoid, the discipline promotes \"sustainable\" business practices across all industries that can have an \"impact\" on global issues such as climate, hunger, poverty, disease, shelter, and workers' rights. Given the strategy's focus on leading management practices, we expect the growth curve for Sustainable Investing to again slope upward in the years ahead.",
+              "reportType": "Thematic Portfolio",
               "tickers": [
                 "TT",
                 "GOOGL",
                 "DE",
-                "AAPL",
                 "NDAQ",
+                "AAPL",
                 "AVGO",
                 "ADI",
                 "JPM",
-                "JNJ",
                 "MRK",
+                "JNJ",
                 "TXN",
                 "MSFT",
                 "TFC",
-                "GLW",
+                "COST",
                 "MA",
+                "RTX",
                 "LLY",
                 "SPGI",
                 "TRV",
                 "GE",
+                "KLAC",
                 "NVDA",
-                "NOC",
-                "KO",
                 "KMI",
-                "AEP",
                 "GS",
-                "ECL",
-                "TMUS",
-                "ETN",
+                "AEP",
+                "TMO",
+                "SCHW",
                 "AMZN",
+                "ETN",
                 "WMT"
               ],
-              "title": "Sustainable Impact Investing is gaining traction not only with Argus Research clients but also with the global investment community. As assets have flowed in over the past 40 years, Sustainable Investing has evolved. The discipline, originally known as Socially Responsible Investing, first focused on excluding companies that conducted business in South Africa, or participated in industries such as tobacco, alcohol, and firearms. In time, the list of industries to avoid increased to include soft drinks, fast food, and oil and gas, among numerous others.  Performance of initial strategies lagged, and the approach has been modified. Now, instead of merely identifying industries to avoid, the discipline promotes \"sustainable\" business practices across all industries that can have an \"impact\" on global issues such as climate, hunger, poverty, disease, shelter, and workers' rights. Given the strategy's focus on leading management practices, we expect the growth curve for Sustainable Investing to again slope upward in the years ahead."
+              "title": "Argus Sustainable Growth Stocks"
             }
           ],
           "sigDevs": [
             {
-              "headline": "Amazon Web Services Partners With Warner Bros. Discovery On Agentic AI Advertising Platform",
-              "date": "2026-07-08"
+              "headline": "STMicroelectronics Issues Warrant To AWS For Up To 13.6 Mln Share Acquisition",
+              "date": "2026-12-16"
             }
           ],
           "secReports": [
+            {
+              "id": "0001104659-26-134848_1018724",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1796342400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000110465926134848/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001104659-26-134848_1018724",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926134848/tm2631152d1_8k.htm"
+                },
+                {
+                  "type": "EX-4.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926134848/tm2631152d1_ex4-1.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926134848/tm2631152d1_ex99-1.htm"
+                },
+                {
+                  "type": "EX-99.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926134848/tm2631152d1_ex99-2.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001018724-26-000040_1018724",
+              "type": "Periodic Financial Reports",
+              "title": "10-Q : Periodic Financial Reports",
+              "description": "Quarterly report pursuant to Section 13 or 15(d)",
+              "filingDate": 1793318400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000101872426000040/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001018724-26-000040_1018724",
+              "formType": "10-Q",
+              "exhibits": [
+                {
+                  "type": "10-Q",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000040/amzn-20260930.htm"
+                },
+                {
+                  "type": "EX-10.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000040/amzn-20260930xex101.htm"
+                },
+                {
+                  "type": "EX-10.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000040/amzn-20260930xex102.htm"
+                },
+                {
+                  "type": "EX-10.3",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000040/amzn-20260930xex103.htm"
+                },
+                {
+                  "type": "EX-31.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000040/amzn-20260930xex311.htm"
+                },
+                {
+                  "type": "EX-31.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000040/amzn-20260930xex312.htm"
+                },
+                {
+                  "type": "EX-32.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000040/amzn-20260930xex321.htm"
+                },
+                {
+                  "type": "EX-32.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000040/amzn-20260930xex322.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001018724-26-000038_1018724",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1793232000000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000101872426000038/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001018724-26-000038_1018724",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000038/amzn-20261029.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000038/amzn-20260930xex991.htm"
+                },
+                {
+                  "type": "EX-99.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000038/amzn-20260930xex992.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-110227_1018724",
+              "type": "Trading Registrations",
+              "title": "8-A12B : Trading Registrations",
+              "description": "Form for the registration / listing of a class of securities on a national securities exchange pursuant to Section 12(b)",
+              "filingDate": 1790208000000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000110465926110227/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001104659-26-110227_1018724",
+              "formType": "8-A12B",
+              "exhibits": [
+                {
+                  "type": "8-A12B",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926110227/tm2625860d1_8a12b.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-107526_1018724",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1789344000000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000110465926107526/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001104659-26-107526_1018724",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926107526/tm2624614d5_8k.htm"
+                },
+                {
+                  "type": "EX-1.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926107526/tm2624614d5_ex1-1.htm"
+                },
+                {
+                  "type": "EX-4.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926107526/tm2624614d5_ex4-1.htm"
+                },
+                {
+                  "type": "EX-5.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926107526/tm2624614d5_ex5-1.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001018724-26-000036_1018724",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1788912000000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000101872426000036/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001018724-26-000036_1018724",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000036/amzn-20260908.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-096195_1018724",
+              "type": "Offering Registrations",
+              "title": "S-4/A : Offering Registrations",
+              "description": "Registration of securities issued in business combination transactions",
+              "filingDate": 1786665600000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000110465926096195/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001104659-26-096195_1018724",
+              "formType": "S-4/A",
+              "exhibits": [
+                {
+                  "type": "S-4/A",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926096195/tm2617924-3_s4a.htm"
+                },
+                {
+                  "type": "EX-23.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926096195/tm2617924d4_ex23-1.htm"
+                },
+                {
+                  "type": "EX-23.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926096195/tm2617924d4_ex23-2.htm"
+                },
+                {
+                  "type": "EX-8.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926096195/tm2617924d4_ex8-1.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001018724-26-000026_1018724",
+              "type": "Periodic Financial Reports",
+              "title": "10-Q : Periodic Financial Reports",
+              "description": "Quarterly report pursuant to Section 13 or 15(d)",
+              "filingDate": 1785456000000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000101872426000026/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001018724-26-000026_1018724",
+              "formType": "10-Q",
+              "exhibits": [
+                {
+                  "type": "10-Q",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000026/amzn-20260630.htm"
+                },
+                {
+                  "type": "EX-10.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000026/amzn-20260630xex102.htm"
+                },
+                {
+                  "type": "EX-10.3",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000026/amzn-20260630xex103.htm"
+                },
+                {
+                  "type": "EX-31.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000026/amzn-20260630xex311.htm"
+                },
+                {
+                  "type": "EX-31.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000026/amzn-20260630xex312.htm"
+                },
+                {
+                  "type": "EX-32.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000026/amzn-20260630xex321.htm"
+                },
+                {
+                  "type": "EX-32.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000026/amzn-20260630xex322.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-089294_1018724",
+              "type": "Offering Registrations",
+              "title": "S-4 : Offering Registrations",
+              "description": "Registration of securities issued in business combination transactions",
+              "filingDate": 1785456000000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000110465926089294/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001104659-26-089294_1018724",
+              "formType": "S-4",
+              "exhibits": [
+                {
+                  "type": "S-4",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926089294/tm2617924-1_s4.htm"
+                },
+                {
+                  "type": "EX-FILING FEES",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926089294/tm2617924d1_ex-filingfees.htm"
+                },
+                {
+                  "type": "EX-10.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926089294/tm2617924d2_ex10-1.htm"
+                },
+                {
+                  "type": "EX-23.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926089294/tm2617924d2_ex23-1.htm"
+                },
+                {
+                  "type": "EX-23.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926089294/tm2617924d2_ex23-2.htm"
+                },
+                {
+                  "type": "EX-5.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926089294/tm2617924d2_ex5-1.htm"
+                },
+                {
+                  "type": "EX-8.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926089294/tm2617924d2_ex8-1.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926089294/tm2617924d2_ex99-1.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001018724-26-000024_1018724",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1785369600000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000101872426000024/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001018724-26-000024_1018724",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000024/amzn-20260730.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000024/amzn-20260630xex991.htm"
+                },
+                {
+                  "type": "EX-99.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000024/amzn-20260630xex992.htm"
+                }
+              ]
+            },
             {
               "id": "0001104659-26-082293_1018724",
               "type": "Corporate Changes & Voting Matters",
@@ -231,6 +444,10 @@
               "formType": "8-K",
               "exhibits": [
                 {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926082293/tm2619352d4_8k.htm"
+                },
+                {
                   "type": "EX-1.1",
                   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926082293/tm2619352d4_ex1-1.htm"
                 },
@@ -241,10 +458,6 @@
                 {
                   "type": "EX-5.1",
                   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926082293/tm2619352d4_ex5-1.htm"
-                },
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926082293/tm2619352d4_8k.htm"
                 }
               ]
             },
@@ -421,22 +634,6 @@
               ]
             },
             {
-              "id": "0001104659-26-041026_1018724",
-              "type": "Proxy Statements",
-              "title": "DEF 14A : Proxy Statements",
-              "description": "Definitive proxy statements",
-              "filingDate": 1775692800000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000110465926041026/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001104659-26-041026_1018724",
-              "formType": "DEF 14A",
-              "exhibits": [
-                {
-                  "type": "DEF 14A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926041026/tm261382-1_def14a.htm"
-                }
-              ]
-            },
-            {
               "id": "0001104659-26-041036_1018724",
               "type": "Annual Report to Shareholders",
               "title": "ARS : Annual Report to Shareholders",
@@ -449,6 +646,22 @@
                 {
                   "type": "ARS",
                   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926041036/tm263815d4_ars.pdf"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-041026_1018724",
+              "type": "Proxy Statements",
+              "title": "DEF 14A : Proxy Statements",
+              "description": "Definitive proxy statements",
+              "filingDate": 1775692800000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000110465926041026/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001104659-26-041026_1018724",
+              "formType": "DEF 14A",
+              "exhibits": [
+                {
+                  "type": "DEF 14A",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465926041026/tm261382-1_def14a.htm"
                 }
               ]
             },
@@ -915,38 +1128,6 @@
               ]
             },
             {
-              "id": "0001104659-25-033453_1018724",
-              "type": "Annual Report to Shareholders",
-              "title": "ARS : Annual Report to Shareholders",
-              "description": "Annual report to security holders",
-              "filingDate": 1744243200000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000110465925033453/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001104659-25-033453_1018724",
-              "formType": "ARS",
-              "exhibits": [
-                {
-                  "type": "ARS",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465925033453/tm254123d4_ars.pdf"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-25-033447_1018724",
-              "type": "Proxy Statements",
-              "title": "DEFA14A : Proxy Statements",
-              "description": "Definitive additional proxy soliciting materials including Rule 14(a)(12) material. Note: Submission type DEFA14A can be filed as part of Form 8-K. For filers subject to 8-K filing requirements we recommend the use of the 8-K combined form type as the easiest method for fulfilling your filing requirement for both forms",
-              "filingDate": 1744243200000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000110465925033447/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001104659-25-033447_1018724",
-              "formType": "DEFA14A",
-              "exhibits": [
-                {
-                  "type": "DEFA14A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465925033447/tm252295d3_defa14a.htm"
-                }
-              ]
-            },
-            {
               "id": "0001104659-25-033442_1018724",
               "type": "Proxy Statements",
               "title": "DEF 14A : Proxy Statements",
@@ -988,6 +1169,38 @@
                 {
                   "type": "EX-99.2",
                   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465925033450/tm254123d3_ex99-2.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-25-033453_1018724",
+              "type": "Annual Report to Shareholders",
+              "title": "ARS : Annual Report to Shareholders",
+              "description": "Annual report to security holders",
+              "filingDate": 1744243200000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000110465925033453/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001104659-25-033453_1018724",
+              "formType": "ARS",
+              "exhibits": [
+                {
+                  "type": "ARS",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465925033453/tm254123d4_ars.pdf"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-25-033447_1018724",
+              "type": "Proxy Statements",
+              "title": "DEFA14A : Proxy Statements",
+              "description": "Definitive additional proxy soliciting materials including Rule 14(a)(12) material. Note: Submission type DEFA14A can be filed as part of Form 8-K. For filers subject to 8-K filing requirements we recommend the use of the 8-K combined form type as the easiest method for fulfilling your filing requirement for both forms",
+              "filingDate": 1744243200000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000110465925033447/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001104659-25-033447_1018724",
+              "formType": "DEFA14A",
+              "exhibits": [
+                {
+                  "type": "DEFA14A",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465925033447/tm252295d3_defa14a.htm"
                 }
               ]
             },
@@ -1086,262 +1299,6 @@
                 {
                   "type": "SC 13G/A",
                   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465924115387/tm2426730d1_sc13ga.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001018724-24-000161_1018724",
-              "type": "Periodic Financial Reports",
-              "title": "10-Q : Periodic Financial Reports",
-              "description": "Quarterly report pursuant to Section 13 or 15(d)",
-              "filingDate": 1730419200000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000101872424000161/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001018724-24-000161_1018724",
-              "formType": "10-Q",
-              "exhibits": [
-                {
-                  "type": "EX-10.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000161/amzn-20240930xex101.htm"
-                },
-                {
-                  "type": "EX-31.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000161/amzn-20240930xex311.htm"
-                },
-                {
-                  "type": "EX-31.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000161/amzn-20240930xex312.htm"
-                },
-                {
-                  "type": "EX-32.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000161/amzn-20240930xex321.htm"
-                },
-                {
-                  "type": "EX-32.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000161/amzn-20240930xex322.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001018724/000101872424000161/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001018724/000101872424000161/Financial_Report.xlsx"
-                },
-                {
-                  "type": "10-Q",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000161/amzn-20240930.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001018724-24-000158_1018724",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1730332800000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000101872424000158/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001018724-24-000158_1018724",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000158/amzn-20241031.htm"
-                },
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000158/amzn-20240930xex991.htm"
-                },
-                {
-                  "type": "EX-99.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000158/amzn-20240930xex992.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001018724/000101872424000158/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001018724/000101872424000158/Financial_Report.xlsx"
-                }
-              ]
-            },
-            {
-              "id": "0001018724-24-000130_1018724",
-              "type": "Periodic Financial Reports",
-              "title": "10-Q : Periodic Financial Reports",
-              "description": "Quarterly report pursuant to Section 13 or 15(d)",
-              "filingDate": 1722556800000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000101872424000130/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001018724-24-000130_1018724",
-              "formType": "10-Q",
-              "exhibits": [
-                {
-                  "type": "EX-31.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000130/amzn-20240630xex311.htm"
-                },
-                {
-                  "type": "EX-31.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000130/amzn-20240630xex312.htm"
-                },
-                {
-                  "type": "EX-32.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000130/amzn-20240630xex321.htm"
-                },
-                {
-                  "type": "EX-32.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000130/amzn-20240630xex322.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001018724/000101872424000130/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001018724/000101872424000130/Financial_Report.xlsx"
-                },
-                {
-                  "type": "10-Q",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000130/amzn-20240630.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001018724-24-000128_1018724",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1722470400000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000101872424000128/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001018724-24-000128_1018724",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000128/amzn-20240801.htm"
-                },
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000128/amzn-20240630xex991.htm"
-                },
-                {
-                  "type": "EX-99.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000128/amzn-20240630xex992.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001018724/000101872424000128/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001018724/000101872424000128/Financial_Report.xlsx"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-24-065117_1018724",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1716508800000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000110465924065117/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001104659-24-065117_1018724",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001018724/000110465924065117/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001018724/000110465924065117/Financial_Report.xlsx"
-                },
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465924065117/tm2414140d1_8k.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-24-061143_1018724",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1715644800000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000110465924061143/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001104659-24-061143_1018724",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001018724/000110465924061143/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001018724/000110465924061143/Financial_Report.xlsx"
-                },
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465924061143/tm2414460d1_8k.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-24-057026_1018724",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1714694400000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000110465924057026/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001104659-24-057026_1018724",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465924057026/tm2413032d1_8k.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001018724/000110465924057026/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001018724/000110465924057026/Financial_Report.xlsx"
-                },
-                {
-                  "type": "EX-3.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465924057026/tm2413032d1_ex3-2.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-24-057037_1018724",
-              "type": "Proxy Statements",
-              "title": "DEFA14A : Proxy Statements",
-              "description": "Definitive additional proxy soliciting materials including Rule 14(a)(12) material. Note: Submission type DEFA14A can be filed as part of Form 8-K. For filers subject to 8-K filing requirements we recommend the use of the 8-K combined form type as the easiest method for fulfilling your filing requirement for both forms",
-              "filingDate": 1714694400000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000110465924057037/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001104659-24-057037_1018724",
-              "formType": "DEFA14A",
-              "exhibits": [
-                {
-                  "type": "DEFA14A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000110465924057037/tm2413031d1_defa14a.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001018724-24-000083_1018724",
-              "type": "Periodic Financial Reports",
-              "title": "10-Q : Periodic Financial Reports",
-              "description": "Quarterly report pursuant to Section 13 or 15(d)",
-              "filingDate": 1714521600000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001018724/000101872424000083/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/AMZN/0001018724-24-000083_1018724",
-              "formType": "10-Q",
-              "exhibits": [
-                {
-                  "type": "10-Q",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000083/amzn-20240331.htm"
-                },
-                {
-                  "type": "EX-31.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000083/amzn-20240331xex311.htm"
-                },
-                {
-                  "type": "EX-31.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000083/amzn-20240331xex312.htm"
-                },
-                {
-                  "type": "EX-32.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000083/amzn-20240331xex321.htm"
-                },
-                {
-                  "type": "EX-32.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872424000083/amzn-20240331xex322.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001018724/000101872424000083/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001018724/000101872424000083/Financial_Report.xlsx"
                 }
               ]
             }

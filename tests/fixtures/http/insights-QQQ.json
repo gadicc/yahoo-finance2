@@ -3,7 +3,7 @@
     "url": "https://query2.finance.yahoo.com/ws/insights/v2/finance/insights?lang=en-US&region=US&getAllResearchReports=true&reportsCount=2&symbol=QQQ",
     "method": "GET",
     "headers": {
-      "cookie": "dflow=477",
+      "cookie": "[REDACTED]",
       "user-agent": "Mozilla/5.0 (compatible; yahoo-finance2/0.0.1)"
     }
   },
@@ -14,77 +14,153 @@
     "headers": {
       "age": "0",
       "cache-control": "public, max-age=300, stale-while-revalidate=120",
+      "content-encoding": "gzip",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 11 Jul 2026 09:30:51 GMT",
+      "date": "Thu, 17 Dec 2026 10:35:32 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-market-analytics-api--mtls-production-ir2.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "14",
+      "x-envoy-decorator-operation": "finance-market-analytics-api--mtls-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "13",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "1fib7ull543ab"
+      "y-rid": "3m1p6q5li7enk"
     },
     "bodyJson": {
       "finance": {
         "result": {
           "symbol": "QQQ",
           "instrumentInfo": {
-            "technicalEvents": {
-              "provider": "Trading Central",
-              "shortTermOutlook": {
-                "stateDescription": "All events are bullish.",
-                "direction": "Bullish",
-                "score": 3,
-                "scoreDescription": "Strong Bullish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 3,
-                "indexScoreDescription": "Strong Bullish Evidence"
-              },
-              "intermediateTermOutlook": {
-                "stateDescription": "Recent bearish events outweigh bullish events.",
-                "direction": "Bearish",
-                "score": 1,
-                "scoreDescription": "Weak Bearish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 2,
-                "indexScoreDescription": "Bullish Evidence"
-              },
-              "longTermOutlook": {
-                "stateDescription": "All events are bullish.",
-                "direction": "Bullish",
-                "score": 2,
-                "scoreDescription": "Bullish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 2,
-                "indexScoreDescription": "Bullish Evidence"
-              }
-            },
-            "keyTechnicals": {
-              "provider": "Trading Central",
-              "support": 624.03,
-              "resistance": 724.16,
-              "stopLoss": 639.9627
-            },
             "valuation": {
               "provider": "Trading Central"
             }
           },
-          "events": [
+          "reports": [
             {
-              "eventType": "Williams %R",
-              "pricePeriod": "D",
-              "tradingHorizon": "S",
-              "tradeType": "S",
-              "imageUrl": "https://s.yimg.com/uc/fin/img/assets/generic.svg",
-              "startDate": 1782999000,
-              "endDate": 1782999000
+              "id": "ARGUS_49182_TopBottomInsiderActivity_1797421491000",
+              "headHtml": "Daily – Vickers Top Buyers & Sellers for 12/16/2026",
+              "provider": "Argus Research",
+              "reportDate": "2026-12-16T11:44:51Z",
+              "reportTitle": "The Vickers Top Buyers & Sellers is a daily report that identifies the five companies the largest insider purchase transactions based on the dollar value of the transactions as well as the five companies the largest insider sales transactions based on the dollar value of the transactions.",
+              "reportType": "Top/Bottom Insider Activity",
+              "tickers": [
+                "LADR",
+                "CHMG",
+                "TFIN",
+                "WSO",
+                "LMND",
+                "U",
+                "CMP",
+                "AMD",
+                "GEV",
+                "CME"
+              ],
+              "title": "Daily – Vickers Top Buyers & Sellers for 12/16/2026"
+            },
+            {
+              "id": "MS_LargeCapU.S.CorePickList_StockPicks_1797363979000",
+              "headHtml": "US Large Cap Pick List - December 2026",
+              "provider": "Morningstar",
+              "reportDate": "2026-12-15T19:46:19Z",
+              "reportTitle": "This pick list highlights constituents of the Morningstar US Large Cap Index that we believe offer investors the best risk-adjusted return prospects. Stocks of large-cap companies where neither growth nor value characteristics predominate. Stocks in the top 70% of the capitalization of the U.S. equity market are defined as large cap.",
+              "reportType": "Stock Picks",
+              "tickers": [
+                "GOOGL",
+                "ANET",
+                "PFE",
+                "TSLA",
+                "SBUX",
+                "VRT",
+                "MDT",
+                "MO",
+                "TJX",
+                "CEG",
+                "BSX",
+                "AMT",
+                "ORCL",
+                "LOW",
+                "XOM",
+                "CAT",
+                "ADBE",
+                "GEV",
+                "MRVL",
+                "BA",
+                "MAR",
+                "CVS",
+                "AMAT",
+                "C",
+                "AVGO",
+                "CVX",
+                "INTU",
+                "MRK",
+                "PLD",
+                "UNH",
+                "DHR",
+                "COST",
+                "WFC",
+                "BX",
+                "RTX",
+                "LRCX",
+                "SPGI",
+                "COF",
+                "DUK",
+                "GD",
+                "BKNG",
+                "GE",
+                "NVDA",
+                "GOOG",
+                "BAC",
+                "KO",
+                "COP",
+                "MCD",
+                "BMY",
+                "NEE",
+                "LIN",
+                "LMT",
+                "KKR",
+                "CMCSA",
+                "PG",
+                "NEM",
+                "AXP",
+                "SCHW",
+                "PEP",
+                "PM"
+              ],
+              "title": "US Large Cap Pick List - December 2026"
             }
           ],
           "sigDevs": [],
           "secReports": [
+            {
+              "id": "0001193125-26-488043_1067839",
+              "type": "Periodic Reports",
+              "title": "N-CSR : Periodic Reports",
+              "description": "Certified annual shareholder report of registered management investment companies filed on Form N- CSR",
+              "filingDate": 1796342400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001067839/000119312526488043/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/QQQ/0001193125-26-488043_1067839",
+              "formType": "N-CSR",
+              "exhibits": [
+                {
+                  "type": "EX-99.CODE ETH",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001067839/000119312526488043/Code_of_Ethics_Oct_2026.htm"
+                },
+                {
+                  "type": "EX-99.CERT",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001067839/000119312526488043/Section_302_Certification.htm"
+                },
+                {
+                  "type": "EX-99.906 CERT",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001067839/000119312526488043/Section_906_Certification.htm"
+                },
+                {
+                  "type": "N-CSR",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001067839/000119312526488043/8df522241e0b31c.htm"
+                }
+              ]
+            },
             {
               "id": "0001193125-26-250483_1067839",
               "type": "Periodic Reports",
@@ -546,22 +622,6 @@
               ]
             },
             {
-              "id": "0001193125-25-249697_1067839",
-              "type": "Periodic Reports",
-              "title": "N-30B-2 : Periodic Reports",
-              "description": "Periodic and interim reports mailed to investment company shareholders (other than annual and semi- annual reports mailed to shareholders pursuant to Rule 30e-1)",
-              "filingDate": 1761264000000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001067839/000119312525249697/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/QQQ/0001193125-25-249697_1067839",
-              "formType": "N-30B-2",
-              "exhibits": [
-                {
-                  "type": "N-30B-2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001067839/000119312525249697/d29525dn30b2.htm"
-                }
-              ]
-            },
-            {
               "id": "0001104659-25-102134_1067839",
               "type": "Periodic Reports",
               "title": "485BXT : Periodic Reports",
@@ -574,6 +634,22 @@
                 {
                   "type": "485BXT",
                   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001067839/000110465925102134/tm2529177d4_485bxt.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001193125-25-249775_1067839",
+              "type": "Proxy Statements",
+              "title": "DEFA14A : Proxy Statements",
+              "description": "Definitive additional proxy soliciting materials including Rule 14(a)(12) material. Note: Submission type DEFA14A can be filed as part of Form 8-K. For filers subject to 8-K filing requirements we recommend the use of the 8-K combined form type as the easiest method for fulfilling your filing requirement for both forms",
+              "filingDate": 1761264000000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001067839/000119312525249775/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/QQQ/0001193125-25-249775_1067839",
+              "formType": "DEFA14A",
+              "exhibits": [
+                {
+                  "type": "DEFA14A",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001067839/000119312525249775/d77839ddefa14a.htm"
                 }
               ]
             },
@@ -594,18 +670,18 @@
               ]
             },
             {
-              "id": "0001193125-25-249775_1067839",
-              "type": "Proxy Statements",
-              "title": "DEFA14A : Proxy Statements",
-              "description": "Definitive additional proxy soliciting materials including Rule 14(a)(12) material. Note: Submission type DEFA14A can be filed as part of Form 8-K. For filers subject to 8-K filing requirements we recommend the use of the 8-K combined form type as the easiest method for fulfilling your filing requirement for both forms",
+              "id": "0001193125-25-249697_1067839",
+              "type": "Periodic Reports",
+              "title": "N-30B-2 : Periodic Reports",
+              "description": "Periodic and interim reports mailed to investment company shareholders (other than annual and semi- annual reports mailed to shareholders pursuant to Rule 30e-1)",
               "filingDate": 1761264000000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001067839/000119312525249775/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/QQQ/0001193125-25-249775_1067839",
-              "formType": "DEFA14A",
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001067839/000119312525249697/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/QQQ/0001193125-25-249697_1067839",
+              "formType": "N-30B-2",
               "exhibits": [
                 {
-                  "type": "DEFA14A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001067839/000119312525249775/d77839ddefa14a.htm"
+                  "type": "N-30B-2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001067839/000119312525249697/d29525dn30b2.htm"
                 }
               ]
             },
@@ -686,102 +762,6 @@
                 {
                   "type": "DEFA14A",
                   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001067839/000119312525227142/d33270ddefa14a.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001193125-25-225003_1067839",
-              "type": "Proxy Statements",
-              "title": "DEFA14A : Proxy Statements",
-              "description": "Definitive additional proxy soliciting materials including Rule 14(a)(12) material. Note: Submission type DEFA14A can be filed as part of Form 8-K. For filers subject to 8-K filing requirements we recommend the use of the 8-K combined form type as the easiest method for fulfilling your filing requirement for both forms",
-              "filingDate": 1759190400000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001067839/000119312525225003/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/QQQ/0001193125-25-225003_1067839",
-              "formType": "DEFA14A",
-              "exhibits": [
-                {
-                  "type": "DEFA14A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001067839/000119312525225003/d25168ddefa14a.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001193125-25-220717_1067839",
-              "type": "Proxy Statements",
-              "title": "DEFA14A : Proxy Statements",
-              "description": "Definitive additional proxy soliciting materials including Rule 14(a)(12) material. Note: Submission type DEFA14A can be filed as part of Form 8-K. For filers subject to 8-K filing requirements we recommend the use of the 8-K combined form type as the easiest method for fulfilling your filing requirement for both forms",
-              "filingDate": 1758844800000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001067839/000119312525220717/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/QQQ/0001193125-25-220717_1067839",
-              "formType": "DEFA14A",
-              "exhibits": [
-                {
-                  "type": "DEFA14A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001067839/000119312525220717/d911736ddefa14a.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001193125-25-211222_1067839",
-              "type": "Proxy Statements",
-              "title": "DEFA14A : Proxy Statements",
-              "description": "Definitive additional proxy soliciting materials including Rule 14(a)(12) material. Note: Submission type DEFA14A can be filed as part of Form 8-K. For filers subject to 8-K filing requirements we recommend the use of the 8-K combined form type as the easiest method for fulfilling your filing requirement for both forms",
-              "filingDate": 1758499200000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001067839/000119312525211222/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/QQQ/0001193125-25-211222_1067839",
-              "formType": "DEFA14A",
-              "exhibits": [
-                {
-                  "type": "DEFA14A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001067839/000119312525211222/d22583ddefa14a.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001193125-25-198441_1067839",
-              "type": "Proxy Statements",
-              "title": "DEFA14A : Proxy Statements",
-              "description": "Definitive additional proxy soliciting materials including Rule 14(a)(12) material. Note: Submission type DEFA14A can be filed as part of Form 8-K. For filers subject to 8-K filing requirements we recommend the use of the 8-K combined form type as the easiest method for fulfilling your filing requirement for both forms",
-              "filingDate": 1757289600000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001067839/000119312525198441/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/QQQ/0001193125-25-198441_1067839",
-              "formType": "DEFA14A",
-              "exhibits": [
-                {
-                  "type": "DEFA14A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001067839/000119312525198441/d50352ddefa14a.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001193125-25-195077_1067839",
-              "type": "Proxy Statements",
-              "title": "DEFA14A : Proxy Statements",
-              "description": "Definitive additional proxy soliciting materials including Rule 14(a)(12) material. Note: Submission type DEFA14A can be filed as part of Form 8-K. For filers subject to 8-K filing requirements we recommend the use of the 8-K combined form type as the easiest method for fulfilling your filing requirement for both forms",
-              "filingDate": 1756857600000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001067839/000119312525195077/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/QQQ/0001193125-25-195077_1067839",
-              "formType": "DEFA14A",
-              "exhibits": [
-                {
-                  "type": "DEFA14A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001067839/000119312525195077/d12230ddefa14a.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001193125-25-194159_1067839",
-              "type": "Proxy Statements",
-              "title": "DEFA14A : Proxy Statements",
-              "description": "Definitive additional proxy soliciting materials including Rule 14(a)(12) material. Note: Submission type DEFA14A can be filed as part of Form 8-K. For filers subject to 8-K filing requirements we recommend the use of the 8-K combined form type as the easiest method for fulfilling your filing requirement for both forms",
-              "filingDate": 1756771200000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001067839/000119312525194159/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/QQQ/0001193125-25-194159_1067839",
-              "formType": "DEFA14A",
-              "exhibits": [
-                {
-                  "type": "DEFA14A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001067839/000119312525194159/d890180ddefa14a.htm"
                 }
               ]
             }

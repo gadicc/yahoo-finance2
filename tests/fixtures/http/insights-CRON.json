@@ -3,7 +3,7 @@
     "url": "https://query2.finance.yahoo.com/ws/insights/v2/finance/insights?lang=en-US&region=US&getAllResearchReports=true&reportsCount=2&symbol=CRON",
     "method": "GET",
     "headers": {
-      "cookie": "dflow=477",
+      "cookie": "[REDACTED]",
       "user-agent": "Mozilla/5.0 (compatible; yahoo-finance2/0.0.1)"
     }
   },
@@ -14,75 +14,28 @@
     "headers": {
       "age": "0",
       "cache-control": "public, max-age=300, stale-while-revalidate=120",
+      "content-encoding": "gzip",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 11 Jul 2026 09:30:52 GMT",
+      "date": "Thu, 17 Dec 2026 10:35:41 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-market-analytics-api--mtls-production-ir2.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "15",
+      "x-envoy-decorator-operation": "finance-market-analytics-api--mtls-canary-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "13",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "30v6385l543ac"
+      "y-rid": "6c7qpn1li7ent"
     },
     "bodyJson": {
       "finance": {
         "result": {
           "symbol": "CRON",
           "instrumentInfo": {
-            "technicalEvents": {
-              "provider": "Trading Central",
-              "sector": "Healthcare",
-              "shortTermOutlook": {
-                "stateDescription": "The bullish and bearish events are balanced.",
-                "direction": "Neutral",
-                "score": 0,
-                "scoreDescription": "Neutral Evidence",
-                "sectorDirection": "Bearish",
-                "sectorScore": 2,
-                "sectorScoreDescription": "Bearish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 3,
-                "indexScoreDescription": "Strong Bullish Evidence"
-              },
-              "intermediateTermOutlook": {
-                "stateDescription": "Recent bullish events outweigh bearish events.",
-                "direction": "Bullish",
-                "score": 4,
-                "scoreDescription": "Very Strong Bullish Evidence",
-                "sectorDirection": "Bullish",
-                "sectorScore": 4,
-                "sectorScoreDescription": "Very Strong Bullish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 2,
-                "indexScoreDescription": "Bullish Evidence"
-              },
-              "longTermOutlook": {
-                "stateDescription": "All events are bullish.",
-                "direction": "Bullish",
-                "score": 2,
-                "scoreDescription": "Bullish Evidence",
-                "sectorDirection": "Bullish",
-                "sectorScore": 2,
-                "sectorScoreDescription": "Bullish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 2,
-                "indexScoreDescription": "Bullish Evidence"
-              }
-            },
-            "keyTechnicals": {
-              "provider": "Trading Central",
-              "support": 2.5355,
-              "resistance": 2.825,
-              "stopLoss": 2.491367
-            },
             "valuation": {
               "color": 0,
               "description": "Overvalued",
-              "discount": "-27%",
-              "relativeValue": "Premium",
               "provider": "Trading Central"
             }
           },
@@ -92,7 +45,7 @@
               "innovativeness": 0.1545,
               "sustainability": 0.9025,
               "insiderSentiments": 0.7182,
-              "earningsReports": 0.004699999999999999
+              "earningsReports": 0.8924
             },
             "sector": {
               "innovativeness": 0.5,
@@ -112,28 +65,238 @@
               "provider": "Morningstar",
               "title": "Cronos Group: Dropping Coverage",
               "reportDate": "2024-12-05T00:31:00Z",
-              "summary": "Cronos Group, headquartered in Toronto, Canada, cultivates and sells medicinal and recreational cannabis through its medicinal brand, Peace Naturals, and its two recreational brands, Cove and Spinach. Although it primarily operates in Canada, Cronos exports medical cannabis primarily to Israel. In the US, the company has an option to acquire 5.9% of US multistate operator PharmaCann on a fully diluted basis upon easing of federal prohibition. ",
-              "investmentRating": "Neutral"
+              "summary": "Cronos Group, headquartered in Toronto, Canada, cultivates and sells medicinal and recreational cannabis through its medicinal brand, Peace Naturals, and its two recreational brands, Cove and Spinach. Although it primarily operates in Canada, Cronos exports medical cannabis primarily to Israel. In the US, the company has an option to acquire 5.9% of US multistate operator PharmaCann on a fully diluted basis upon easing of federal prohibition. "
             }
           },
-          "events": [
+          "reports": [
             {
-              "eventType": "Commodity Channel Index",
-              "pricePeriod": "W",
-              "tradingHorizon": "S",
-              "tradeType": "L",
-              "imageUrl": "https://s.yimg.com/uc/fin/img/assets/generic.svg",
-              "startDate": 1783085400,
-              "endDate": 1783085400
+              "id": "MS_0P00018572_AnalystReport_1733358660000",
+              "headHtml": "Analyst Report: Cronos Group Inc.",
+              "provider": "Morningstar",
+              "reportDate": "2024-12-05T00:31:00Z",
+              "reportTitle": "Cronos Group, headquartered in Toronto, Canada, cultivates and sells medicinal and recreational cannabis through its medicinal brand, Peace Naturals, and its two recreational brands, Cove and Spinach. Although it primarily operates in Canada, Cronos exports medical cannabis primarily to Israel. In the US, the company has an option to acquire 5.9% of US multistate operator PharmaCann on a fully diluted basis upon easing of federal prohibition. ",
+              "reportType": "Analyst Report",
+              "tickers": [
+                "CRON"
+              ],
+              "title": "Cronos Group: Dropping Coverage"
+            },
+            {
+              "id": "MS_0P00018572_AnalystReport_1731463319000",
+              "headHtml": "Analyst Report: Cronos Group Inc.",
+              "provider": "Morningstar",
+              "reportDate": "2024-11-13T02:01:59Z",
+              "reportTitle": "Cronos Group, headquartered in Toronto, Canada, cultivates and sells medicinal and recreational cannabis through its medicinal brand, Peace Naturals, and its two recreational brands, Cove and Spinach. Although it primarily operates in Canada, Cronos exports medical cannabis primarily to Israel. In the US, the company has an option to acquire 5.9% of US multistate operator PharmaCann on a fully diluted basis upon easing of federal prohibition. ",
+              "reportType": "Analyst Report",
+              "tickers": [
+                "CRON"
+              ],
+              "title": "Cronos Earnings: Shares Rally on Improved Results but We Don't Think the Stock Offers Much Upside"
             }
           ],
           "sigDevs": [
             {
-              "headline": "Cronos Announces Extension Of Share Repurchase Program To The Toronto Stock Exchange",
-              "date": "2026-06-16"
+              "headline": "Cronos Group Q3 Net Income USD 17.8 Million",
+              "date": "2026-11-05"
             }
           ],
           "secReports": [
+            {
+              "id": "0001656472-26-000079_1656472",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K/A : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1797292800000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001656472/000165647226000079/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/CRON/0001656472-26-000079_1656472",
+              "formType": "8-K/A",
+              "exhibits": [
+                {
+                  "type": "EX-99.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000079/canadelaar2026financials.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000079/canadelaar8kfilingfs.htm"
+                },
+                {
+                  "type": "EX-99.3",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000079/canadelaar8kfilingproforma.htm"
+                },
+                {
+                  "type": "EX-23.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000079/exhibit231-davidsonconsent.htm"
+                },
+                {
+                  "type": "8-K/A",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000079/cron-20261015.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001656472-26-000074_1656472",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1793836800000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001656472/000165647226000074/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/CRON/0001656472-26-000074_1656472",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000074/cron-20261105.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000074/pressreleaseq32026qformat.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001656472-26-000075_1656472",
+              "type": "Periodic Financial Reports",
+              "title": "10-Q : Periodic Financial Reports",
+              "description": "Quarterly report pursuant to Section 13 or 15(d)",
+              "filingDate": 1793836800000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001656472/000165647226000075/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/CRON/0001656472-26-000075_1656472",
+              "formType": "10-Q",
+              "exhibits": [
+                {
+                  "type": "10-Q",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000075/cron-20260930.htm"
+                },
+                {
+                  "type": "EX-31.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000075/q310-q2026311.htm"
+                },
+                {
+                  "type": "EX-31.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000075/q310-q2026312.htm"
+                },
+                {
+                  "type": "EX-32.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000075/q310-q2026321.htm"
+                },
+                {
+                  "type": "EX-32.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000075/q310-q2026322.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001656472-26-000061_1656472",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1792022400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001656472/000165647226000061/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/CRON/0001656472-26-000061_1656472",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000061/cron-20261015.htm"
+                },
+                {
+                  "type": "EX-2.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000061/exhibit21-canadelaarspaadd.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000061/exhibit991-pressreleasexcr.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001656472-26-000058_1656472",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1789084800000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001656472/000165647226000058/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/CRON/0001656472-26-000058_1656472",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000058/cron-20260908.htm"
+                },
+                {
+                  "type": "EX-2.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000058/exhibit21-spasecondamendme.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001656472-26-000053_1656472",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K/A : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1786060800000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001656472/000165647226000053/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/CRON/0001656472-26-000053_1656472",
+              "formType": "8-K/A",
+              "exhibits": [
+                {
+                  "type": "8-K/A",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000053/cron-20260618.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001656472-26-000050_1656472",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1785974400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001656472/000165647226000050/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/CRON/0001656472-26-000050_1656472",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000050/cron-20260806.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000050/pressreleaseq22026qformat.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001656472-26-000051_1656472",
+              "type": "Periodic Financial Reports",
+              "title": "10-Q : Periodic Financial Reports",
+              "description": "Quarterly report pursuant to Section 13 or 15(d)",
+              "filingDate": 1785974400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001656472/000165647226000051/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/CRON/0001656472-26-000051_1656472",
+              "formType": "10-Q",
+              "exhibits": [
+                {
+                  "type": "10-Q",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000051/cron-20260630.htm"
+                },
+                {
+                  "type": "EX-31.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000051/q210-q2026311.htm"
+                },
+                {
+                  "type": "EX-31.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000051/q210-q2026312.htm"
+                },
+                {
+                  "type": "EX-32.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000051/q210-q2026321.htm"
+                },
+                {
+                  "type": "EX-32.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000051/q210-q2026322.htm"
+                }
+              ]
+            },
             {
               "id": "0001656472-26-000039_1656472",
               "type": "Corporate Changes & Voting Matters",
@@ -147,6 +310,30 @@
                 {
                   "type": "8-K",
                   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000039/cron-20260618.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001656472-26-000032_1656472",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1778457600000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001656472/000165647226000032/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/CRON/0001656472-26-000032_1656472",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000032/cron-20260508.htm"
+                },
+                {
+                  "type": "EX-2.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000032/exhibit-canadelaarspaamend.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000032/pressreleaseq12026qformat.htm"
                 }
               ]
             },
@@ -191,30 +378,6 @@
                 {
                   "type": "EX-32.2",
                   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000033/q110-q2026322.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001656472-26-000032_1656472",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1778457600000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001656472/000165647226000032/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/CRON/0001656472-26-000032_1656472",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000032/cron-20260508.htm"
-                },
-                {
-                  "type": "EX-2.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000032/exhibit-canadelaarspaamend.htm"
-                },
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647226000032/pressreleaseq12026qformat.htm"
                 }
               ]
             },
@@ -495,6 +658,31 @@
               ]
             },
             {
+              "id": "0001656472-25-000057_1656472",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1746662400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001656472/000165647225000057/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/CRON/0001656472-25-000057_1656472",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "EXCEL",
+                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001656472/000165647225000057/Financial_Report.xlsx",
+                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001656472/000165647225000057/Financial_Report.xlsx"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647225000057/pressreleaseq12025qformat.htm"
+                },
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647225000057/cron-20250508.htm"
+                }
+              ]
+            },
+            {
               "id": "0001656472-25-000058_1656472",
               "type": "Periodic Financial Reports",
               "title": "10-Q : Periodic Financial Reports",
@@ -532,31 +720,6 @@
                 {
                   "type": "10-Q",
                   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647225000058/cron-20250331.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001656472-25-000057_1656472",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1746662400000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001656472/000165647225000057/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/CRON/0001656472-25-000057_1656472",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001656472/000165647225000057/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001656472/000165647225000057/Financial_Report.xlsx"
-                },
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647225000057/pressreleaseq12025qformat.htm"
-                },
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647225000057/cron-20250508.htm"
                 }
               ]
             },
@@ -1136,26 +1299,6 @@
               ]
             },
             {
-              "id": "0001656472-24-000017_1656472",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1709164800000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001656472/000165647224000017/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/CRON/0001656472-24-000017_1656472",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647224000017/pressreleaseq42023-prelimi.htm"
-                },
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647224000017/cron-20240229.htm"
-                }
-              ]
-            },
-            {
               "id": "0001656472-24-000021_1656472",
               "type": "Periodic Financial Reports",
               "title": "10-K : Periodic Financial Reports",
@@ -1217,205 +1360,22 @@
               ]
             },
             {
-              "id": "0001656472-23-000149_1656472",
+              "id": "0001656472-24-000017_1656472",
               "type": "Corporate Changes & Voting Matters",
               "title": "8-K : Corporate Changes & Voting Matters",
               "description": "Current report filing",
-              "filingDate": 1701043200000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001656472/000165647223000149/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/CRON/0001656472-23-000149_1656472",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647223000149/cron-20231127.htm"
-                },
-                {
-                  "type": "EX-10.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647223000149/agreementofpurchaseandsa.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001656472/000165647223000149/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001656472/000165647223000149/Financial_Report.xlsx"
-                },
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647223000149/staynersalepressrelease.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001656472-23-000145_1656472",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1699401600000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001656472/000165647223000145/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/CRON/0001656472-23-000145_1656472",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001656472/000165647223000145/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001656472/000165647223000145/Financial_Report.xlsx"
-                },
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647223000145/pressreleaseq32023qformat.htm"
-                },
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647223000145/cron-20231108.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001656472-23-000147_1656472",
-              "type": "Periodic Financial Reports",
-              "title": "10-Q : Periodic Financial Reports",
-              "description": "Quarterly report pursuant to Section 13 or 15(d)",
-              "filingDate": 1699401600000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001656472/000165647223000147/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/CRON/0001656472-23-000147_1656472",
-              "formType": "10-Q",
-              "exhibits": [
-                {
-                  "type": "EX-31.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647223000147/a10-qq32023311.htm"
-                },
-                {
-                  "type": "EX-31.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647223000147/a10-qq32023312.htm"
-                },
-                {
-                  "type": "EX-32.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647223000147/a10-qq32023321.htm"
-                },
-                {
-                  "type": "EX-32.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647223000147/a10-qq32023322.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001656472/000165647223000147/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001656472/000165647223000147/Financial_Report.xlsx"
-                },
-                {
-                  "type": "10-Q",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647223000147/cron-20230930.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001656472-23-000124_1656472",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1691452800000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001656472/000165647223000124/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/CRON/0001656472-23-000124_1656472",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001656472/000165647223000124/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001656472/000165647223000124/Financial_Report.xlsx"
-                },
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647223000124/pressreleaseq22023qformat.htm"
-                },
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647223000124/cron-20230808.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001656472-23-000125_1656472",
-              "type": "Periodic Financial Reports",
-              "title": "10-Q : Periodic Financial Reports",
-              "description": "Quarterly report pursuant to Section 13 or 15(d)",
-              "filingDate": 1691452800000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001656472/000165647223000125/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/CRON/0001656472-23-000125_1656472",
-              "formType": "10-Q",
-              "exhibits": [
-                {
-                  "type": "10-Q",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647223000125/cron-20230630.htm"
-                },
-                {
-                  "type": "EX-31.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647223000125/a10-qq22023311.htm"
-                },
-                {
-                  "type": "EX-31.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647223000125/a10-qq22023312.htm"
-                },
-                {
-                  "type": "EX-32.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647223000125/a10-qq22023321.htm"
-                },
-                {
-                  "type": "EX-32.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647223000125/a10-qq22023322.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001656472/000165647223000125/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001656472/000165647223000125/Financial_Report.xlsx"
-                }
-              ]
-            },
-            {
-              "id": "0001656472-23-000106_1656472",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1687478400000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001656472/000165647223000106/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/CRON/0001656472-23-000106_1656472",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647223000106/cron-20230622.htm"
-                },
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647223000106/cron2023agmresults_62223.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001656472/000165647223000106/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001656472/000165647223000106/Financial_Report.xlsx"
-                }
-              ]
-            },
-            {
-              "id": "0001656472-23-000099_1656472",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1685491200000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001656472/000165647223000099/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/CRON/0001656472-23-000099_1656472",
+              "filingDate": 1709164800000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001656472/000165647224000017/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/CRON/0001656472-24-000017_1656472",
               "formType": "8-K",
               "exhibits": [
                 {
                   "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647223000099/ex991usexitpr.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001656472/000165647223000099/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001656472/000165647223000099/Financial_Report.xlsx"
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647224000017/pressreleaseq42023-prelimi.htm"
                 },
                 {
                   "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647223000099/cron-20230531.htm"
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001656472/000165647224000017/cron-20240229.htm"
                 }
               ]
             }

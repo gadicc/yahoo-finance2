@@ -3,7 +3,7 @@
     "url": "https://query2.finance.yahoo.com/ws/insights/v2/finance/insights?lang=en-US&region=US&getAllResearchReports=true&reportsCount=2&symbol=ABBV",
     "method": "GET",
     "headers": {
-      "cookie": "dflow=477",
+      "cookie": "[REDACTED]",
       "user-agent": "Mozilla/5.0 (compatible; yahoo-finance2/0.0.1)"
     }
   },
@@ -14,74 +14,28 @@
     "headers": {
       "age": "0",
       "cache-control": "public, max-age=300, stale-while-revalidate=120",
+      "content-encoding": "gzip",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 11 Jul 2026 09:30:52 GMT",
+      "date": "Thu, 17 Dec 2026 10:35:38 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-market-analytics-api--mtls-production-ir2.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "15",
+      "x-envoy-decorator-operation": "finance-market-analytics-api--mtls-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "12",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "3g7dj9ll543ac"
+      "y-rid": "3ovrck9li7enq"
     },
     "bodyJson": {
       "finance": {
         "result": {
           "symbol": "ABBV",
           "instrumentInfo": {
-            "technicalEvents": {
-              "provider": "Trading Central",
-              "sector": "Healthcare",
-              "shortTermOutlook": {
-                "stateDescription": "Recent bearish events outweigh bullish events.",
-                "direction": "Bearish",
-                "score": 2,
-                "scoreDescription": "Bearish Evidence",
-                "sectorDirection": "Bearish",
-                "sectorScore": 2,
-                "sectorScoreDescription": "Bearish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 3,
-                "indexScoreDescription": "Strong Bullish Evidence"
-              },
-              "intermediateTermOutlook": {
-                "stateDescription": "Recent bullish events outweigh bearish events.",
-                "direction": "Bullish",
-                "score": 3,
-                "scoreDescription": "Strong Bullish Evidence",
-                "sectorDirection": "Bullish",
-                "sectorScore": 4,
-                "sectorScoreDescription": "Very Strong Bullish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 2,
-                "indexScoreDescription": "Bullish Evidence"
-              },
-              "longTermOutlook": {
-                "stateDescription": "All events are bullish.",
-                "direction": "Bullish",
-                "score": 2,
-                "scoreDescription": "Bullish Evidence",
-                "sectorDirection": "Bullish",
-                "sectorScore": 2,
-                "sectorScoreDescription": "Bullish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 2,
-                "indexScoreDescription": "Bullish Evidence"
-              }
-            },
-            "keyTechnicals": {
-              "provider": "Trading Central",
-              "support": 227.92,
-              "resistance": 254.31,
-              "stopLoss": 236.850642
-            },
             "valuation": {
               "color": 0.5,
               "description": "Near Fair Value",
-              "discount": "39%",
               "provider": "Trading Central"
             }
           },
@@ -91,9 +45,9 @@
               "innovativeness": 0.9451,
               "hiring": 0.9181,
               "sustainability": 0.26839999999999997,
-              "insiderSentiments": 0.3132,
-              "earningsReports": 0.9865,
-              "dividends": 0.6149
+              "insiderSentiments": 0.38530000000000003,
+              "earningsReports": 0.9612999999999999,
+              "dividends": 0.5817
             },
             "sector": {
               "innovativeness": 0.5,
@@ -104,81 +58,272 @@
               "dividends": 0.5
             }
           },
-          "recommendation": {
-            "targetPrice": 250,
-            "provider": "Argus Research",
-            "rating": "BUY"
-          },
           "upsell": {
-            "msBullishSummary": [
-              "AbbVie's next-generation immunology drugs targeting the IL-23 (Skyrizi) and JAK (Rinvoq) pathways are mitigating biosimilar headwinds to older blockbuster Humira.",
-              "AbbVie's strong entrenchment in the aesthetics business (gained through the Allergan acquisition) sets up very long product cycles for several key assets like Botox based on strong brand power and physician entrenchment.",
-              "The pending Apogee acquisition could bring AbbVie an IL13 antibody that looks competitive with Sanofi and Regeneron's Dupixent in the $18 billion atopic dermatitis market."
-            ],
-            "msBearishSummary": [
-              "AbbVie has had to depend on acquisitions to boost its late-stage pipeline, suggesting less successful internal research and development activities.",
-              "AbbVie's Cerevel acquisition saw a setback with the failure of two phase 2 studies for key schizophrenia drug candidate emraclidine.",
-              "AbbVie's aesthetics business makes the firm more vulnerable to swings in the economy than other biopharma firms, putting pressure on growth when consumer sentiment is low."
-            ],
             "companyName": "AbbVie Inc.",
-            "msBullishBearishSummariesPublishDate": 1782300990000,
             "upsellReportType": "MORNINGSTAR_ANALYST"
           },
           "upsellSearchDD": {
             "researchReports": {
-              "reportId": "MS_0P0000XPGW_AnalystReport_1782300990000",
-              "provider": "Morningstar",
-              "title": "AbbVie: Apogee Acquisition Brings Significant Weight to Immunology Pipeline",
-              "reportDate": "2026-06-24T11:36:30Z",
-              "summary": "AbbVie is a pharmaceutical firm with a strong exposure to immunology (with Humira, Skyrizi, and Rinvoq) and oncology (with Imbruvica and Venclexta). The company was spun off from Abbott in early 2013. The 2020 acquisition of Allergan added several new products and drugs in aesthetics, including Botox. The 2024 acquisitions of Cerevel (neuroscience) and ImmunoGen (oncology) help supplement AbbVie's portfolio. ",
-              "investmentRating": "Bearish"
+              "reportId": "ARGUS_3610_AnalystReport_1793967424000",
+              "provider": "Argus",
+              "title": "Raising target price to $320",
+              "reportDate": "2026-11-06T12:17:04Z",
+              "summary": "AbbVie Inc., a research-based biopharmaceutical company, was spun off from Abbott Laboratories in January 2013. The company is based in suburban Chicago. The shares are a component of the S&P 500."
             }
           },
-          "events": [
-            {
-              "eventType": "Inside Bar (Bearish)",
-              "pricePeriod": "D",
-              "tradingHorizon": "S",
-              "tradeType": "S",
-              "imageUrl": "https://s.yimg.com/uc/fin/img/assets/generic.svg",
-              "startDate": 1782739800,
-              "endDate": 1782826200
-            }
-          ],
           "reports": [
             {
-              "id": "47059_Stock Picks_1779105452000",
-              "headHtml": "Weekly Stock List",
+              "id": "ARGUS_48799_MarketOutlook_1794226068000",
+              "headHtml": "Daily Spotlight: Is Gridlock Good?",
               "provider": "Argus Research",
-              "reportDate": "2026-05-18T11:57:32Z",
-              "reportTitle": "Argus has published its latest Portfolio Selector, which features its popular Focus List. Each month, Director of Research Jim Kelleher, CFA, surveys the team of Argus Research industry analysts for their timeliest recommendations out of the company's fundamental universe of approximately 500 stocks. The Focus List typically includes 30 stocks: turnover is high, as Jim typically adds three or four new stocks per month. Below are the latest additions, all of which are rated BUY at Argus.",
-              "tickers": [
-                "APP",
-                "ULTA",
-                "ABBV",
-                "NOK"
-              ],
-              "title": "Argus has published its latest Portfolio Selector, which features its popular Focus List. Each month, Director of Research Jim Kelleher, CFA, surveys the team of Argus Research industry analysts for their timeliest recommendations out of the company's fundamental universe of approximately 500 stocks. The Focus List typically includes 30 stocks: turnover is high, as Jim typically adds three or four new stocks per month. Below are the latest additions, all of which are rated BUY at Argus."
-            },
-            {
-              "id": "47055_Market Outlook_1779103181000",
-              "headHtml": "Daily Spotlight: Everything's More Expensive",
-              "provider": "Argus Research",
-              "reportDate": "2026-05-18T11:19:41Z",
-              "reportTitle": "Wars -- particularly in the oil-rich Mideast -- have a way of worrying inflation watchers. In the current situation, oil prices have jumped sharply since the fighting began, and we are now seeing the impact of higher energy prices spreading to almost every sector of the economy. Let's take a look at the numbers. First, according to last week's CPI report from the Bureau of Labor Statistics (BLS), gasoline prices are up almost 30% over the past year as the price of a barrel of crude oil has soared this spring to above $100 from a low of $55 late last year. Prices in the broad energy category are up 18% in the past year, including a 6% climb in electricity prices. Moving along the value chain, transport prices are higher by 4.3%, which is an increase from the 4.1% inflation rate a month ago; and apparel prices are rising at a 4.2% pace compared to the prior month's 3.4% increase. Hungry? Food prices are going up, too. Food prices last month rose at a 3.2% rate compared to a 2.7% rate a month ago. Is anything lower? Not much, but we do note that prices for medical care services rose at \"only\" a 3.2% rate last month, down from 3.7% a month earlier. Maybe that's because consumers are starting to tighten their belts and are cutting back on visits to the doctor. One bright spot: used car prices are down 2.7% year over year. But it will cost you more to fill that clunker's tank.",
+              "reportDate": "2026-11-09T12:07:48Z",
+              "reportTitle": "Wall Street appeared confused last week, with stocks soaring one day and plummeting the next after the 2026 midterm election results pointed toward a government structure shared between Republicans and Democrats. The popular wisdom on the Street is that the best election outcome is gridlock. Investors perceive that when one party has hegemony -- which we define as controlling the presidency, House, and Senate simultaneously -- ideology supplants pragmatism and compromise; expensive and impractical legislation is passed; and the market suffers the consequences. Yet our analysis of S&P 500 performance since 1945 (admittedly a long look back) does not entirely substantiate this common belief. Our analysis shows that Gridlock can be good -- but primarily when the Republicans have had two of the three DC institutions. In that scenario, average annual returns in stocks have been 12%. When the Democrats had two of three institutions, stocks have risen on average only 6%. The volatility surrounding last week's elections most likely stems from the substantial differences between the parties today as well as the decisiveness of the message delivered by voters. Market trends in place for years that are coming under new review with a new Congress include Artificial Intelligence development and competition, data center construction, banking regulation, energy policy, and social services spending, among others. That's a lot of potential change, or at least the risk of a substantial stall in economic momentum due to Washington gridlock.",
+              "reportType": "Market Outlook",
               "tickers": [
                 "ABBV"
               ],
-              "title": "Wars -- particularly in the oil-rich Mideast -- have a way of worrying inflation watchers. In the current situation, oil prices have jumped sharply since the fighting began, and we are now seeing the impact of higher energy prices spreading to almost every sector of the economy. Let's take a look at the numbers. First, according to last week's CPI report from the Bureau of Labor Statistics (BLS), gasoline prices are up almost 30% over the past year as the price of a barrel of crude oil has soared this spring to above $100 from a low of $55 late last year. Prices in the broad energy category are up 18% in the past year, including a 6% climb in electricity prices. Moving along the value chain, transport prices are higher by 4.3%, which is an increase from the 4.1% inflation rate a month ago; and apparel prices are rising at a 4.2% pace compared to the prior month's 3.4% increase. Hungry? Food prices are going up, too. Food prices last month rose at a 3.2% rate compared to a 2.7% rate a month ago. Is anything lower? Not much, but we do note that prices for medical care services rose at \"only\" a 3.2% rate last month, down from 3.7% a month earlier. Maybe that's because consumers are starting to tighten their belts and are cutting back on visits to the doctor. One bright spot: used car prices are down 2.7% year over year. But it will cost you more to fill that clunker's tank."
+              "title": "Is Gridlock Good?"
+            },
+            {
+              "id": "ARGUS_3610_AnalystReport_1793967424000",
+              "headHtml": "Analyst Report: AbbVie Inc",
+              "provider": "Argus Research",
+              "reportDate": "2026-11-06T12:17:04Z",
+              "reportTitle": "AbbVie Inc., a research-based biopharmaceutical company, was spun off from Abbott Laboratories in January 2013. The company is based in suburban Chicago. The shares are a component of the S&P 500.",
+              "reportType": "Analyst Report",
+              "tickers": [
+                "ABBV"
+              ],
+              "title": "Raising target price to $320"
             }
           ],
           "sigDevs": [
             {
-              "headline": "Abbvie Says Tepkinly In Combination With Lenalidomide And Rituximab Approved By European Commission",
-              "date": "2026-07-06"
+              "headline": "Abbvie's Upadacitinib Succeeds At Week 16 In Phase 3 Study Of Patients With Moderate To Severe Hidradenitis Suppurativa",
+              "date": "2026-12-14"
             }
           ],
           "secReports": [
+            {
+              "id": "0001551152-26-000037_1551152",
+              "type": "Periodic Financial Reports",
+              "title": "10-Q : Periodic Financial Reports",
+              "description": "Quarterly report pursuant to Section 13 or 15(d)",
+              "filingDate": 1793664000000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000155115226000037/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001551152-26-000037_1551152",
+              "formType": "10-Q",
+              "exhibits": [
+                {
+                  "type": "10-Q",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115226000037/abbv-20260930.htm"
+                },
+                {
+                  "type": "EX-31.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115226000037/abbv-20260930xex311.htm"
+                },
+                {
+                  "type": "EX-31.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115226000037/abbv-20260930xex312.htm"
+                },
+                {
+                  "type": "EX-32.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115226000037/abbv-20260930xex321.htm"
+                },
+                {
+                  "type": "EX-32.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115226000037/abbv-20260930xex322.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-121322_1551152",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1793577600000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000110465926121322/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001104659-26-121322_1551152",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465926121322/tm2628215d1_8k.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001551152-26-000033_1551152",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1793318400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000155115226000033/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001551152-26-000033_1551152",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115226000033/abbv-20261030.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115226000033/abbv-20260930xexhibit991.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-116227_1551152",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1792022400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000110465926116227/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001104659-26-116227_1551152",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465926116227/tm2627361d1_8k.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001551152-26-000030_1551152",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1791158400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000155115226000030/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001551152-26-000030_1551152",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115226000030/abbv-20260930nonxgaapxex991.htm"
+                },
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115226000030/abbv-20261005.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-104940_1551152",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1788393600000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000110465926104940/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001104659-26-104940_1551152",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465926104940/tm2624674d1_8k.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465926104940/tm2624674d1_ex99-1.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-098367_1551152",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1787011200000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000110465926098367/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001104659-26-098367_1551152",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465926098367/tm2623337d1_8k.htm"
+                },
+                {
+                  "type": "EX-4.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465926098367/tm2623337d1_ex4-2.htm"
+                },
+                {
+                  "type": "EX-5.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465926098367/tm2623337d1_ex5-1.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001104659-26-091269_1551152",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1785888000000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000110465926091269/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001104659-26-091269_1551152",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "EX-1.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465926091269/tm2621452d4_ex1-1.htm"
+                },
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465926091269/tm2621452d4_8k.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001551152-26-000026_1551152",
+              "type": "Periodic Financial Reports",
+              "title": "10-Q : Periodic Financial Reports",
+              "description": "Quarterly report pursuant to Section 13 or 15(d)",
+              "filingDate": 1785715200000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000155115226000026/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001551152-26-000026_1551152",
+              "formType": "10-Q",
+              "exhibits": [
+                {
+                  "type": "10-Q",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115226000026/abbv-20260630.htm"
+                },
+                {
+                  "type": "EX-31.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115226000026/abbv-20260630xex311.htm"
+                },
+                {
+                  "type": "EX-31.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115226000026/abbv-20260630xex312.htm"
+                },
+                {
+                  "type": "EX-32.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115226000026/abbv-20260630xex321.htm"
+                },
+                {
+                  "type": "EX-32.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115226000026/abbv-20260630xex322.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001551152-26-000023_1551152",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1785456000000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000155115226000023/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001551152-26-000023_1551152",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115226000023/abbv-20260731.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115226000023/abbv-20260630xexhibit991.htm"
+                }
+              ]
+            },
             {
               "id": "0001551152-26-000021_1551152",
               "type": "Corporate Changes & Voting Matters",
@@ -324,18 +469,18 @@
               ]
             },
             {
-              "id": "0001104659-26-033397_1551152",
-              "type": "Annual Report to Shareholders",
-              "title": "ARS : Annual Report to Shareholders",
-              "description": "Annual report to security holders",
+              "id": "0001104659-26-033387_1551152",
+              "type": "Proxy Statements",
+              "title": "DEF 14A : Proxy Statements",
+              "description": "Definitive proxy statements",
               "filingDate": 1774224000000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000110465926033397/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001104659-26-033397_1551152",
-              "formType": "ARS",
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000110465926033387/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001104659-26-033387_1551152",
+              "formType": "DEF 14A",
               "exhibits": [
                 {
-                  "type": "ARS",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465926033397/tm2532582d2_ars.pdf"
+                  "type": "DEF 14A",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465926033387/abbv-20260508xdef14a.htm"
                 }
               ]
             },
@@ -356,18 +501,18 @@
               ]
             },
             {
-              "id": "0001104659-26-033387_1551152",
-              "type": "Proxy Statements",
-              "title": "DEF 14A : Proxy Statements",
-              "description": "Definitive proxy statements",
+              "id": "0001104659-26-033397_1551152",
+              "type": "Annual Report to Shareholders",
+              "title": "ARS : Annual Report to Shareholders",
+              "description": "Annual report to security holders",
               "filingDate": 1774224000000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000110465926033387/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001104659-26-033387_1551152",
-              "formType": "DEF 14A",
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000110465926033397/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001104659-26-033397_1551152",
+              "formType": "ARS",
               "exhibits": [
                 {
-                  "type": "DEF 14A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465926033387/abbv-20260508xdef14a.htm"
+                  "type": "ARS",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465926033397/tm2532582d2_ars.pdf"
                 }
               ]
             },
@@ -832,22 +977,6 @@
               ]
             },
             {
-              "id": "0001558370-25-003537_1551152",
-              "type": "Proxy Statements",
-              "title": "DEF 14A : Proxy Statements",
-              "description": "Definitive proxy statements",
-              "filingDate": 1742774400000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000155837025003537/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001558370-25-003537_1551152",
-              "formType": "DEF 14A",
-              "exhibits": [
-                {
-                  "type": "DEF 14A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155837025003537/abbv-20250509xdef14a.htm"
-                }
-              ]
-            },
-            {
               "id": "0001558370-25-003538_1551152",
               "type": "Proxy Statements",
               "title": "DEFA14A : Proxy Statements",
@@ -860,6 +989,22 @@
                 {
                   "type": "DEFA14A",
                   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155837025003538/tmb-20250324xdefa14a.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001558370-25-003537_1551152",
+              "type": "Proxy Statements",
+              "title": "DEF 14A : Proxy Statements",
+              "description": "Definitive proxy statements",
+              "filingDate": 1742774400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000155837025003537/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001558370-25-003537_1551152",
+              "formType": "DEF 14A",
+              "exhibits": [
+                {
+                  "type": "DEF 14A",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155837025003537/abbv-20250509xdef14a.htm"
                 }
               ]
             },
@@ -1059,284 +1204,6 @@
                 {
                   "type": "8-K",
                   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115225000011/abbv-20250131.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001551152-25-000006_1551152",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1736467200000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000155115225000006/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001551152-25-000006_1551152",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001551152/000155115225000006/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001551152/000155115225000006/Financial_Report.xlsx"
-                },
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115225000006/abbv-20250109.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001551152-25-000002_1551152",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1736121600000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000155115225000002/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001551152-25-000002_1551152",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115225000002/abbv-20241231nonxgaapxex991.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001551152/000155115225000002/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001551152/000155115225000002/Financial_Report.xlsx"
-                },
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115225000002/abbv-20250106.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-24-128413_1551152",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1734048000000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000110465924128413/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001104659-24-128413_1551152",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001551152/000110465924128413/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001551152/000110465924128413/Financial_Report.xlsx"
-                },
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465924128413/tm2430950d1_8k.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001551152-24-000040_1551152",
-              "type": "Periodic Financial Reports",
-              "title": "10-Q : Periodic Financial Reports",
-              "description": "Quarterly report pursuant to Section 13 or 15(d)",
-              "filingDate": 1730678400000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000155115224000040/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001551152-24-000040_1551152",
-              "formType": "10-Q",
-              "exhibits": [
-                {
-                  "type": "EX-31.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115224000040/abbv-20240930xex311.htm"
-                },
-                {
-                  "type": "EX-31.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115224000040/abbv-20240930xex312.htm"
-                },
-                {
-                  "type": "EX-32.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115224000040/abbv-20240930xex321.htm"
-                },
-                {
-                  "type": "EX-32.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115224000040/abbv-20240930xex322.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001551152/000155115224000040/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001551152/000155115224000040/Financial_Report.xlsx"
-                },
-                {
-                  "type": "10-Q",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115224000040/abbv-20240930.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-24-113907_1551152",
-              "type": "Offering Registrations",
-              "title": "S-8 : Offering Registrations",
-              "description": "Initial registration statement for securities to be offered to employees pursuant to employee benefit plans",
-              "filingDate": 1730678400000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000110465924113907/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001104659-24-113907_1551152",
-              "formType": "S-8",
-              "exhibits": [
-                {
-                  "type": "S-8",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465924113907/tm2427253d2_s8.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001551152/000110465924113907/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001551152/000110465924113907/Financial_Report.xlsx"
-                },
-                {
-                  "type": "EX-FILING FEES",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465924113907/tm2427253d2_ex-filingfees.htm"
-                },
-                {
-                  "type": "EX-23.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465924113907/tm2427253d2_ex23-1.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-24-113897_1551152",
-              "type": "Offering Registrations",
-              "title": "S-8 : Offering Registrations",
-              "description": "Initial registration statement for securities to be offered to employees pursuant to employee benefit plans",
-              "filingDate": 1730678400000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000110465924113897/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001104659-24-113897_1551152",
-              "formType": "S-8",
-              "exhibits": [
-                {
-                  "type": "S-8",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465924113897/tm2427253d1_s8.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001551152/000110465924113897/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001551152/000110465924113897/Financial_Report.xlsx"
-                },
-                {
-                  "type": "EX-FILING FEES",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465924113897/tm2427253d1_ex-filingfees.htm"
-                },
-                {
-                  "type": "EX-23.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465924113897/tm2427253d1_ex23-1.htm"
-                },
-                {
-                  "type": "EX-5.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465924113897/tm2427253d1_ex5-1.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001551152-24-000036_1551152",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1730246400000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000155115224000036/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001551152-24-000036_1551152",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115224000036/abbv-20241030.htm"
-                },
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115224000036/abbv-20240930xexhibit991.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001551152/000155115224000036/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001551152/000155115224000036/Financial_Report.xlsx"
-                }
-              ]
-            },
-            {
-              "id": "0001551152-24-000033_1551152",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1727913600000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000155115224000033/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001551152-24-000033_1551152",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115224000033/abbv-20240930nonxgaapxex991.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001551152/000155115224000033/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001551152/000155115224000033/Financial_Report.xlsx"
-                },
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000155115224000033/abbv-20241003.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-24-098564_1551152",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1725926400000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000110465924098564/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001104659-24-098564_1551152",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001551152/000110465924098564/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001551152/000110465924098564/Financial_Report.xlsx"
-                },
-                {
-                  "type": "EX-3.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465924098564/tm2423380d1_ex3-1.htm"
-                },
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465924098564/tm2423380d1_8k.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001104659-24-089617_1551152",
-              "type": "Offering Registrations",
-              "title": "S-8 : Offering Registrations",
-              "description": "Initial registration statement for securities to be offered to employees pursuant to employee benefit plans",
-              "filingDate": 1723593600000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001551152/000110465924089617/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/ABBV/0001104659-24-089617_1551152",
-              "formType": "S-8",
-              "exhibits": [
-                {
-                  "type": "S-8",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465924089617/tm2420586d1_s8.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001551152/000110465924089617/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001551152/000110465924089617/Financial_Report.xlsx"
-                },
-                {
-                  "type": "EX-FILING FEES",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465924089617/tm2420586d1_ex-filingfees.htm"
-                },
-                {
-                  "type": "EX-23.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465924089617/tm2420586d1_ex23-2.htm"
-                },
-                {
-                  "type": "EX-4.4",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465924089617/tm2420586d1_ex4-4.htm"
-                },
-                {
-                  "type": "EX-5.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001551152/000110465924089617/tm2420586d1_ex5-1.htm"
                 }
               ]
             }

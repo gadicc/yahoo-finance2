@@ -16,7 +16,7 @@
       "cache-control": "public, max-age=300, stale-while-revalidate=120",
       "content-encoding": "gzip",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 03 Oct 2026 08:18:41 GMT",
+      "date": "Thu, 17 Dec 2026 10:35:20 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
@@ -26,63 +26,16 @@
       "x-envoy-upstream-service-time": "13",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "6uvbneplc1ej1"
+      "y-rid": "1a2go5hli7en8"
     },
     "bodyJson": {
       "finance": {
         "result": {
           "symbol": "SPOT",
           "instrumentInfo": {
-            "technicalEvents": {
-              "provider": "Trading Central",
-              "sector": "Communication Services",
-              "shortTermOutlook": {
-                "stateDescription": "Recent bearish events outweigh bullish events.",
-                "direction": "Bearish",
-                "score": 2,
-                "scoreDescription": "Bearish Evidence",
-                "sectorDirection": "Bearish",
-                "sectorScore": 4,
-                "sectorScoreDescription": "Very Strong Bearish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 2,
-                "indexScoreDescription": "Bullish Evidence"
-              },
-              "intermediateTermOutlook": {
-                "stateDescription": "Recent bearish events outweigh bullish events.",
-                "direction": "Bearish",
-                "score": 2,
-                "scoreDescription": "Bearish Evidence",
-                "sectorDirection": "Bullish",
-                "sectorScore": 1,
-                "sectorScoreDescription": "Weak Bullish Evidence",
-                "indexDirection": "Bearish",
-                "indexScore": 1,
-                "indexScoreDescription": "Weak Bearish Evidence"
-              },
-              "longTermOutlook": {
-                "stateDescription": "Recent bearish events outweigh bullish events.",
-                "direction": "Bearish",
-                "score": 2,
-                "scoreDescription": "Bearish Evidence",
-                "sectorDirection": "Bearish",
-                "sectorScore": 2,
-                "sectorScoreDescription": "Bearish Evidence",
-                "indexDirection": "Neutral",
-                "indexScore": 0,
-                "indexScoreDescription": "No Evidence"
-              }
-            },
-            "keyTechnicals": {
-              "provider": "Trading Central",
-              "support": 467.37,
-              "resistance": 485.46,
-              "stopLoss": 431.883833
-            },
             "valuation": {
               "color": 0.5,
               "description": "Near Fair Value",
-              "discount": "13%",
               "provider": "Trading Central"
             }
           },
@@ -91,7 +44,7 @@
             "company": {
               "innovativeness": 0.8739,
               "sustainability": 0.5143,
-              "insiderSentiments": 0.0608
+              "insiderSentiments": 0.0902
             },
             "sector": {
               "innovativeness": 0.5,
@@ -102,87 +55,105 @@
               "dividends": 0.5
             }
           },
-          "recommendation": {
-            "targetPrice": 600,
-            "provider": "Argus Research",
-            "rating": "BUY"
-          },
           "upsell": {
-            "msBullishSummary": [
-              "Spotify has significant room to continue raising prices after historically not doing so. The value is higher and the price is lower for a Spotify subscription than nearly all video streaming services.",
-              "Music streaming penetration in many countries is quite low, both in absolute terms and relative to uptake for video streaming services. This provides a long runway for further subscriber growth. ",
-              "Advertising is a nascent area of growth. Both targeting and inventory should improve, with Spotify now including video podcasts on its own platform and audio podcasts across all platforms."
-            ],
-            "msBearishSummary": [
-              "The rise of AI music creation may democratize access to music and reduce reliance on licensing deals with record labels, allowing native AI platforms to take share from traditional music platforms.",
-              "Spotify relies on record labels and owns little proprietary content. Over the long term, record labels’ power caps profitability and could threaten the ability to expand margins.",
-              "Spotify’s biggest competitors are technology companies that don’t rely on music for profits. Integration in their ecosystems and bundles with other services could make their platforms more attractive than Spotify."
-            ],
             "companyName": "Spotify Technology S.A.",
-            "msBullishBearishSummariesPublishDate": 1785866292000,
             "upsellReportType": "MORNINGSTAR_ANALYST"
           },
           "upsellSearchDD": {
             "researchReports": {
-              "reportId": "ARGUS_6746_AnalystReport_1786619605000",
+              "reportId": "ARGUS_6746_AnalystReport_1793124647000",
               "provider": "Argus",
-              "title": "User and profit growth",
-              "reportDate": "2026-08-13T11:13:25Z",
-              "summary": "Spotify is the largest global music streaming subscription service, with content from across music genres, podcasts, and audiobooks, reaching over 180 countries and territories, though it is barred from China. The company went public through a direct listing on April 3, 2018, at $165.90 per share. Spotify has a dual-class share structure, enabling Cofounders Ek and Lorentzon to control Spotify with 71% of the voting power, though their economic interests are only 14% and 10%, respectively. Spotify derives 61% of its revenue outside the U.S. Spotify trades on the NYSE under the ticker SPOT and is a component of the Russell 1000 Index. Though based in Sweden, Spotify is incorporated under the laws of Luxembourg.",
-              "investmentRating": "Bullish"
+              "title": "Raising target price to $700",
+              "reportDate": "2026-10-27T18:10:47Z",
+              "summary": "Spotify is the largest global music streaming subscription service, with content from across music genres, podcasts, and audiobooks, reaching over 180 countries and territories, though it is barred from China. The company went public through a direct listing on April 3, 2018, at $165.90 per share. Spotify has a dual-class share structure, enabling Co-founders Ek and Lorentzon to control Spotify with 71% of the voting power, though their economic interests are only 14% and 10%, respectively. Spotify derives 61% of its revenue outside the U.S. Spotify trades on the NYSE under the ticker SPOT and is a component of the Russell 1000 index. Though based in Sweden, Spotify is incorporated under the laws of Luxembourg."
             }
           },
-          "events": [
-            {
-              "eventType": "Wave 3",
-              "pricePeriod": "D",
-              "tradeType": "S",
-              "imageUrl": "https://s.yimg.com/uc/fin/img/assets/generic.svg",
-              "startDate": 1788442200,
-              "endDate": 1790861400
-            }
-          ],
           "reports": [
             {
-              "id": "ARGUS_6746_AnalystReport_1786619605000",
+              "id": "ARGUS_49132_TechnicalAnalysis_1796907552000",
+              "headHtml": "Technical Assessment: Bullish in the Intermediate-Term",
+              "provider": "Argus Research",
+              "reportDate": "2026-12-10T12:59:12Z",
+              "reportTitle": "We monitor the technical trends in various market segments. Starting with U.S. large-cap stocks, we note that the S&P 500 (ETF SPY) has been in a long-term bullish pattern of higher highs and higher lows that dates to October 2022. The near-term view is much less positive, as the index broke under support last month and remains below its 200-day moving average.",
+              "reportType": "Technical Analysis",
+              "tickers": [
+                "MA",
+                "SPOT"
+              ],
+              "title": "We monitor the technical trends in various market segments."
+            },
+            {
+              "id": "ARGUS_6746_AnalystReport_1793124647000",
               "headHtml": "Analyst Report: Spotify Technology SA",
               "provider": "Argus Research",
-              "reportDate": "2026-08-13T11:13:25Z",
-              "reportTitle": "Spotify is the largest global music streaming subscription service, with content from across music genres, podcasts, and audiobooks, reaching over 180 countries and territories, though it is barred from China. The company went public through a direct listing on April 3, 2018, at $165.90 per share. Spotify has a dual-class share structure, enabling Cofounders Ek and Lorentzon to control Spotify with 71% of the voting power, though their economic interests are only 14% and 10%, respectively. Spotify derives 61% of its revenue outside the U.S. Spotify trades on the NYSE under the ticker SPOT and is a component of the Russell 1000 Index. Though based in Sweden, Spotify is incorporated under the laws of Luxembourg.",
+              "reportDate": "2026-10-27T18:10:47Z",
+              "reportTitle": "Spotify is the largest global music streaming subscription service, with content from across music genres, podcasts, and audiobooks, reaching over 180 countries and territories, though it is barred from China. The company went public through a direct listing on April 3, 2018, at $165.90 per share. Spotify has a dual-class share structure, enabling Co-founders Ek and Lorentzon to control Spotify with 71% of the voting power, though their economic interests are only 14% and 10%, respectively. Spotify derives 61% of its revenue outside the U.S. Spotify trades on the NYSE under the ticker SPOT and is a component of the Russell 1000 index. Though based in Sweden, Spotify is incorporated under the laws of Luxembourg.",
               "reportType": "Analyst Report",
-              "targetPrice": 600,
-              "targetPriceStatus": "Maintained",
-              "investmentRating": "Bullish",
               "tickers": [
                 "SPOT"
               ],
-              "title": "User and profit growth"
-            },
-            {
-              "id": "ARGUS_47904_MarketSummary_1786618705000",
-              "headHtml": "Market Digest: CHD, WMB, SMCI, CRWV, SPOT, VGNT",
-              "provider": "Argus Research",
-              "reportDate": "2026-08-13T10:58:25Z",
-              "reportTitle": "Stocks weathered another inflation report on Wednesday, as investors gobbled up certain AI names that recently have been smacked. Some of the stocks that ripped Wednesday are very well known among the momentum crowd, as NBIS rocketed 34%, LITE 14%, BE 12%, CIEN 11%, DELL 10%, HPE and COHR 8%, STX 7%, and TER, SNDK, and FORM 6%.   Despite the massive ongoing dispersion among individual stocks and the constant worries about geopolitics, energy prices, inflation, future FOMC action, the entire yield curve lifting, etc., the overall market has been eerily quiet over the past six days. Since the July 29 hedge fund blowup, when the Volatility Index (VIX) shot up 13.5% to about 21, the so-called options fear gauge has declined in eight of the past 10 days. The VIX fell almost 5% yesterday to 14.6%, its lowest close since late 2025. The VIX measures the implied volatility of out-of-the-money put and call options on the S&P 500. Its aim is to measure the expected 30-day volatility of the SPX.  Going back to 2021, the VIX has averaged about 19. The index generally has been between 12 to 25, with some spikes in 2022, 2023, April 2025, and March 2026. It stayed elevated for months only during the 2022 bear market. The weekly Bollinger Band width is near the lowest level going back to 2021.   A low VIX generally occurs during a period when the S&P 500 is crawling higher -- and can stay depressed for months, if not longer. The Nasdaq 100 Volatility Index (VXN) has dropped from 31 on July 29 to 21 -- but remains above the lows from 2024 (between 15 and 16).",
-              "reportType": "Market Summary",
-              "tickers": [
-                "CRWV",
-                "SPOT",
-                "SMCI",
-                "WMB",
-                "CHD",
-                "VGNT"
-              ],
-              "title": "Stocks weathered another inflation report on Wednesday, as investors gobbled"
+              "title": "Raising target price to $700"
             }
           ],
           "sigDevs": [
             {
-              "headline": "Spotify and Claude recover after brief outage in US",
-              "date": "2026-09-29"
+              "headline": "Spotify Expects The Charges To Reduce Its Operating Income For The Fourth Quarter Of 2026 By Approximately €40–€45 Million",
+              "date": "2026-12-09"
             }
           ],
           "secReports": [
+            {
+              "id": "0001140361-26-047437_1639920",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1796774400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001639920/000114036126047437/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/SPOT/0001140361-26-047437_1639920",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001639920/000114036126047437/ef20087389_6k.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001628280-26-066889_1639920",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1792627200000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001639920/000162828026066889/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/SPOT/0001628280-26-066889_1639920",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001639920/000162828026066889/spot-20260930x6xk.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001140361-26-040435_1639920",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1792627200000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001639920/000114036126040435/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/SPOT/0001140361-26-040435_1639920",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001639920/000114036126040435/ef20084028_ex99-1.htm"
+                },
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001639920/000114036126040435/ef20084028_6k.htm"
+                }
+              ]
+            },
             {
               "id": "0001140361-26-035575_1639920",
               "type": "Corporate Changes & Voting Matters",
@@ -220,6 +191,22 @@
               ]
             },
             {
+              "id": "0001628280-26-052543_1639920",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "6-K : Corporate Changes & Voting Matters",
+              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
+              "filingDate": 1785801600000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001639920/000162828026052543/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/SPOT/0001628280-26-052543_1639920",
+              "formType": "6-K",
+              "exhibits": [
+                {
+                  "type": "6-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001639920/000162828026052543/spot-20260630x6xk.htm"
+                }
+              ]
+            },
+            {
               "id": "0001140361-26-031044_1639920",
               "type": "Corporate Changes & Voting Matters",
               "title": "6-K : Corporate Changes & Voting Matters",
@@ -236,22 +223,6 @@
                 {
                   "type": "EX-99.1",
                   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001639920/000114036126031044/ef20078867_ex99-1.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001628280-26-052543_1639920",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1785801600000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001639920/000162828026052543/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/SPOT/0001628280-26-052543_1639920",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001639920/000162828026052543/spot-20260630x6xk.htm"
                 }
               ]
             },
@@ -1258,95 +1229,6 @@
                 {
                   "type": "6-K",
                   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001639920/000114036123004168/brhc10047390_6k.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001140361-23-004194_1639920",
-              "type": "Tender Offer/Acquisition Reports",
-              "title": "SC 13G/A : Tender Offer/Acquisition Reports",
-              "description": "Schedule filed to report acquisition of beneficial ownership of 5% or more of a class of equity securities by passive investors and certain institutions",
-              "filingDate": 1675296000000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001766610/000114036123004194/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/SPOT/0001140361-23-004194_1639920",
-              "formType": "SC 13G/A",
-              "exhibits": [
-                {
-                  "type": "SC 13G/A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001639920/000114036123004194/brhc10047019_sc13ga.htm"
-                },
-                {
-                  "type": "SC 13G/A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001766610/000114036123004194/brhc10047019_sc13ga.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001639920-23-000004_1639920",
-              "type": "Periodic Financial Reports",
-              "title": "20-F : Periodic Financial Reports",
-              "description": "Annual and transition report of foreign private issuers pursuant to Section 13 or 15(d)",
-              "filingDate": 1675296000000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001639920/000163992023000004/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/SPOT/0001639920-23-000004_1639920",
-              "formType": "20-F",
-              "exhibits": [
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001639920/000163992023000004/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001639920/000163992023000004/Financial_Report.xlsx"
-                },
-                {
-                  "type": "EX-1.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001639920/000163992023000004/spot-20221231xexx11.htm"
-                },
-                {
-                  "type": "EX-12.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001639920/000163992023000004/spot-20221231xexx121.htm"
-                },
-                {
-                  "type": "EX-12.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001639920/000163992023000004/spot-20221231xexx122.htm"
-                },
-                {
-                  "type": "EX-13.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001639920/000163992023000004/spot-20221231xexx131.htm"
-                },
-                {
-                  "type": "EX-13.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001639920/000163992023000004/spot-20221231xexx132.htm"
-                },
-                {
-                  "type": "EX-15.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001639920/000163992023000004/spot-20221231xexx151.htm"
-                },
-                {
-                  "type": "EX-8.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001639920/000163992023000004/spot-20221231xexx81.htm"
-                },
-                {
-                  "type": "20-F",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001639920/000163992023000004/ck0001639920-20221231.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001140361-23-003467_1639920",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "6-K : Corporate Changes & Voting Matters",
-              "description": "Current report of foreign issuer pursuant to Rules 13a-16 and 15d-16 Amendments",
-              "filingDate": 1675123200000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001639920/000114036123003467/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/SPOT/0001140361-23-003467_1639920",
-              "formType": "6-K",
-              "exhibits": [
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001639920/000114036123003467/brhc10047269_ex99-1.htm"
-                },
-                {
-                  "type": "6-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001639920/000114036123003467/brhc10047269_6k.htm"
                 }
               ]
             }

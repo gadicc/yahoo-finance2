@@ -3,7 +3,7 @@
     "url": "https://query2.finance.yahoo.com/ws/insights/v2/finance/insights?lang=en-US&region=US&getAllResearchReports=true&reportsCount=2&symbol=GOOG",
     "method": "GET",
     "headers": {
-      "cookie": "dflow=477",
+      "cookie": "[REDACTED]",
       "user-agent": "Mozilla/5.0 (compatible; yahoo-finance2/0.0.1)"
     }
   },
@@ -14,74 +14,28 @@
     "headers": {
       "age": "0",
       "cache-control": "public, max-age=300, stale-while-revalidate=120",
+      "content-encoding": "gzip",
       "content-type": "application/json;charset=utf-8",
-      "date": "Sat, 11 Jul 2026 09:30:50 GMT",
+      "date": "Thu, 17 Dec 2026 10:35:23 GMT",
       "referrer-policy": "no-referrer-when-downgrade",
       "server": "ATS",
       "strict-transport-security": "max-age=31536000",
       "vary": "Origin,Accept-Encoding",
       "x-content-type-options": "nosniff",
-      "x-envoy-decorator-operation": "finance-market-analytics-api--mtls-production-ir2.finance-k8s:4080/*",
-      "x-envoy-upstream-service-time": "15",
+      "x-envoy-decorator-operation": "finance-market-analytics-api--mtls-production-use1.finance-k8s:4080/*",
+      "x-envoy-upstream-service-time": "13",
       "x-frame-options": "SAMEORIGIN",
       "x-xss-protection": "1; mode=block",
-      "y-rid": "665n9otl543aa"
+      "y-rid": "647jirtli7enb"
     },
     "bodyJson": {
       "finance": {
         "result": {
           "symbol": "GOOG",
           "instrumentInfo": {
-            "technicalEvents": {
-              "provider": "Trading Central",
-              "sector": "Communication Services",
-              "shortTermOutlook": {
-                "stateDescription": "Recent bullish events outweigh bearish events.",
-                "direction": "Bullish",
-                "score": 4,
-                "scoreDescription": "Very Strong Bullish Evidence",
-                "sectorDirection": "Bullish",
-                "sectorScore": 3,
-                "sectorScoreDescription": "Strong Bullish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 3,
-                "indexScoreDescription": "Strong Bullish Evidence"
-              },
-              "intermediateTermOutlook": {
-                "stateDescription": "Recent bearish events outweigh bullish events.",
-                "direction": "Bearish",
-                "score": 2,
-                "scoreDescription": "Bearish Evidence",
-                "sectorDirection": "Bearish",
-                "sectorScore": 3,
-                "sectorScoreDescription": "Strong Bearish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 2,
-                "indexScoreDescription": "Bullish Evidence"
-              },
-              "longTermOutlook": {
-                "stateDescription": "There are no events.",
-                "direction": "Neutral",
-                "score": 0,
-                "scoreDescription": "No Evidence",
-                "sectorDirection": "Bearish",
-                "sectorScore": 3,
-                "sectorScoreDescription": "Strong Bearish Evidence",
-                "indexDirection": "Bullish",
-                "indexScore": 2,
-                "indexScoreDescription": "Bullish Evidence"
-              }
-            },
-            "keyTechnicals": {
-              "provider": "Trading Central",
-              "support": 165.39,
-              "resistance": 369.71,
-              "stopLoss": 334.533237
-            },
             "valuation": {
               "color": 0.5,
               "description": "Near Fair Value",
-              "discount": "4%",
               "provider": "Trading Central"
             }
           },
@@ -89,9 +43,9 @@
             "sectorInfo": "Communication Services",
             "company": {
               "innovativeness": 0.991,
-              "insiderSentiments": 0.0338,
-              "earningsReports": 0.9116,
-              "dividends": 0.0111
+              "insiderSentiments": 0.34590000000000004,
+              "earningsReports": 0.851,
+              "dividends": 0.058600000000000006
             },
             "sector": {
               "innovativeness": 0.5,
@@ -103,109 +57,461 @@
             }
           },
           "upsell": {
-            "msBullishSummary": [
-              "Alphabet’s core advertising business is deeply entrenched in advertising budgets, allowing the firm to benefit from a secular increase in digital advertising spending",
-              "The firm’s advertising business generates substantial cash flows that it can reinvest in growth areas such as GCP, AI-infused search, and aspirational projects such as Waymo.\n",
-              "Alphabet has a huge opportunity in the lucrative public cloud space as a key cloud vendor to enterprises looking to digitize their workloads."
-            ],
-            "msBearishSummary": [
-              "While Alphabet is seeking to diversify its business away from search, text-based advertising remains the largest contributor to the firm’s top line, creating a concentration risk.",
-              "Alphabet’s continued investments in new, often unproven technologies have been a drag on cash flows.",
-              "Regulators around the world are keying in on Alphabet’s search dominance and could upend the search market through the imposition of deep, structural changes in the space."
-            ],
             "companyName": "Alphabet Inc.",
-            "msBullishBearishSummariesPublishDate": 1782301140000,
             "upsellReportType": "MORNINGSTAR_ANALYST"
           },
           "upsellSearchDD": {
             "researchReports": {
-              "reportId": "MS_0P00012BBI_AnalystReport_1782301140000",
+              "reportId": "MS_0P00012BBI_AnalystReport_1793314292000",
               "provider": "Morningstar",
-              "title": "Alphabet: Shares Sell Off on Artificial Intelligence Talent Exits; We See a Buying Opportunity",
-              "reportDate": "2026-06-24T11:39:00Z",
-              "summary": "Alphabet is a holding company that wholly owns internet giant Google. The California-based company derives slightly less than 90% of its revenue from Google services, the vast majority of which is advertising sales. Alongside online ads, Google services houses sales stemming from Google’s subscription services (YouTube TV and YouTube Music, among others), platforms (sales and in-app purchases on Play Store), and devices (Chromebooks, Pixel smartphones, and smart home products such as Chromecast). Google’s cloud computing platform accounts for roughly 10% of Alphabet’s revenue. The firm’s investments in up-and-coming technologies such as self-driving cars (Waymo), health (Verily), and internet access (Google Fiber) make up the rest. ",
-              "investmentRating": "Bullish"
+              "title": "Alphabet Earnings: AI Monetization Continues to Grow as Hardware Sales Boost Results",
+              "reportDate": "2026-10-29T22:51:32Z",
+              "summary": "Alphabet is a holding company that wholly owns internet giant Google. The California-based company derives slightly more than three-fourths of its revenue from Google services, the vast majority of which is advertising sales. Alongside online ads, Google services houses sales stemming from Google’s subscription services (YouTube TV and YouTube Music, among others), platforms (sales and in-app purchases on Play Store), and devices (Chromebooks, Pixel smartphones, and smart home products such as Chromecast). Google’s cloud computing platform accounts for more than 20% of Alphabet’s revenue. The firm’s investments in up-and-coming technologies such as self-driving cars (Waymo) and health (Isomorphic) make up the rest. "
             }
           },
-          "events": [
-            {
-              "eventType": "Price Crosses Moving Average",
-              "pricePeriod": "W",
-              "tradingHorizon": "I",
-              "tradeType": "L",
-              "imageUrl": "https://s.yimg.com/uc/fin/img/assets/generic.svg",
-              "startDate": 1783085400,
-              "endDate": 1783085400
-            }
-          ],
           "reports": [
             {
-              "id": "36617_Thematic Portfolio_1685466384000",
-              "headHtml": "The Argus ESG Model Portfolio",
-              "provider": "Argus Research",
-              "reportDate": "2023-05-30T17:06:24Z",
-              "reportTitle": "Sustainable Impact Investing, or ESG investing, is gaining traction not only with Argus Research clients but also with the global investment community. BlackRock CEO Lawrence Fink, who oversees approximately $9 trillion in assets, announced in January 2020 that his firm would be investing in companies that are making progress on sustainability. He doubled down in his January 2021 letter, calling on company managements to disclose their plans for making their businesses \"compatible with a net-zero economy\" by 2050. As assets have flowed in over the past 40 years, Sustainable Impact Investing has evolved. The discipline, originally known as Socially Responsible Investing, focused at first on excluding companies that conducted business in South Africa, or participated in industries such as tobacco, alcohol, and firearms. Performance of these initial strategies lagged, and the approach has been modified. Now, instead of merely identifying industries to avoid, the discipline promotes \"sustainable\" business practices across all industries that can have an \"impact\" on global issues such as climate, hunger, poverty, disease, shelter, and workers' rights.",
+              "id": "MS_LargeCapU.S.CorePickList_StockPicks_1797363979000",
+              "headHtml": "US Large Cap Pick List - December 2026",
+              "provider": "Morningstar",
+              "reportDate": "2026-12-15T19:46:19Z",
+              "reportTitle": "This pick list highlights constituents of the Morningstar US Large Cap Index that we believe offer investors the best risk-adjusted return prospects. Stocks of large-cap companies where neither growth nor value characteristics predominate. Stocks in the top 70% of the capitalization of the U.S. equity market are defined as large cap.",
+              "reportType": "Stock Picks",
               "tickers": [
-                "TT",
-                "DE",
-                "AAPL",
+                "GOOGL",
                 "ANET",
-                "AVGO",
-                "CTVA",
-                "JPM",
-                "JNJ",
-                "SRE",
-                "ADP",
-                "ELV",
-                "MSFT",
-                "ABT",
-                "MA",
-                "RTX",
-                "SPGI",
-                "TRV",
-                "KLAC",
-                "GOOG",
-                "MSI",
-                "COP",
+                "PFE",
+                "TSLA",
+                "SBUX",
+                "VRT",
+                "MDT",
+                "MO",
+                "TJX",
+                "CEG",
                 "BSX",
-                "ECL",
-                "TMUS",
+                "AMT",
+                "ORCL",
+                "LOW",
+                "XOM",
+                "CAT",
+                "ADBE",
+                "GEV",
+                "MRVL",
+                "BA",
+                "MAR",
+                "CVS",
+                "AMAT",
+                "C",
+                "AVGO",
+                "CVX",
+                "INTU",
+                "MRK",
+                "PLD",
+                "UNH",
+                "DHR",
+                "COST",
+                "WFC",
+                "BX",
+                "RTX",
+                "LRCX",
+                "SPGI",
+                "COF",
+                "DUK",
+                "GD",
+                "BKNG",
+                "GE",
+                "NVDA",
+                "GOOG",
+                "BAC",
+                "KO",
+                "COP",
+                "MCD",
+                "BMY",
+                "NEE",
+                "LIN",
+                "LMT",
+                "KKR",
+                "CMCSA",
+                "PG",
+                "NEM",
+                "AXP",
+                "SCHW",
                 "PEP",
-                "CTAS",
-                "HD",
-                "BIIB",
-                "CRM",
-                "WMT"
+                "PM"
               ],
-              "title": "Sustainable Impact Investing, or ESG investing, is gaining traction not only with Argus Research clients but also with the global investment community. BlackRock CEO Lawrence Fink, who oversees approximately $9 trillion in assets, announced in January 2020 that his firm would be investing in companies that are making progress on sustainability. He doubled down in his January 2021 letter, calling on company managements to disclose their plans for making their businesses \"compatible with a net-zero economy\" by 2050. As assets have flowed in over the past 40 years, Sustainable Impact Investing has evolved. The discipline, originally known as Socially Responsible Investing, focused at first on excluding companies that conducted business in South Africa, or participated in industries such as tobacco, alcohol, and firearms. Performance of these initial strategies lagged, and the approach has been modified. Now, instead of merely identifying industries to avoid, the discipline promotes \"sustainable\" business practices across all industries that can have an \"impact\" on global issues such as climate, hunger, poverty, disease, shelter, and workers' rights."
+              "title": "US Large Cap Pick List - December 2026"
             },
             {
-              "id": "32824_Top/Bottom Insider Activity_1651732043000",
-              "headHtml": "Daily – Vickers Top Buyers & Sellers for 05/05/2022",
-              "provider": "Argus Research",
-              "reportDate": "2022-05-05T06:27:23Z",
-              "reportTitle": "The Vickers Top Buyers & Sellers is a daily report that identifies the five companies the largest insider purchase transactions based on the dollar value of the transactions as well as the five companies the largest insider sales transactions based on the dollar value of the transactions.",
+              "id": "MS_LargeCapU.S.CorePickList_StockPicks_1794256236000",
+              "headHtml": "US Large Cap Pick List - November 2026",
+              "provider": "Morningstar",
+              "reportDate": "2026-11-09T20:30:36Z",
+              "reportTitle": "This pick list highlights constituents of the Morningstar US Large Cap Index that we believe offer investors the best risk-adjusted return prospects. Stocks of large-cap companies where neither growth nor value characteristics predominate. Stocks in the top 70% of the capitalization of the U.S. equity market are defined as large cap.",
+              "reportType": "Stock Picks",
               "tickers": [
-                "NEX",
+                "GOOGL",
+                "ANET",
+                "PFE",
+                "TSLA",
+                "SBUX",
+                "VRT",
+                "MDT",
+                "MO",
+                "TJX",
+                "CEG",
+                "SYK",
+                "BSX",
+                "AMT",
+                "ORCL",
+                "LOW",
+                "XOM",
+                "CAT",
+                "ADBE",
+                "GEV",
+                "BA",
+                "MAR",
+                "MRVL",
+                "BLK",
+                "AMAT",
+                "CVS",
+                "AVGO",
+                "CVX",
+                "PLD",
+                "UNH",
+                "DHR",
+                "COST",
+                "WFC",
+                "BX",
+                "RTX",
+                "LRCX",
+                "SPGI",
+                "DUK",
+                "COF",
+                "GD",
+                "BKNG",
+                "GE",
                 "GOOG",
-                "HUM",
-                "RILY",
-                "PBF",
-                "KDP",
-                "BGSF",
-                "HCA",
-                "PTEN"
+                "NVDA",
+                "BAC",
+                "KO",
+                "COP",
+                "ICE",
+                "MCD",
+                "BMY",
+                "NEE",
+                "LIN",
+                "LMT",
+                "CMCSA",
+                "KKR",
+                "NEM",
+                "PG",
+                "SCHW",
+                "APH",
+                "PEP",
+                "PM"
               ],
-              "title": "The Vickers Top Buyers & Sellers is a daily report that identifies the five companies the largest insider purchase transactions based on the dollar value of the transactions as well as the five companies the largest insider sales transactions based on the dollar value of the transactions."
+              "title": "US Large Cap Pick List - November 2026"
             }
           ],
           "sigDevs": [
             {
-              "headline": "Google Introduces AI Disclosure Panel For Ads",
-              "date": "2026-07-09"
+              "headline": "Hugging Face Says Training Next Olmo With Google Cloud TPUs",
+              "date": "2026-12-10"
             }
           ],
           "secReports": [
+            {
+              "id": "0001193125-26-475973_1652044",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1795478400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000119312526475973/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001193125-26-475973_1652044",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526475973/d91615d8k.htm"
+                },
+                {
+                  "type": "EX-4.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526475973/d91615dex42.htm"
+                },
+                {
+                  "type": "EX-4.3",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526475973/d91615dex43.htm"
+                },
+                {
+                  "type": "EX-4.4",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526475973/d91615dex44.htm"
+                },
+                {
+                  "type": "EX-4.5",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526475973/d91615dex45.htm"
+                },
+                {
+                  "type": "EX-5.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526475973/d91615dex51.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001193125-26-470391_1652044",
+              "type": "Trading Registrations",
+              "title": "8-A12B : Trading Registrations",
+              "description": "Form for the registration / listing of a class of securities on a national securities exchange pursuant to Section 12(b)",
+              "filingDate": 1795132800000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000119312526470391/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001193125-26-470391_1652044",
+              "formType": "8-A12B",
+              "exhibits": [
+                {
+                  "type": "8-A12B",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526470391/d142213d8a12b.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001193125-26-449835_1652044",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1793836800000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000119312526449835/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001193125-26-449835_1652044",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526449835/d174184d8k.htm"
+                },
+                {
+                  "type": "EX-4.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526449835/d174184dex42.htm"
+                },
+                {
+                  "type": "EX-4.3",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526449835/d174184dex43.htm"
+                },
+                {
+                  "type": "EX-4.4",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526449835/d174184dex44.htm"
+                },
+                {
+                  "type": "EX-4.5",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526449835/d174184dex45.htm"
+                },
+                {
+                  "type": "EX-4.6",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526449835/d174184dex46.htm"
+                },
+                {
+                  "type": "EX-4.7",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526449835/d174184dex47.htm"
+                },
+                {
+                  "type": "EX-4.8",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526449835/d174184dex48.htm"
+                },
+                {
+                  "type": "EX-5.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526449835/d174184dex51.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001652044-26-000084_1652044",
+              "type": "Periodic Financial Reports",
+              "title": "10-Q : Periodic Financial Reports",
+              "description": "Quarterly report pursuant to Section 13 or 15(d)",
+              "filingDate": 1793232000000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000165204426000084/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001652044-26-000084_1652044",
+              "formType": "10-Q",
+              "exhibits": [
+                {
+                  "type": "10-Q",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204426000084/goog-20260930.htm"
+                },
+                {
+                  "type": "EX-31.01",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204426000084/googexhibit3101q32026.htm"
+                },
+                {
+                  "type": "EX-31.02",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204426000084/googexhibit3102q32026.htm"
+                },
+                {
+                  "type": "EX-32.01",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204426000084/googexhibit3201q32026.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001652044-26-000080_1652044",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1793145600000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000165204426000080/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001652044-26-000080_1652044",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204426000080/goog-20261028.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204426000080/googexhibit991q32026.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001193125-26-342390_1652044",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1786320000000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000119312526342390/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001193125-26-342390_1652044",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526342390/d171253d8k.htm"
+                },
+                {
+                  "type": "EX-4.10",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526342390/d171253dex410.htm"
+                },
+                {
+                  "type": "EX-4.11",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526342390/d171253dex411.htm"
+                },
+                {
+                  "type": "EX-4.2",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526342390/d171253dex42.htm"
+                },
+                {
+                  "type": "EX-4.3",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526342390/d171253dex43.htm"
+                },
+                {
+                  "type": "EX-4.4",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526342390/d171253dex44.htm"
+                },
+                {
+                  "type": "EX-4.5",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526342390/d171253dex45.htm"
+                },
+                {
+                  "type": "EX-4.6",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526342390/d171253dex46.htm"
+                },
+                {
+                  "type": "EX-4.7",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526342390/d171253dex47.htm"
+                },
+                {
+                  "type": "EX-4.8",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526342390/d171253dex48.htm"
+                },
+                {
+                  "type": "EX-4.9",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526342390/d171253dex49.htm"
+                },
+                {
+                  "type": "EX-5.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526342390/d171253dex51.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001652044-26-000071_1652044",
+              "type": "Periodic Financial Reports",
+              "title": "10-Q : Periodic Financial Reports",
+              "description": "Quarterly report pursuant to Section 13 or 15(d)",
+              "filingDate": 1784764800000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000165204426000071/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001652044-26-000071_1652044",
+              "formType": "10-Q",
+              "exhibits": [
+                {
+                  "type": "10-Q",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204426000071/goog-20260630.htm"
+                },
+                {
+                  "type": "EX-10.04",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204426000071/googexhibit1004q22026.htm"
+                },
+                {
+                  "type": "EX-10.05",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204426000071/googexhibit1005q22026.htm"
+                },
+                {
+                  "type": "EX-31.01",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204426000071/googexhibit3101q22026.htm"
+                },
+                {
+                  "type": "EX-31.02",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204426000071/googexhibit3102q22026.htm"
+                },
+                {
+                  "type": "EX-32.01",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204426000071/googexhibit3201q22026.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001193125-26-312805_1652044",
+              "type": "Offering Registrations",
+              "title": "S-8 : Offering Registrations",
+              "description": "Initial registration statement for securities to be offered to employees pursuant to employee benefit plans",
+              "filingDate": 1784764800000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000119312526312805/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001193125-26-312805_1652044",
+              "formType": "S-8",
+              "exhibits": [
+                {
+                  "type": "EX-23.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526312805/d60612dex231.htm"
+                },
+                {
+                  "type": "EX-5.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526312805/d60612dex51.htm"
+                },
+                {
+                  "type": "EX-FILING FEES",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526312805/d60612dexfilingfees.htm"
+                },
+                {
+                  "type": "S-8",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526312805/d60612ds8.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001652044-26-000066_1652044",
+              "type": "Corporate Changes & Voting Matters",
+              "title": "8-K : Corporate Changes & Voting Matters",
+              "description": "Current report filing",
+              "filingDate": 1784678400000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000165204426000066/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001652044-26-000066_1652044",
+              "formType": "8-K",
+              "exhibits": [
+                {
+                  "type": "8-K",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204426000066/goog-20260722.htm"
+                },
+                {
+                  "type": "EX-99.1",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204426000066/googexhibit991q22026.htm"
+                }
+              ]
+            },
             {
               "id": "0001193125-26-267578_1652044",
               "type": "Corporate Changes & Voting Matters",
@@ -223,6 +529,22 @@
                 {
                   "type": "EX-10.01",
                   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526267578/d57679dex1001.htm"
+                }
+              ]
+            },
+            {
+              "id": "0001193125-26-258001_1652044",
+              "type": "Proxy Statements",
+              "title": "DEFA14A : Proxy Statements",
+              "description": "Definitive additional proxy soliciting materials including Rule 14(a)(12) material. Note: Submission type DEFA14A can be filed as part of Form 8-K. For filers subject to 8-K filing requirements we recommend the use of the 8-K combined form type as the easiest method for fulfilling your filing requirement for both forms",
+              "filingDate": 1780617600000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000119312526258001/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001193125-26-258001_1652044",
+              "formType": "DEFA14A",
+              "exhibits": [
+                {
+                  "type": "DEFA14A",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526258001/d36803ddefa14a.htm"
                 }
               ]
             },
@@ -287,22 +609,6 @@
                 {
                   "type": "8-K",
                   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526259830/d36818d8k.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001193125-26-258001_1652044",
-              "type": "Proxy Statements",
-              "title": "DEFA14A : Proxy Statements",
-              "description": "Definitive additional proxy soliciting materials including Rule 14(a)(12) material. Note: Submission type DEFA14A can be filed as part of Form 8-K. For filers subject to 8-K filing requirements we recommend the use of the 8-K combined form type as the easiest method for fulfilling your filing requirement for both forms",
-              "filingDate": 1780617600000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000119312526258001/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001193125-26-258001_1652044",
-              "formType": "DEFA14A",
-              "exhibits": [
-                {
-                  "type": "DEFA14A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312526258001/d36803ddefa14a.htm"
                 }
               ]
             },
@@ -611,22 +917,6 @@
               ]
             },
             {
-              "id": "0001308179-26-000344_1652044",
-              "type": "Annual Report to Shareholders",
-              "title": "ARS : Annual Report to Shareholders",
-              "description": "Annual report to security holders",
-              "filingDate": 1776988800000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000130817926000344/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001308179-26-000344_1652044",
-              "formType": "ARS",
-              "exhibits": [
-                {
-                  "type": "ARS",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000130817926000344/goog014907-ars.pdf"
-                }
-              ]
-            },
-            {
               "id": "0001308179-26-000342_1652044",
               "type": "Proxy Statements",
               "title": "DEF 14A : Proxy Statements",
@@ -643,6 +933,22 @@
                 {
                   "type": "DEF 14A",
                   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000130817926000342/goog2025_courtesy-pdf.pdf"
+                }
+              ]
+            },
+            {
+              "id": "0001308179-26-000344_1652044",
+              "type": "Annual Report to Shareholders",
+              "title": "ARS : Annual Report to Shareholders",
+              "description": "Annual report to security holders",
+              "filingDate": 1776988800000,
+              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000130817926000344/thumbnail.png",
+              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001308179-26-000344_1652044",
+              "formType": "ARS",
+              "exhibits": [
+                {
+                  "type": "ARS",
+                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000130817926000344/goog014907-ars.pdf"
                 }
               ]
             },
@@ -1185,22 +1491,6 @@
               ]
             },
             {
-              "id": "0001308179-25-000512_1652044",
-              "type": "Proxy Statements",
-              "title": "DEFA14A : Proxy Statements",
-              "description": "Definitive additional proxy soliciting materials including Rule 14(a)(12) material. Note: Submission type DEFA14A can be filed as part of Form 8-K. For filers subject to 8-K filing requirements we recommend the use of the 8-K combined form type as the easiest method for fulfilling your filing requirement for both forms",
-              "filingDate": 1745539200000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000130817925000512/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001308179-25-000512_1652044",
-              "formType": "DEFA14A",
-              "exhibits": [
-                {
-                  "type": "DEFA14A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000130817925000512/goog012701-defa14a.htm"
-                }
-              ]
-            },
-            {
               "id": "0001308179-25-000513_1652044",
               "type": "Annual Report to Shareholders",
               "title": "ARS : Annual Report to Shareholders",
@@ -1213,245 +1503,6 @@
                 {
                   "type": "ARS",
                   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000130817925000513/goog012714-ars.pdf"
-                }
-              ]
-            },
-            {
-              "id": "0001308179-25-000511_1652044",
-              "type": "Proxy Statements",
-              "title": "DEF 14A : Proxy Statements",
-              "description": "Definitive proxy statements",
-              "filingDate": 1745539200000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000130817925000511/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001308179-25-000511_1652044",
-              "formType": "DEF 14A",
-              "exhibits": [
-                {
-                  "type": "DEF 14A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000130817925000511/goog_courtesy-pdf.pdf"
-                },
-                {
-                  "type": "DEF 14A",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000130817925000511/goog012701-def14a.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001193125-25-095696_1652044",
-              "type": "Offering Registrations",
-              "title": "S-3ASR : Offering Registrations",
-              "description": "Automatic shelf registration statement of securities of well-known seasoned issuers",
-              "filingDate": 1745539200000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000119312525095696/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001193125-25-095696_1652044",
-              "formType": "S-3ASR",
-              "exhibits": [
-                {
-                  "type": "S-3ASR",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312525095696/d949656ds3asr.htm"
-                },
-                {
-                  "type": "EX-1.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312525095696/d949656dex11.htm"
-                },
-                {
-                  "type": "EX-23.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312525095696/d949656dex231.htm"
-                },
-                {
-                  "type": "EX-25.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312525095696/d949656dex251.htm"
-                },
-                {
-                  "type": "EX-5.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312525095696/d949656dex51.htm"
-                },
-                {
-                  "type": "EX-FILING FEES",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000119312525095696/d949656dexfilingfees.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001652044/000119312525095696/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001652044/000119312525095696/Financial_Report.xlsx"
-                }
-              ]
-            },
-            {
-              "id": "0001652044-25-000043_1652044",
-              "type": "Periodic Financial Reports",
-              "title": "10-Q : Periodic Financial Reports",
-              "description": "Quarterly report pursuant to Section 13 or 15(d)",
-              "filingDate": 1745539200000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000165204425000043/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001652044-25-000043_1652044",
-              "formType": "10-Q",
-              "exhibits": [
-                {
-                  "type": "10-Q",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204425000043/goog-20250331.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001652044/000165204425000043/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001652044/000165204425000043/Financial_Report.xlsx"
-                },
-                {
-                  "type": "EX-31.01",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204425000043/googexhibit3101q12025.htm"
-                },
-                {
-                  "type": "EX-31.02",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204425000043/googexhibit3102q12025.htm"
-                },
-                {
-                  "type": "EX-32.01",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204425000043/googexhibit3201q12025.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001652044-25-000040_1652044",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1745452800000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000165204425000040/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001652044-25-000040_1652044",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001652044/000165204425000040/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001652044/000165204425000040/Financial_Report.xlsx"
-                },
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204425000040/googexhibit991q12025.htm"
-                },
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204425000040/goog-20250423.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001652044-25-000033_1652044",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1744934400000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000165204425000033/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001652044-25-000033_1652044",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204425000033/goog-20250417.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001652044/000165204425000033/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001652044/000165204425000033/Financial_Report.xlsx"
-                }
-              ]
-            },
-            {
-              "id": "0001652044-25-000027_1652044",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1742256000000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000165204425000027/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001652044-25-000027_1652044",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001652044/000165204425000027/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001652044/000165204425000027/Financial_Report.xlsx"
-                },
-                {
-                  "type": "EX-99.2",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204425000027/googex99231825.htm"
-                },
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204425000027/googexhibit99131825.htm"
-                },
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204425000027/goog-20250318.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001652044-25-000014_1652044",
-              "type": "Periodic Financial Reports",
-              "title": "10-K : Periodic Financial Reports",
-              "description": "Annual report pursuant to Section 13 and 15(d)",
-              "filingDate": 1738713600000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000165204425000014/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001652044-25-000014_1652044",
-              "formType": "10-K",
-              "exhibits": [
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001652044/000165204425000014/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001652044/000165204425000014/Financial_Report.xlsx"
-                },
-                {
-                  "type": "EX-19.01",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204425000014/googexhibit1901q42024.htm"
-                },
-                {
-                  "type": "EX-21.01",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204425000014/googexhibit2101q42024.htm"
-                },
-                {
-                  "type": "EX-23.01",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204425000014/googexhibit2301q42024.htm"
-                },
-                {
-                  "type": "EX-31.01",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204425000014/googexhibit3101q42024.htm"
-                },
-                {
-                  "type": "EX-31.02",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204425000014/googexhibit3102q42024.htm"
-                },
-                {
-                  "type": "EX-32.01",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204425000014/googexhibit3201q42024.htm"
-                },
-                {
-                  "type": "10-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204425000014/goog-20241231.htm"
-                }
-              ]
-            },
-            {
-              "id": "0001652044-25-000010_1652044",
-              "type": "Corporate Changes & Voting Matters",
-              "title": "8-K : Corporate Changes & Voting Matters",
-              "description": "Current report filing",
-              "filingDate": 1738627200000,
-              "snapshotUrl": "https://cdn.yahoofinance.com/prod/sec-reports-thumbnails/0001652044/000165204425000010/thumbnail.png",
-              "edgarUrl": "https://finance.yahoo.com/sec-filing/GOOG/0001652044-25-000010_1652044",
-              "formType": "8-K",
-              "exhibits": [
-                {
-                  "type": "8-K",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204425000010/goog-20250204.htm"
-                },
-                {
-                  "type": "EXCEL",
-                  "url": "https://s3.amazonaws.com/finance-pri-uw2/sec-filings/0001652044/000165204425000010/Financial_Report.xlsx",
-                  "downloadUrl": "https://finance.yahoo.com/_getSECFilingReportUrl?reportUrl=/sec-filings/0001652044/000165204425000010/Financial_Report.xlsx"
-                },
-                {
-                  "type": "EX-99.1",
-                  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204425000010/googexhibit991q42024.htm"
                 }
               ]
             }
