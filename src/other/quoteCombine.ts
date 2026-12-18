@@ -1,8 +1,9 @@
 /**
  * Utility function will debounce multiple calls and combine them into a
  * single {@linkcode [modules/quote] quote} call, i.e. you'll call `quoteCombine()` many times, and
- * 50ms (default) after the last call, `quote()` will be called once so that only a single
- * HTTP request is sent to collect the data for all symbols.
+ * after 50ms of quiet by default, `quote()` will be called once so that only a single
+ * HTTP request is sent per compatible batch. Set `quoteCombine.maxWait` to cap
+ * the delay under sustained traffic. Full batches stop resetting their timer.
  *
  * @example
  * ```ts
@@ -24,6 +25,10 @@
  * - Each `quoteCombine()` call receives the result for only the symbol it asked for.
  *
  * - Batching is scoped to each `YahooFinance` instance. Calls made through different instances are not combined, even when they request the same symbols and quote options.
+ *
+ * - Reuse one instance for calls you want batched. When passing module options,
+ *   reuse the same `fetch`, `fetchOptions`, and `queue` references and matching validation flags.
+ *   Treat options as immutable while requests are pending.
  *
  * - Query options (i.e. `fields`, above) and the shape of the return result are identical to that of quote().
  *
@@ -60,8 +65,39 @@ import validateAndCoerceTypes from "../lib/validateAndCoerceTypes.ts";
 import schema from "../modules/quote.schema.json" with { type: "json" };
 const definitions = getTypedDefinitions(schema);
 
-// deno-lint-ignore no-explicit-any
-const slugMaps = new WeakMap<object, Map<string, any>>();
+interface Batch {
+  timeout?: ReturnType<typeof setTimeout>;
+  deadline?: ReturnType<typeof setTimeout>;
+  symbols: Map<
+    string,
+    Array<{
+      resolve: (result: unknown) => void;
+      reject: (error: unknown) => void;
+      resolved?: boolean;
+    }>
+  >;
+}
+
+interface BatchGroup {
+  pending: Map<string, Batch>;
+  open?: Batch;
+}
+
+const batches = new WeakMap<object, Map<string, BatchGroup>>();
+
+// Compare opaque request settings by reference without serializing headers,
+// functions or signals, or retaining the objects after callers release them.
+const identities = new WeakMap<object, number>();
+let nextId = 1;
+function identity(value?: object) {
+  if (value == null) return 0;
+  let id = identities.get(value);
+  if (!id) {
+    id = nextId++;
+    identities.set(value, id);
+  }
+  return id;
+}
 
 /**
  * Pass as `new YahooFinance({ quoteCombine: options })` to override the defaults.
@@ -81,6 +117,8 @@ export interface QuoteCombineOptions {
   maxSymbolsPerRequest?: number;
   /** The amount of time (in milliseconds) to debounce requests, default: 50 */
   debounceTime?: number;
+  /** Maximum milliseconds (0 to 2147483647) from the first call until dispatch, excluding queue and network time. By default, wait for a quiet period with no time limit. */
+  maxWait?: number;
 }
 
 /** quoteCombine defaults.  Override with `new Yahoo Finance({ quoteCombine: options })`. */
@@ -158,42 +196,29 @@ export default function quoteCombine(
     if (validateOptions) throw error;
   }
 
-  // Make sure we only combine requests with same options
-  const _slug = JSON.stringify(queryOptionsOverrides);
-
-  let slugMap = slugMaps.get(this);
+  let slugMap = batches.get(this);
   if (!slugMap) {
     slugMap = new Map();
-    slugMaps.set(this, slugMap);
+    batches.set(this, slugMap);
   }
-
-  let entry = slugMap.get(_slug);
-  if (!entry) {
-    entry = {
-      timeout: null,
-      queryOptionsOverrides,
-      symbols: new Map(),
-    };
-    slugMap.set(_slug, entry);
+  const { maxSymbolsPerRequest, debounceTime, maxWait } =
+    this._opts.quoteCombine;
+  const key = JSON.stringify([
+    queryOptionsOverrides,
+    validateOptions,
+    moduleOptions?.validateResult ?? true,
+    identity(moduleOptions?.fetch),
+    identity(moduleOptions?.fetchOptions),
+    identity(moduleOptions?.queue),
+    identity(moduleOptions?.devel),
+  ]);
+  let group = slugMap.get(key);
+  if (!group) {
+    group = { pending: new Map() };
+    slugMap.set(key, group);
   }
-
-  let i = 1, slug = _slug;
-  while (
-    entry && entry.symbols.size >= this._opts.quoteCombine!.maxSymbolsPerRequest
-  ) {
-    slug = `${_slug}-${i++}`;
-    entry = slugMap.get(slug);
-  }
-  if (!entry) {
-    entry = {
-      timeout: null,
-      queryOptionsOverrides,
-      symbols: new Map(),
-    };
-    slugMap.set(slug, entry);
-  }
-
-  if (entry.timeout) clearTimeout(entry.timeout);
+  const entry: Batch = group.pending.get(symbol) ?? group.open ??
+    { symbols: new Map() };
 
   return new Promise((resolve, reject) => {
     let symbolPromiseCallbacks = entry.symbols.get(symbol);
@@ -205,8 +230,19 @@ export default function quoteCombine(
 
     symbolPromiseCallbacks.push({ resolve, reject });
 
-    entry.timeout = setTimeout(() => {
-      slugMap.delete(slug);
+    // A full batch still accepts subscribers for its existing symbols, but
+    // they must not postpone its dispatch or reopen it to new symbols.
+    if (group.pending.has(symbol) && entry !== group.open) return;
+    group.pending.set(symbol, entry);
+    group.open = entry.symbols.size >= maxSymbolsPerRequest ? undefined : entry;
+    clearTimeout(entry.timeout);
+
+    const dispatch = () => {
+      clearTimeout(entry.timeout);
+      clearTimeout(entry.deadline);
+      if (group.open === entry) group.open = undefined;
+      for (const symbol of entry.symbols.keys()) group.pending.delete(symbol);
+      if (!group.pending.size) slugMap.delete(key);
 
       const symbols: string[] = Array.from(entry.symbols.keys());
 
@@ -243,6 +279,10 @@ export default function quoteCombine(
           for (const promise of symbolPromiseCallbacks) promise.reject(error);
         }
       });
-    }, this._opts.quoteCombine!.debounceTime);
+    };
+    entry.timeout = setTimeout(dispatch, debounceTime);
+    if (maxWait !== undefined && entry.deadline === undefined) {
+      entry.deadline = setTimeout(dispatch, maxWait);
+    }
   });
 }

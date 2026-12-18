@@ -123,6 +123,24 @@ export function validateOptions(
     versionCheck: false,
   });
 
+  const { maxWait, maxSymbolsPerRequest } = options.quoteCombine ?? {};
+  if (
+    maxWait !== undefined &&
+    (!Number.isFinite(maxWait) || maxWait < 0 || maxWait > 2147483647)
+  ) {
+    throw new RangeError(
+      "quoteCombine.maxWait must be between 0 and 2147483647 ms",
+    );
+  }
+  if (
+    maxSymbolsPerRequest !== undefined && maxSymbolsPerRequest !== Infinity &&
+    (!Number.isInteger(maxSymbolsPerRequest) || maxSymbolsPerRequest < 1)
+  ) {
+    throw new RangeError(
+      "quoteCombine.maxSymbolsPerRequest must be a positive integer or Infinity",
+    );
+  }
+
   // Complex type checks
 
   if (cookieJar && !(cookieJar instanceof ExtendedCookieJar)) {

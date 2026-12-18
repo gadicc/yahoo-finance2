@@ -21,6 +21,133 @@ describe("quoteCombine", () => {
   // beforeEach(() => jest.useFakeTimers());
   // afterEach(() => jest.useRealTimers());
 
+  it("isolates request overrides and batches reused options", async () => {
+    const client = new YahooFinance();
+    const calls: unknown[] = [];
+    client._moduleExec = ({ query, moduleOptions }) => {
+      const symbols = String(query.runtime?.symbols);
+      calls.push([symbols, moduleOptions?.fetchOptions?.headers]);
+      return Promise.resolve(symbols.split(",").map((symbol) => ({ symbol })));
+    };
+    const first = { fetchOptions: { headers: { "X-Caller": "first" } } };
+    const second = { fetchOptions: { headers: { "X-Caller": "second" } } };
+    const results = [
+      client.quoteCombine("AAPL", {}, first),
+      client.quoteCombine("TSLA", {}, second),
+      client.quoteCombine("MSFT", {}, { ...first }),
+      client.quoteCombine("GOOG"),
+      client.quoteCombine("IBM", {}, {}),
+    ];
+    fakeTime.runAll();
+    expect((await Promise.all(results)).map((r) => r.symbol)).toEqual([
+      "AAPL",
+      "TSLA",
+      "MSFT",
+      "GOOG",
+      "IBM",
+    ]);
+    expect(calls).toHaveLength(3);
+    expect(calls).toContainEqual(["AAPL,MSFT", first.fetchOptions.headers]);
+    expect(calls).toContainEqual(["TSLA", second.fetchOptions.headers]);
+    expect(calls).toContainEqual(["GOOG,IBM", undefined]);
+  });
+
+  it("bounds sustained traffic and starts a fresh deadline after dispatch", async () => {
+    const timing = { debounceTime: 50, maxWait: 100 };
+    const client = new YahooFinance({ quoteCombine: timing });
+    const calls: unknown[] = [];
+    client._moduleExec = ({ query }) => {
+      calls.push(query.runtime?.symbols);
+      return Promise.resolve([{ symbol: "AAPL" }]);
+    };
+    const results = [];
+    for (let i = 0; i < 2; i++) {
+      results.push(client.quoteCombine("AAPL"));
+      fakeTime.tick(40);
+      results.push(client.quoteCombine("AAPL"));
+      fakeTime.tick(40);
+      results.push(client.quoteCombine("AAPL"));
+      fakeTime.tick(19);
+      expect(calls).toHaveLength(i);
+      fakeTime.tick(1);
+      expect(calls).toHaveLength(i + 1);
+    }
+    results.push(client.quoteCombine("AAPL"));
+    fakeTime.tick(60);
+    expect(calls).toHaveLength(3);
+    results.push(client.quoteCombine("AAPL"));
+    fakeTime.tick(40);
+    expect(calls).toHaveLength(3);
+    fakeTime.runAll();
+    expect(calls).toHaveLength(4);
+    expect(await Promise.all(results)).toHaveLength(8);
+  });
+
+  it("isolates failures by fetch function and honors a shorter deadline", async () => {
+    const client = new YahooFinance({ quoteCombine: { maxWait: 10 } });
+    const failing = () => Promise.reject(new Error("unexpected fetch"));
+    const calls: string[] = [];
+    client._moduleExec = ({ query, moduleOptions }) => {
+      calls.push(String(query.runtime?.symbols));
+      return moduleOptions?.fetch === failing
+        ? Promise.reject(new Error("failed batch"))
+        : Promise.resolve([{ symbol: "AAPL" }]);
+    };
+    const results = Promise.allSettled([
+      client.quoteCombine("AAPL", {}, { fetch: failing }),
+      client.quoteCombine("TSLA", {}, { fetch: failing }),
+      client.quoteCombine("AAPL", {}, { fetch }),
+    ]);
+    fakeTime.tick(10);
+    expect(calls).toEqual(["AAPL,TSLA", "AAPL"]);
+    fakeTime.runAll();
+    expect((await results).map((r) => r.status)).toEqual([
+      "rejected",
+      "rejected",
+      "fulfilled",
+    ]);
+    expect(calls).toHaveLength(2);
+  });
+
+  it("rejects out-of-range timers and invalid symbol limits", () => {
+    for (const maxWait of [-1, Infinity, 2147483648]) {
+      expect(() => new YahooFinance({ quoteCombine: { maxWait } })).toThrow();
+    }
+    expect(() =>
+      new YahooFinance({ quoteCombine: { maxSymbolsPerRequest: Infinity } })
+    ).not.toThrow();
+    for (const maxSymbolsPerRequest of [0, 1.5]) {
+      expect(() => new YahooFinance({ quoteCombine: { maxSymbolsPerRequest } }))
+        .toThrow();
+    }
+  });
+
+  it("reuses full batches without delaying them or losing later batches", async () => {
+    const client = new YahooFinance({
+      quoteCombine: { maxSymbolsPerRequest: 1 },
+    });
+    const calls: string[] = [];
+    client._moduleExec = ({ query }) => {
+      const symbol = String(query.runtime?.symbols);
+      calls.push(symbol);
+      return Promise.resolve([{ symbol }]);
+    };
+    const results = [client.quoteCombine("AAPL")];
+    fakeTime.tick(30);
+    results.push(client.quoteCombine("TSLA"), client.quoteCombine("AAPL"));
+    fakeTime.tick(20);
+    expect(calls).toEqual(["AAPL"]);
+    results.push(client.quoteCombine("TSLA"));
+    fakeTime.runAll();
+    expect(calls).toEqual(["AAPL", "TSLA"]);
+    expect((await Promise.all(results)).map((r) => r.symbol)).toEqual([
+      "AAPL",
+      "TSLA",
+      "AAPL",
+      "TSLA",
+    ]);
+  });
+
   it("works with a single result", (t, onFinish) => {
     const devel = { id: "quoteCombine-AAPL", t, onFinish };
 
