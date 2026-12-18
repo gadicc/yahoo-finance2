@@ -216,14 +216,14 @@ export interface InsightsEvent {
 
 export interface InsightsInstrumentInfo {
   [key: string]: unknown;
-  keyTechnicals: {
+  keyTechnicals?: {
     [key: string]: unknown;
     provider: string;
     support?: number;
     resistance?: number;
     stopLoss?: number;
   };
-  technicalEvents: {
+  technicalEvents?: {
     [key: string]: unknown;
     provider: string;
     sector?: string;
