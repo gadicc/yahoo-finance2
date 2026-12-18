@@ -72,6 +72,26 @@ Deno.test("schema repair accepts literal fields and new named data interfaces", 
 const unionSource = original +
   '\nexport type Field = "old" | "other" | "old";\n';
 
+Deno.test("schema repair allows optionality alone on existing indexed objects", () => {
+  const field = "details: { [key: string]: unknown; provider: string };";
+  const before = original.replace("count: number;", field);
+  const after = before.replace("details:", "details?:");
+  assertSchemaOnly(before, after);
+  assertSchemaOnly(after, before);
+
+  for (
+    const changed of [
+      after.replace("provider: string", "provider: number"),
+      after.replace("details?", "readonly details?"),
+      after.replace("provider:", "/** @type any */ provider:"),
+    ]
+  ) {
+    expect(() => assertSchemaOnly(before, changed)).toThrow();
+  }
+  const plain = before.replace("[key: string]: unknown; provider", "provider");
+  expect(() => assertSchemaOnly(plain, after)).toThrow();
+});
+
 Deno.test("schema repair accepts alias-only and mixed string-union additions", () => {
   const extended = unionSource.replace(
     '"old" | "other" | "old"',

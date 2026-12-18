@@ -143,7 +143,24 @@ function assertDataType(node: ts.TypeNode) {
   }
 }
 
-function assertDataMember(member: ts.TypeElement) {
+function onlyOptionalityChanged(
+  old: ts.TypeElement,
+  member: ts.PropertySignature,
+) {
+  if (!ts.isPropertySignature(old) || !old.type) return false;
+  const [optional, required] = member.questionToken
+    ? [member, old]
+    : [old, member];
+  if (!optional.questionToken || required.questionToken) return false;
+
+  // Preserve even nested comments and existing index signatures verbatim.
+  const text = optional.getFullText();
+  const offset = optional.questionToken.getStart() - optional.getFullStart();
+  return text.slice(0, offset) + text.slice(offset + 1) ===
+    required.getFullText();
+}
+
+function assertDataMember(member: ts.TypeElement, old?: ts.TypeElement) {
   requireCondition(
     ts.isPropertySignature(member) && member.type,
     "Only typed data properties may be added or changed",
@@ -157,6 +174,7 @@ function assertDataMember(member: ts.TypeElement) {
     tags(member) === "",
     "Schema-control JSDoc tags require manual review",
   );
+  if (old && onlyOptionalityChanged(old, member)) return;
   assertDataType(member.type);
 }
 
@@ -373,7 +391,7 @@ export function assertSchemaOnly(
     for (const [key, member] of newMembers) {
       const old = oldMembers.get(key);
       if (old && print(old, oldSource) === print(member, newSource)) continue;
-      assertDataMember(member);
+      assertDataMember(member, old);
     }
   }
   requireCondition(changed, "No permitted schema type change found");
