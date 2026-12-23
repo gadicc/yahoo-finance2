@@ -581,6 +581,16 @@ test("compiler inputs reject imported JSON/source/schema links and escapes while
       "Incompatible dependency zod: npm range ^0.4.0 must include root pin 0.5.0",
     );
     manifest.dependencies.zod = "0.4.7";
+    manifest.dependencies.unmapped = "1.0.0";
+    put("package.json", JSON.stringify(manifest));
+    refuses("Incompatible dependency unmapped");
+    delete manifest.dependencies.unmapped;
+    put("package.json", JSON.stringify(manifest));
+    metadata.imports.zod = "npm:zod@*";
+    put("deno.json", JSON.stringify(metadata));
+    refuses("Incompatible dependency zod");
+    metadata.imports.zod = "npm:zod@^0.4.0";
+    put("deno.json", JSON.stringify(metadata));
     const types = manifest.devDependencies["@types/json-schema"];
     delete manifest.devDependencies["@types/json-schema"];
     put("package.json", JSON.stringify(manifest));

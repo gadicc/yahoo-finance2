@@ -423,6 +423,27 @@ export function buildNpm(options: BuildOptions = {}): string {
   ) {
     throw new Error("Build version must be a semantic version");
   }
+  const dependency = (name: string) => {
+    const mapped = sourceMetadata.imports[name];
+    const prefix = `npm:${name}@`;
+    if (typeof mapped !== "string" || !mapped.startsWith(prefix))
+      throw new Error(`Unsupported dependency mapping: ${name}`);
+    return mapped.slice(prefix.length);
+  };
+  const sdk =
+    sourceMetadata.imports["@modelcontextprotocol/sdk/client/index.js"];
+  if (!/^npm:@modelcontextprotocol\/sdk@[^/]+\/client\/index\.js$/.test(sdk))
+    throw new Error("Unsupported SDK dependency mapping");
+  const dependencies = {
+    "tough-cookie": dependency("tough-cookie"),
+    "tough-cookie-file-store": dependency("tough-cookie-file-store"),
+    "@modelcontextprotocol/sdk": sdk
+      .slice("npm:@modelcontextprotocol/sdk@".length)
+      .replace(/\/client\/index\.js$/, ""),
+    zod: dependency("zod"),
+    "@types/json-schema": dependency("@types/json-schema"),
+  };
+  checkDependencyRanges(dependencies);
   const publicEntries = Object.entries(sourceMetadata.exports) as [
     string,
     string,
@@ -535,27 +556,6 @@ export function buildNpm(options: BuildOptions = {}): string {
         ];
       }),
     );
-    const dependency = (name: string) => {
-      const mapped = sourceMetadata.imports[name];
-      const prefix = `npm:${name}@`;
-      if (typeof mapped !== "string" || !mapped.startsWith(prefix))
-        throw new Error(`Unsupported dependency mapping: ${name}`);
-      return mapped.slice(prefix.length);
-    };
-    const sdk =
-      sourceMetadata.imports["@modelcontextprotocol/sdk/client/index.js"];
-    if (!/^npm:@modelcontextprotocol\/sdk@[^/]+\/client\/index\.js$/.test(sdk))
-      throw new Error("Unsupported SDK dependency mapping");
-    const dependencies = {
-      "tough-cookie": dependency("tough-cookie"),
-      "tough-cookie-file-store": dependency("tough-cookie-file-store"),
-      "@modelcontextprotocol/sdk": sdk
-        .slice("npm:@modelcontextprotocol/sdk@".length)
-        .replace(/\/client\/index\.js$/, ""),
-      zod: dependency("zod"),
-      "@types/json-schema": dependency("@types/json-schema"),
-    };
-    checkDependencyRanges(dependencies);
     json(path.join(staging, "package.json"), {
       name: "yahoo-finance2",
       version,
