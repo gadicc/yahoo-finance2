@@ -289,11 +289,11 @@ and relevant cookie/header shape are identical to an existing profile, do not
 commit duplicate fixtures solely to add another country label.
 
 Cloudflare Workers coverage lives in `tests/cloudflare` and tests the generated
-npm package inside Workers Vitest. Run `deno task test:cloudflare` after changes
-that affect npm output or runtime detection. If you change the Cloudflare
-harness dependencies or need to regenerate its lockfile, use
-`deno task lock:cloudflare`; it pins lockfile generation to the npm behavior CI
-expects.
+npm package with `@cloudflare/vitest-plugin`. The test harness requires Node
+22.19.0 or later. Run `deno task test:cloudflare` after changes that affect npm
+output or runtime detection. If you change the Cloudflare harness dependencies
+or need to regenerate its lockfile, use `deno task lock:cloudflare`; it pins
+lockfile generation to the npm behavior CI expects.
 
 ### Dependency upgrades
 
@@ -312,16 +312,9 @@ until the writer compatibility issue documented in `renovate.json` is resolved.
 Check CI and automatic closure of superseded dependency PRs and alerts after
 pushing; do not dismiss alerts to make the result look clean.
 
-The Cloudflare harness temporarily overrides Miniflare's Sharp and Undici
-dependencies with patched versions in the same release lines. Remove these
-overrides when the Workers pool and its pinned Miniflare versions include the
-fixes. Check `npm audit --prefix tests/cloudflare` when changing this graph.
-
-`deno audit` currently reports one unpatched advisory,
-[GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm), in
-`braces@3.0.3` through semantic-release and its commit analyzer. It affects
-deeply nested glob patterns in release tooling. Keep the advisory visible and
-recheck for an upstream fix on subsequent upgrades.
+Run `deno audit` for the Deno dependency graph,
+`npm audit --prefix npm --omit=dev` after building the npm package, and
+`npm audit --prefix tests/cloudflare` for the Workers test harness.
 
 <a name="linting"></a>
 

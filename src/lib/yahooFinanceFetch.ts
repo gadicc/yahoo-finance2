@@ -103,8 +103,9 @@ async function yahooFinanceFetch(
   urlBase: string,
   params: Record<string, string> = {},
   moduleOpts: YahooFinanceFetchModuleOptions = {},
-  func = "json",
-  needsCrumb = false,
+  // The schema generator reads parameter annotations without inferring defaults.
+  func: string = "json",
+  needsCrumb: boolean = false,
 ): Promise<unknown> {
   if (!(this && this._env)) {
     throw new errors.NoEnvironmentError(
