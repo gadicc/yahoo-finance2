@@ -56,7 +56,13 @@ clean up staging; crashes/SIGKILL cannot promise cleanup.
 Capture children get an explicit minimal environment and `--no-env-file`, with
 credentials, loader hooks and inherited capture settings removed. Raw child output
 is suppressed; fixed statuses and validated counters omit cookies, crumbs, queries
-and payloads. The initial operator process, host, broker and code remain trusted.
+and payloads. After the request counts, the runner lists up to 40 failed files
+with their capture exit codes and failure categories. Unsafe or long paths use
+the file number. The first fixture rejection fails the run even when the child
+exited successfully. Later files can encounter the same rejected fixture in
+staging, so only the first rejection is attributed to a file. Replay the
+affected file against the changed fixtures for detailed
+assertions. The initial operator process, host, broker and code remain trusted.
 
 Capture children explicitly select the Unix-enabled IPC profile, retaining
 IP/VSOCK/io_uring denial and datagram-pair restrictions. Common host socket/temp

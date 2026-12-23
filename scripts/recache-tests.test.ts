@@ -73,7 +73,7 @@ const source = (rateLimited: boolean, drift: boolean) => `
       await fetch(url + "&fields=symbol").catch(() => {});
       await new Promise(resolve => setTimeout(resolve, 10000));
     }
-    if (${drift}) throw Error("schema drift");
+    if (${drift}) throw Error("PRIVATE_DRIFT_SENTINEL");
   });
 `;
 
@@ -256,6 +256,19 @@ for (const scenario of ["success", "drift", "limited"]) {
       expect(output.includes("Recaching file 2/2")).toBe(
         scenario !== "limited",
       );
+      const summary = output.split("### Recache failures (1)")[1];
+      if (scenario === "success") {
+        expect(output).not.toContain("### Recache failures");
+      } else {
+        expect(output.indexOf("### Recache failures")).toBeGreaterThan(
+          output.indexOf("### Yahoo recache request counts"),
+        );
+        expect(summary).toContain(
+          `- src/first.test.ts (exit 1) ${scenario === "limited" ? "HTTP 429" : "capture failed"}`,
+        );
+        expect(summary).not.toContain("second.test.ts");
+        expect(output).not.toContain("PRIVATE_DRIFT_SENTINEL");
+      }
       if (scenario === "limited") {
         expect(performance.now() - started).toBeLessThan(8000);
         expect(output).toContain(
@@ -274,6 +287,90 @@ for (const scenario of ["success", "drift", "limited"]) {
     }
   });
 }
+
+test("a shared stage rejection fails the run without blaming later successful files", async () => {
+  const root = await sandbox();
+  const logs: string[] = [];
+  try {
+    const session = fileURLToPath(
+      new URL("./recache/session.ts", import.meta.url),
+    );
+    await writeFile(
+      join(root, "src", "first.test.ts"),
+      `
+      import { test } from "bun:test";
+      import { writeFileSync } from "node:fs";
+      import { captureSession } from ${JSON.stringify(session)};
+      test("invalid staged capture", () => {
+        if (process.env.FMC_CACHE_MODE === "replay") return;
+        writeFileSync(captureSession().fixtureRoot + "/invalid.json", "PRIVATE_BODY");
+      });
+    `,
+    );
+    await writeFile(
+      join(root, "src", "status429.test.ts"),
+      'import { test } from "bun:test"; test("success", () => {});',
+    );
+    expect(
+      await runRecache(parseRecacheArguments(["--live"], "0"), {
+        root,
+        log: (line) => logs.push(line),
+        transport: async () => {
+          throw Error("Unexpected request");
+        },
+      }),
+    ).toBe(1);
+    const output = logs.join("\n");
+    expect(output).toContain("Recaching file 2/2");
+    expect(output).toContain("### Recache failures (1)");
+    expect(output).toContain(
+      "- src/first.test.ts (exit 0) first fixture rejection",
+    );
+    expect(output).not.toContain("status429");
+    expect(output).not.toContain("PRIVATE_BODY");
+    expect(await readdir(join(root, "tests", "fixtures", "http"))).toEqual([]);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("recache reports a timeout without forwarding unsafe paths or child output", async () => {
+  const root = await sandbox();
+  const logs: string[] = [];
+  try {
+    await writeFile(
+      join(root, "src", "PRIVATE_NAME@unsafe.test.ts"),
+      `
+        import { test } from "bun:test";
+        test("PRIVATE_TITLE", async () => {
+          if (process.env.FMC_CACHE_MODE === "replay") return;
+          console.error("PRIVATE_BODY");
+          await new Promise(resolve => setTimeout(resolve, 10000));
+        });
+      `,
+    );
+    expect(
+      await runRecache(
+        parseRecacheArguments(
+          ["--live", "--run-timeout", "400", "--baseline-timeout", "10000"],
+          "0",
+        ),
+        {
+          root,
+          log: (line) => logs.push(line),
+          transport: async () => {
+            throw Error("Unexpected request");
+          },
+        },
+      ),
+    ).toBe(1);
+    const output = logs.join("\n");
+    expect(output).toContain("- file #1 (exit 124) capture timed out");
+    expect(output).not.toContain("PRIVATE_");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
 
 test("replay baseline failure and missing-cache failure prevent any capture transport", async () => {
   const root = await sandbox();

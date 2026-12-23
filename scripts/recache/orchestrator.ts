@@ -5,6 +5,7 @@ import { join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { setTimeout as sleep } from "node:timers/promises";
 import { inventory, libraryInventory, select } from "../testing/inventory.ts";
+import { hasRateLimitLog } from "../check-recache-rate-limits.ts";
 import { fixtureChanges, snapshotFixtures } from "../recache-fixtures.ts";
 import { createCaptureBroker, type CaptureTransport } from "./broker.ts";
 import { captureEnvironment } from "./environment.ts";
@@ -198,7 +199,8 @@ export async function runRecache(
       undefined,
       options.interval,
     );
-    let failed = false;
+    const failures: string[] = [];
+    let rejectionReported = false;
     const snapshots = new Map<string, RecacheEndpointStats[]>();
     let limitedFile: string | undefined;
     let previousBrokerStats: RecacheEndpointStats[] = [];
@@ -207,7 +209,14 @@ export async function runRecache(
         if (signal.aborted) return 1;
         if (index && options.interval)
           await sleep(options.interval, undefined, { signal });
-        log(`### Recaching file ${index + 1}/${files.length}`);
+        // Only print safe, bounded inventory paths in Markdown and Actions logs.
+        const label =
+          file.length <= 180 &&
+          /^(?:src|tests)\/[a-zA-Z0-9_./-]+\.test\.ts$/.test(file) &&
+          !hasRateLimitLog(file)
+            ? file
+            : `file #${index + 1}`;
+        log(`### Recaching file ${index + 1}/${files.length} (${label})`);
         const result = await runCaptureChild(
           root,
           scratch,
@@ -244,19 +253,38 @@ export async function runRecache(
         }
         previousBrokerStats = currentBrokerStats;
         snapshots.set(file, [...rows.values()]);
-        failed ||= result.code !== 0;
         const published = await publishStage(stage);
-        failed ||= published.rejected.length > 0;
+        const reasons: string[] = [];
+        if (result.rateLimited || broker.rateLimited) {
+          limitedFile = file;
+          reasons.push("HTTP 429");
+        } else if (result.timedOut) reasons.push("capture timed out");
+        else if (result.code !== 0) reasons.push("capture failed");
+        // Rejected files stay in the shared stage and can be seen again after
+        // unrelated tests. Only attribute the first rejection to a file.
+        if (published.rejected.length && !rejectionReported) {
+          reasons.push("first fixture rejection");
+          rejectionReported = true;
+        }
+        if (reasons.length) {
+          const detail = `- ${label} (exit ${result.code}) ${reasons.join(", ")}`;
+          failures.push(detail);
+          log(detail);
+        }
         log(
           `Validated captures published: ${published.published}; rejected: ${published.rejected.length}.`,
         );
-        if (result.rateLimited || broker.rateLimited) {
-          limitedFile = file;
-          failed = true;
-          break;
-        }
+        if (limitedFile) break;
       }
       log(formatRecacheStats(mergeRecacheStats(snapshots.values())));
+      // Keep early failures in the bounded log tail used by the workflow.
+      if (failures.length) {
+        const limit = 40;
+        log(`\n### Recache failures (${failures.length})\n`);
+        for (const line of failures.slice(0, limit)) log(line);
+        if (failures.length > limit)
+          log(`- ${failures.length - limit} more failures omitted`);
+      }
       if (limitedFile)
         log(
           "Recache ABORTED: HTTP 429; no further test files started. Exit status: 1.",
@@ -269,7 +297,7 @@ export async function runRecache(
       log(
         "Earlier validated captures remain on disk for review; no rollback, staging, commit, or push was performed.",
       );
-      return failed ? 1 : 0;
+      return failures.length ? 1 : 0;
     } finally {
       await broker.close();
     }

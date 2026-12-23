@@ -17,6 +17,7 @@ const preload = fileURLToPath(new URL("./preload.ts", import.meta.url));
 
 export interface CaptureChildResult {
   code: number;
+  timedOut?: boolean;
   stats: RecacheEndpointStats[];
   rateLimited: boolean;
   trace?: unknown;
@@ -153,7 +154,7 @@ export async function runCaptureChild(
       consume(child.stderr!),
     ]);
     const rateLimited = broker.rateLimited;
-    if (timedOut) return { code: 124, stats, rateLimited, trace };
+    if (timedOut) return { code: 124, timedOut, stats, rateLimited, trace };
     if (abort.aborted || rateLimited)
       return { code: 1, stats, rateLimited, trace };
     // Successful native exit with zero registered leaves is not a completed run.
