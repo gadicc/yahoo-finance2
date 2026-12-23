@@ -194,9 +194,7 @@ import type {
 import { getTypedDefinitions } from "../lib/validate/index.ts";
 
 // @yf-schema: see the docs on how this file is automatically updated.
-import schema from "./recommendationsBySymbol.schema.json" with {
-  type: "json",
-};
+import schema from "./recommendationsBySymbol.schema.json" with { type: "json" };
 const definitions = getTypedDefinitions(schema);
 
 export interface RecommendationsBySymbolResponse {
@@ -281,7 +279,7 @@ export default function recommendationsBySymbol(
     result: {
       definitions,
       schemaKey: "#/definitions/RecommendationsBySymbolResponseArray",
-      // biome-ignore lint/suspicious/noExplicitAny: The raw Yahoo envelope is normalized before result schema validation.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The raw Yahoo envelope is normalized before result schema validation.
       transformWith(result: any) {
         if (!result.finance) {
           throw new Error("Unexpected result: " + JSON.stringify(result));

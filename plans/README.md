@@ -29,7 +29,7 @@ Replay remains offline; fixture capture requires its explicit operational flow.
 | 009  | zod v3-compat subpath → zod@^4                                   | P3       | S–M    | 001                    | DONE   |
 | 010  | Streamer module direction spike (report only)                    | P3       | M      | —                      | TODO   |
 | 011  | Country-profiled getCrumb fixture capture and replay             | P2       | M      | —                      | IN PROGRESS (VPN capture pending) |
-| 012  | Preserve and enforce consumer date contracts                    | P1       | M      | —                      | IN PROGRESS (checker/guidance implemented; migration tracked in #1040 for v5) |
+| 012 (dev) | Preserve and enforce consumer date contracts                    | P1       | M      | —                      | IN PROGRESS (checker/guidance implemented; migration tracked in #1040 for v5) |
 | 012  | Offline Deno/Bun/Vitest/node:test migration experiments          | P1       | L      | —                      | DONE |
 | 013  | Resolve adversarial Bun migration follow-up                    | P1       | M/L    | 012                    | DONE |
 | 014  | Reconcile Bun coverage before merge                           | P1       | M      | 013                    | DONE        |

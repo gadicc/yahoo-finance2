@@ -18,9 +18,6 @@ describe("quoteCombine", () => {
   const fakeTime = new FakeTime();
   afterAll(() => fakeTime.restore());
 
-  // beforeEach(() => jest.useFakeTimers());
-  // afterEach(() => jest.useRealTimers());
-
   it("isolates request overrides and batches reused options", async () => {
     const client = new YahooFinance();
     const calls: unknown[] = [];
@@ -113,12 +110,14 @@ describe("quoteCombine", () => {
     for (const maxWait of [-1, Infinity, 2147483648]) {
       expect(() => new YahooFinance({ quoteCombine: { maxWait } })).toThrow();
     }
-    expect(() =>
-      new YahooFinance({ quoteCombine: { maxSymbolsPerRequest: Infinity } })
+    expect(
+      () =>
+        new YahooFinance({ quoteCombine: { maxSymbolsPerRequest: Infinity } }),
     ).not.toThrow();
     for (const maxSymbolsPerRequest of [0, 1.5]) {
-      expect(() => new YahooFinance({ quoteCombine: { maxSymbolsPerRequest } }))
-        .toThrow();
+      expect(
+        () => new YahooFinance({ quoteCombine: { maxSymbolsPerRequest } }),
+      ).toThrow();
     }
   });
 

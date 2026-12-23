@@ -4,8 +4,9 @@ import { createRequire } from "node:module";
 const { expect: base } = createRequire(import.meta.url)(
   "expect",
 ) as typeof import("expect");
-import type { getType } from "jest-get-type";
+import type { getType } from "@jest/get-type";
 declare module "expect" {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- Match the upstream generic declaration for module augmentation.
   interface Matchers<R extends void | Promise<void>, T = unknown> {
     toBeType(type: ReturnType<typeof getType>): R;
   }

@@ -19,7 +19,7 @@ A local synthetic check does not establish that a future workflow run will pass.
 
 The publisher uses `ubuntu-24.04`, whose setup provisions the strict test guard,
 Node 24.21.0 as its controller,
-and Bun 1.4.3 from `.bun-version` for frozen installation and builds. Run normal
+and Bun 1.5.0 from `.bun-version` for frozen installation and builds. Run normal
 contributor checks with Bun; do not install Deno for development, tests, builds,
 formatting, linting or API documentation.
 
@@ -85,7 +85,7 @@ transport dependency replaced by a rejecting local adapter; it validates URL
 selection without a real auth request. Actual remote permissions remain a release
 prerequisite. Reusable Tests retains its separate Codecov identity permission.
 
-The frozen graph resolves `@semantic-release/npm` 13.2.0 to npm 11.21.1. The
+The frozen graph resolves `@semantic-release/npm` 13.2.0 to npm 11.21.3. The
 plugin starts `npm` with `preferLocal: true`, so the checkout's
 `node_modules/.bin/npm` is the relevant CLI. Its GitHub token exchange requests
 the audience `npm:registry.npmjs.org` for the prebuilt public package name. The
@@ -128,7 +128,7 @@ version, the pinned Bun binary and a checksum-verified Deno 2.0.0 binary:
 ```sh
 node scripts/publisher/rehearse.mjs --publisher-rehearsal \
   --results /absolute/new-publisher-results --version 9.8.7-next.1 \
-  --bun /absolute/pinned-bun-1.4.3 \
+  --bun /absolute/pinned-bun-1.5.0 \
   --minimum-deno /absolute/checksum-verified-deno-2.0.0
 ```
 

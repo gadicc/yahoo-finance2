@@ -6,16 +6,11 @@
   "typescript.disableAutomaticTypeAcquisition": true,
   "javascript.validate.enable": true,
   "typescript.validate.enable": true,
-  "biome.requireConfiguration": true,
-  "biome.suggestInstallingGlobally": false,
   "[typescript][typescriptreact][javascript][javascriptreact][json][jsonc]": {
-    "editor.defaultFormatter": "biomejs.biome",
-    "editor.formatOnSave": true,
+    "editor.formatOnSave": false,
     "editor.codeActionsOnSave": {
       "source.fixAll": "never",
-      "source.fixAll.biome": "never",
-      "source.organizeImports": "never",
-      "source.organizeImports.biome": "never"
+      "source.organizeImports": "never"
     }
   },
   "typescript.preferences.importModuleSpecifierEnding": "js"

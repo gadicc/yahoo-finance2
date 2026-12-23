@@ -24,7 +24,6 @@ import {
 test("verification tools follow exact root pins and reject floating or missing versions", () => {
   const root = mkdtempSync(join(tmpdir(), "yf-tool-pins-"));
   const devDependencies = {
-    "@biomejs/biome": "3.1.2",
     typescript: "7.2.3",
     "@types/node": "26.3.4",
   };
@@ -36,7 +35,6 @@ test("verification tools follow exact root pins and reject floating or missing v
   try {
     write(devDependencies);
     expect(verificationToolVersions(root)).toEqual({
-      biome: "3.1.2",
       typescript: "7.2.3",
       nodeTypes: "26.3.4",
     });

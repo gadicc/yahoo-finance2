@@ -17,28 +17,28 @@
  * });
  */
 export interface Logger {
-  // biome-ignore lint/suspicious/noExplicitAny: Logger callbacks forward arbitrary console-compatible argument lists.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Logger callbacks forward arbitrary console-compatible argument lists.
   info: (...args: any[]) => void;
-  // biome-ignore lint/suspicious/noExplicitAny: Logger callbacks forward arbitrary console-compatible argument lists.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Logger callbacks forward arbitrary console-compatible argument lists.
   warn: (...args: any[]) => void;
-  // biome-ignore lint/suspicious/noExplicitAny: Logger callbacks forward arbitrary console-compatible argument lists.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Logger callbacks forward arbitrary console-compatible argument lists.
   error: (...args: any[]) => void;
-  // biome-ignore lint/suspicious/noExplicitAny: Logger callbacks forward arbitrary console-compatible argument lists.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Logger callbacks forward arbitrary console-compatible argument lists.
   debug: (...args: any[]) => void;
-  // biome-ignore lint/suspicious/noExplicitAny: Logger callbacks forward arbitrary console-compatible argument lists.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Logger callbacks forward arbitrary console-compatible argument lists.
   dir: (...args: any[]) => void;
 }
 
 export const defaultOptions: Logger = {
-  // biome-ignore lint/suspicious/noExplicitAny: Logger callbacks forward arbitrary console-compatible argument lists.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Logger callbacks forward arbitrary console-compatible argument lists.
   info: (...args: any[]) => console.log(...args),
-  // biome-ignore lint/suspicious/noExplicitAny: Logger callbacks forward arbitrary console-compatible argument lists.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Logger callbacks forward arbitrary console-compatible argument lists.
   warn: (...args: any[]) => console.warn(...args),
-  // biome-ignore lint/suspicious/noExplicitAny: Logger callbacks forward arbitrary console-compatible argument lists.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Logger callbacks forward arbitrary console-compatible argument lists.
   error: (...args: any[]) => console.error(...args),
-  // biome-ignore lint/suspicious/noExplicitAny: Logger callbacks forward arbitrary console-compatible argument lists.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Logger callbacks forward arbitrary console-compatible argument lists.
   dir: (...args: any[]) => console.dir(...args),
-  // biome-ignore lint/suspicious/noExplicitAny: Logger callbacks forward arbitrary console-compatible argument lists.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Logger callbacks forward arbitrary console-compatible argument lists.
   debug: (..._args: any[]) => {
     // XXX TODO ability to easily toggle this.
     // console.log(...args)

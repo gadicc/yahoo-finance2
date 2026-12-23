@@ -135,7 +135,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - name: Install independent npm 10 tool
-        run: npm install --prefix "$RUNNER_TEMP/yf-npm10" --no-save --package-lock=false npm@10.9.9
+        run: npm install --prefix "$RUNNER_TEMP/yf-npm10" --no-save --package-lock=false npm@10.9.11
       - name: Build and check actual Workers package in private scratch
         run: python3 scripts/ci.py workers --bun "$(command -v bun)" --node "$(command -v node)" --npm "$RUNNER_TEMP/yf-npm10/node_modules/npm/bin/npm-cli.js"
 

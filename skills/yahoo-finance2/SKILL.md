@@ -113,15 +113,15 @@ details.
 
 ## Contributing in this repository
 
-Read `AGENTS.md` and `CONTRIBUTING.md` first. Development uses exact Bun 1.4.3;
+Read `AGENTS.md` and `CONTRIBUTING.md` first. Development uses exact Bun 1.5.0;
 ordinary tools derive from the root manifest. npm output is generated. Consumers require
 Node >=22, Bun >=1.4.3 or Deno >=2, with JSR retained. A Deno binary is permitted
 only inside the isolated publisher, never ordinary development or validation.
 
-Select Bun 1.4.3 on PATH, run `bun run check:toolchain`, then
+Select Bun 1.5.0 on PATH, run `bun run check:toolchain`, then
 `bun install --frozen-lockfile` with normal hooks. Root dependencies use only
 `bun.lock`; the private root manifest is not the public npm manifest. Workers
-retain their independent npm 10.9.9 graph; follow `docs/platforms.md`.
+retain their independent npm 10.9.11 graph; follow `docs/platforms.md`.
 
 Edit source files under `src/`, not generated files under `npm/`, unless the
 task explicitly asks for generated output. Preserve local `.ts` import

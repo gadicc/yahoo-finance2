@@ -15,7 +15,6 @@ import {
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { it as nativeIt } from "bun:test";
 import * as ts from "typescript";
 import { projectIt as test } from "../tests/helpers/runner.ts";

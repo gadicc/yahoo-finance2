@@ -6,12 +6,8 @@ import {
   ts,
 } from "ts-json-schema-generator";
 
-import moduleOptionsSchema from "../../src/lib/options/options.schema.json" with {
-  type: "json",
-};
-import optionsSchema from "../../src/modules/options.schema.json" with {
-  type: "json",
-};
+import moduleOptionsSchema from "../../src/lib/options/options.schema.json" with { type: "json" };
+import optionsSchema from "../../src/modules/options.schema.json" with { type: "json" };
 import createSchemaGenerator from "./createGenerator.ts";
 
 type Schema = {

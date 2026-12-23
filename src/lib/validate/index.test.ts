@@ -114,7 +114,7 @@ describe("validateAndCoerce", () => {
       describe("discriminator", () => {
         const schema: JSONSchema = {
           type: "object" as const,
-          // @ts-ignore: unofficial extension
+          // @ts-expect-error: unofficial extension
           discriminator: { propertyName: "quoteType" },
           required: ["quoteType"],
           additionalProperties: true,

@@ -230,7 +230,7 @@ export async function rehearse(options) {
       `${JSON.stringify(summary, null, 2)}\n`,
     );
   try {
-    assert.equal(run("bun-version", options["--bun"], ["--version"]), "1.4.3");
+    assert.equal(run("bun-version", options["--bun"], ["--version"]), "1.5.0");
     run("versioned-build", options["--bun"], [
       "scripts/fix_versions.ts",
       "--version",
@@ -372,7 +372,7 @@ export async function rehearse(options) {
       version: installedManifest.version,
       exports: Object.keys(installedManifest.exports).length,
       formats: ["ESM", "CommonJS"],
-      runtimes: ["Node24", "Bun1.4.3"],
+      runtimes: ["Node24", "Bun1.5.0"],
       bins: Object.keys(installedManifest.bin),
       types: "real ESM/CommonJS consumer declarations",
       registryAcquisition:

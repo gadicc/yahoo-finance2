@@ -1,11 +1,26 @@
 # Bun migration follow-up
 
-Development uses Bun 1.4.3 with the private root manifest and authoritative
-`bun.lock`; Biome and root TypeScript own maintained tooling. The library retains
+Development uses Bun 1.5.0 with the private root manifest and authoritative
+`bun.lock`. Bun handles formatting, linting and tests. The library retains
 28 public exports, Node >=22.0.0, Bun >=1.4.3, Deno >=2.0.0 and JSR distribution.
 Deno may run only inside the dedicated isolated publisher. See
 [development](development.md), [testing](testing.md), [platforms](platforms.md) and
 [release guidance](RELEASING.md) for current operating contracts.
+
+## Bun 1.5 refresh
+
+The rebase onto [dev at ccaa0c8](https://github.com/gadicc/yahoo-finance2/commit/ccaa0c8ae3087cf2434d25c1c4cd35b106c8cae2)
+retains the date checker, quote batching changes and fixture protections.
+Guarded replay runs `bun test` with project-specific isolation. Bun fake timers
+replace Sinon, and `node:util` formats table names. The assertion adapter keeps
+Jest's asynchronous rejection and custom message semantics. The Workers tests
+still need Cloudflare's Vitest plugin and workerd.
+
+Use [the development guide](development.md) for current commands. The hosted
+results and benchmark numbers below describe earlier commits. Verify the new
+head separately before merging.
+
+## Historical validation
 
 The earlier **71/71** acceptance is historical and superseded for current
 readiness by the review follow-up. Its counts, checklist IDs, original benchmark,

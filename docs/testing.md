@@ -72,7 +72,8 @@ globals, and a timeout need not settle a body or run `onFinish`. Restart the
 supervisor after editing its own executable code or alias.
 
 The harness retains upstream Jest assertions, bounded receiver-aware spies and
-Sinon fake clocks. `projectIt` awaits bodies and ordered finish callbacks;
+Bun fake timers. At equal deadlines, Bun runs already queued timeouts before
+a rescheduled interval. `projectIt` awaits bodies and ordered finish callbacks;
 multiple errors remain visible. `tick` is synchronous, while `tickAsync` drains
 native microtasks between timers. These adapters implement the project's used
 surface; they are not general replacements for all Deno/Jest mocking APIs.

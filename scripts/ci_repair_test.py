@@ -22,12 +22,12 @@ class Repository:
         self.git("init", "--quiet")
         self.put("deno.json", '{}\n')
         self.legacy = self.commit()
-        for name in ("scripts/test.ts", "scripts/schema-gen.ts", "scripts/typecheck.ts", "scripts/schema-repair.ts", "scripts/ci_repair.py", "scripts/testing/offline.py", "biome.json",
+        for name in ("scripts/test.ts", "scripts/schema-gen.ts", "scripts/date-contracts.ts", "scripts/typecheck.ts", "scripts/schema-repair.ts", "scripts/ci_repair.py", "scripts/testing/offline.py", "bunfig.toml",
                      "scripts/docs.ts", "scripts/docs/inputs.ts", "scripts/docs/worker.ts", "scripts/docs/model.ts",
                      "scripts/docs/diagnostics-baseline.json", "scripts/docs/parser-compatibility.json", "tsconfig.library.json"):
             self.put(name, "trusted input\n")
-        self.put("package.json", '{"packageManager":"bun@1.4.3","scripts":{"postinstall":"touch CANDIDATE_HOOK_MUST_NOT_RUN"}}\n')
-        self.put(".bun-version", "1.4.3\n")
+        self.put("package.json", '{"packageManager":"bun@1.5.0","scripts":{"postinstall":"touch CANDIDATE_HOOK_MUST_NOT_RUN"}}\n')
+        self.put(".bun-version", "1.5.0\n")
         self.put("bun.lock", "trusted lock\n")
         self.put(".gitignore", "/node_modules\n/candidate\n")
         self.put("tests/fixtures/http/quote-example.json", '{"old":true}\n')
@@ -382,13 +382,13 @@ class RegenerationTests(unittest.TestCase):
 
 class VerificationFailureTests(unittest.TestCase):
     def test_every_failed_gate_keeps_artifact_and_ready_output_absent_and_cleans_scratch(self):
-        gates = ("apply", "format", "lint", "typecheck.ts", "docs.ts", "test.ts", "bundle")
+        gates = ("apply", "fmt", "lint", "typecheck.ts", "docs.ts", "test.ts", "bundle")
         for failure in gates:
             with self.subTest(gate=failure), tempfile.TemporaryDirectory() as value:
                 parent = Path(value); output = parent / "verified.json"; github_output = parent / "github-output"; calls = []; scratches = []
                 def guarded(candidate, scratch, command, **kwargs):
                     calls.append(list(map(str, command)));scratches.append(scratch)
-                    gate = command[3] if len(command) > 3 and Path(command[2]).name in {"schema-repair.ts", "biome"} else Path(command[2]).name
+                    gate = command[3] if len(command) > 3 and Path(command[2]).name == "schema-repair.ts" else Path(command[2]).name
                     if gate == failure:
                         raise RuntimeError("controlled gate failure")
                     return subprocess.CompletedProcess([],0,json.dumps({"ready":True,"summary":"Review evidence","evidence":[]}))
@@ -421,7 +421,7 @@ class GuardedDocumentationIntegrationTests(unittest.TestCase):
             trusted = repository.root
             shutil.copytree(checkout / "scripts", trusted / "scripts", dirs_exist_ok=True,
                             ignore=shutil.ignore_patterns("*.test.ts", "*_test.py", "__pycache__"))
-            for name in ("package.json", "bun.lock", ".bun-version", "biome.json", "tsconfig.base.json"):
+            for name in ("package.json", "bun.lock", ".bun-version", "bunfig.toml", "tsconfig.base.json"):
                 shutil.copyfile(checkout / name, trusted / name)
             shutil.copytree(checkout / "node_modules", trusted / "node_modules", dirs_exist_ok=True, symlinks=True)
             metadata = json.loads((checkout / "deno.json").read_text())

@@ -6,7 +6,7 @@ for contributor setup and [current development guidance](./docs/development.md) 
 
 ## Project Context
 
-- Development uses exact Bun 1.4.3; ordinary tool versions come from the root manifest.
+- Development uses exact Bun 1.5.0; ordinary tool versions come from the root manifest.
 - Consumers require Node >=22, Bun >=1.4.3 or Deno >=2. Retain JSR distribution.
 - Source lives under `src/`, with colocated tests and `tests/fixtures/http`.
 - `npm/` is generated output; edit source and build only when needed.
@@ -18,11 +18,11 @@ isolated publisher may execute it.
 
 ## Commands
 
-Select Bun 1.4.3 on PATH, run `bun run check:toolchain`, then
+Select Bun 1.5.0 on PATH, run `bun run check:toolchain`, then
 `bun install --frozen-lockfile` with normal lifecycle scripts. `bun.lock` alone
 owns root JavaScript dependencies. The private root manifest is not the public
 npm manifest. `tests/cloudflare/package-lock.json` belongs to the independent
-npm 10.9.9 Workers graph; never install it with Bun.
+npm 10.9.11 Workers graph; never install it with Bun.
 
 - Guarded library replay: `bun run test:replay` (also `bun run test`).
 - Complete library/tooling replay: `bun run test:full`.

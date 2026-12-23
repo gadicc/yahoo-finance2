@@ -40,6 +40,20 @@
         "showReuseMessage": true,
         "clear": false
       }
+    },
+    {
+      "label": "Bun format",
+      "type": "process",
+      "command": "bun",
+      "args": ["run", "format"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Bun lint",
+      "type": "process",
+      "command": "bun",
+      "args": ["run", "lint"],
+      "problemMatcher": []
     }
   ]
 }

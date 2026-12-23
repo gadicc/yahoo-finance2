@@ -857,7 +857,7 @@ export default function fundamentalsTimeSeries(
   symbol: string,
   queryOptionsOverrides: FundamentalsTimeSeriesOptions,
   moduleOptions?: ModuleOptionsWithValidateFalse,
-  // biome-ignore lint/suspicious/noExplicitAny: Disabling result validation preserves the existing unvalidated return contract.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Disabling result validation preserves the existing unvalidated return contract.
 ): Promise<any>;
 
 export default function fundamentalsTimeSeries(
@@ -865,7 +865,7 @@ export default function fundamentalsTimeSeries(
   symbol: string,
   queryOptionsOverrides: FundamentalsTimeSeriesOptions,
   moduleOptions?: ModuleOptions,
-  // biome-ignore lint/suspicious/noExplicitAny: The implementation unifies the existing validated and unvalidated overloads.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The implementation unifies the existing validated and unvalidated overloads.
 ): Promise<any> {
   return this._moduleExec({
     moduleName: "options",
@@ -884,7 +884,7 @@ export default function fundamentalsTimeSeries(
     result: {
       definitions,
       schemaKey: "#/definitions/FundamentalsTimeSeriesResults",
-      // biome-ignore lint/suspicious/noExplicitAny: The raw Yahoo envelope is normalized before result schema validation.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The raw Yahoo envelope is normalized before result schema validation.
       transformWith(response: any) {
         if (!response || !response.timeseries) {
           throw new Error(`Unexpected result: ${JSON.stringify(response)}`);
@@ -988,12 +988,12 @@ type TYPES = "BALANCE_SHEET" | "CASH_FLOW" | "FINANCIALS" | "ALL" | "UNKNOWN";
  * @returns Formatted response.
  */
 const processResponse = function (
-  // biome-ignore lint/suspicious/noExplicitAny: Yahoo financial statement keys are normalized before result schema validation.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Yahoo financial statement keys are normalized before result schema validation.
   response: any,
   requestModule: string,
-  // biome-ignore lint/suspicious/noExplicitAny: The transformed statement shape is checked by the selected result schema.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The transformed statement shape is checked by the selected result schema.
 ): any {
-  // biome-ignore lint/suspicious/noExplicitAny: Statement data has dynamic Yahoo keys until result schema validation.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Statement data has dynamic Yahoo keys until result schema validation.
   const keyedByTimestamp: Record<string, any> = {};
   const replace = new RegExp(FundamentalsTimeSeries_Types.join("|"));
 

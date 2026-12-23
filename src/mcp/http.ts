@@ -9,8 +9,7 @@ import {
   type CreateYahooFinanceMcpServerOptions,
 } from "./server.ts";
 
-export interface YahooFinanceMcpHttpOptions
-  extends CreateYahooFinanceMcpServerOptions {
+export interface YahooFinanceMcpHttpOptions extends CreateYahooFinanceMcpServerOptions {
   /** HTTP path that handles MCP requests. Defaults to /mcp. */
   path?: string;
   /** Allowed Host header hostnames. Defaults to localhost hostnames. Empty array disables host checks. */

@@ -24,7 +24,7 @@ export default {
       "@semantic-release/exec",
       {
         prepareCmd:
-          // biome-ignore lint/suspicious/noTemplateCurlyInString: semantic-release/exec interpolates the release version.
+          // semantic-release/exec interpolates the release version.
           "bun scripts/fix_versions.ts --version ${nextRelease.version}",
       },
     ],

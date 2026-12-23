@@ -368,7 +368,7 @@ test("release prebuild precedes pure npm metadata verification and real local pr
       assert.equal(check().checkoutCredentials, "absent");
     }
     assert.equal(report.exports, 28);
-    assert.equal(report.npm, "11.21.1");
+    assert.equal(report.npm, "11.21.3");
     const included = join(scratch, "included-git-config");
     writeFileSync(
       included,
@@ -473,7 +473,7 @@ test("release prebuild precedes pure npm metadata verification and real local pr
     }
     writeFileSync(privatePath, privateText);
     const lockPath = join(scratch, "bun.lock");
-    const changedLock = lockText.replace('"npm@11.21.1"', '"npm@0.0.0"');
+    const changedLock = lockText.replace('"npm@11.21.3"', '"npm@0.0.0"');
     assert.notEqual(changedLock, snapshot["bun.lock"]);
     writeFileSync(lockPath, changedLock);
     assert.throws(check, /Local npm differs/);

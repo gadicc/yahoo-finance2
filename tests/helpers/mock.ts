@@ -1,6 +1,6 @@
 // This deliberately small compatibility surface preserves the suite's Deno
 // .calls[].args contract independently of Bun/Jest mock state and resets.
-// biome-ignore lint/suspicious/noExplicitAny: The wrapper preserves each callback's own parameter and return types.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- The wrapper preserves each callback's own parameter and return types.
 export function spy<T extends (...args: any[]) => any>(
   fn: T = (() => undefined) as T,
 ) {
@@ -37,7 +37,7 @@ export function stub<T extends object, K extends keyof T>(
     throw new TypeError("A stub replacement must be a function");
   }
   const original = Object.getOwnPropertyDescriptor(object, key);
-  // biome-ignore lint/suspicious/noExplicitAny: The callable replacement retains the property's existing runtime signature.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The callable replacement retains the property's existing runtime signature.
   const wrapped = spy(replacement as (...args: any[]) => any);
   Object.defineProperty(
     object,

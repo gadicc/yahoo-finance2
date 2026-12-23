@@ -275,7 +275,6 @@ describe("yahooFinanceFetch", () => {
       const yahooFinance = new YahooFinance();
       expect(yahooFinance._opts.YF_QUERY_HOST).toBe("query2.finance.yahoo.com");
       const origUrl = "https://${YF_QUERY_HOST}/v8/something";
-      // @ts-ignore: partial This for testing
       const newUrl = substituteVariables.call(yahooFinance, origUrl);
       expect(newUrl).toBe("https://query2.finance.yahoo.com/v8/something");
     });
@@ -284,7 +283,6 @@ describe("yahooFinanceFetch", () => {
       const yahooFinance = new YahooFinance({});
       delete yahooFinance._opts.YF_QUERY_HOST;
       const origUrl = "https://${YF_QUERY_HOST}/v8/something";
-      // @ts-ignore: partial This for testing
       const newUrl = substituteVariables.call(yahooFinance, origUrl);
       expect(newUrl).toBe("https://query2.finance.yahoo.com/v8/something");
     });
@@ -292,7 +290,6 @@ describe("yahooFinanceFetch", () => {
     it("leaves non-matches", () => {
       const yahooFinance = new YahooFinance();
       const origUrl = "${something}";
-      // @ts-ignore: partial This for testing
       const newUrl = substituteVariables.call(yahooFinance, origUrl);
       expect(newUrl).toBe("${something}");
     });

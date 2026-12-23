@@ -94,7 +94,7 @@ export function ensurePrivateFile(
         existing.isSymbolicLink() ||
         existing.nlink > 1
       ) {
-        throw new Error("not a regular file");
+        throw new Error("not a regular file", { cause: error });
       }
       // NONBLOCK avoids hanging if a regular file is replaced with a FIFO.
       fd = fs.open(

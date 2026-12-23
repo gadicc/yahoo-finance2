@@ -1,7 +1,7 @@
 # Yahoo Finance 2 development instructions
 
 Read [AGENTS](../AGENTS.md) and [CONTRIBUTING](../CONTRIBUTING.md) first.
-Development uses exact Bun 1.4.3; ordinary tool versions come from the root
+Development uses exact Bun 1.5.0; ordinary tool versions come from the root
 manifest. Consumers
 require Node >=22, Bun >=1.4.3 or Deno >=2. Preserve JSR distribution; Deno
 execution is permitted only inside the isolated publisher, never ordinary
@@ -34,7 +34,7 @@ an automatic fallback. See [native scope](../docs/testing.md#explicit-native-rep
 
 `bun.lock` alone owns root JavaScript resolution. Do not use lock bypass flags,
 create another root graph, change global tools or install the independent
-Workers harness with Bun. Workers use npm 10.9.9 and Node 24.21.0; follow
+Workers harness with Bun. Workers use npm 10.9.11 and Node 24.21.0; follow
 [platforms](../docs/platforms.md#cloudflare-workers). Runtime outputs in `npm/`, schemas,
 fixtures, coverage and generated docs are not ordinary editable source.
 

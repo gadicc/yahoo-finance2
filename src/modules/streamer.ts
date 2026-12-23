@@ -81,8 +81,7 @@ export type WithRawFields<T> = T & {
  * This is the default return shape of `decodeTypedMarketMessage(input)`.
  */
 export type DecodedMarketMessage =
-  | DecodedPricingMessage
-  | DecodedUnknownMarketMessage;
+  DecodedPricingMessage | DecodedUnknownMarketMessage;
 
 /**
  * Decoded message when raw fields are included.

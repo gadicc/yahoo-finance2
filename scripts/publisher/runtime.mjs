@@ -43,7 +43,7 @@ export function publisherBinary() {
 
 /** Generate the publisher's auxiliary lock after actual upstream dry-run.
  * This is acquisition for publishing, never a root development command.
- * @param {ReturnType<import('./stage.mjs').createJsrStage>} stage
+ * @param {ReturnType<typeof import('./stage.mjs').createJsrStage>} stage
  */
 export function acquirePublisherLock(stage) {
   verifyStage(stage);
@@ -70,7 +70,7 @@ export function acquirePublisherLock(stage) {
 }
 
 /** Freeze config because pinned Deno publish has no CLI frozen flag.
- * @param {ReturnType<import('./stage.mjs').createJsrStage>} stage */
+ * @param {ReturnType<typeof import('./stage.mjs').createJsrStage>} stage */
 export function freezePublisherLock(stage) {
   stage.metadata.lock.frozen = true;
   writeFileSync(

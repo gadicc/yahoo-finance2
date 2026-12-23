@@ -120,6 +120,7 @@ export function outputTransaction(
             throw new AggregateError(
               [error, restoreError],
               `Documentation publication and rollback failed; previous output preserved at ${backup}. Inspect it before recovery.`,
+              { cause: restoreError },
             );
           }
         }

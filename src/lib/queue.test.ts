@@ -118,7 +118,7 @@ describe("Queue", () => {
   });
 
   it("constructor option handling: ignores non-number values", () => {
-    // @ts-ignore testing invalid options
+    // @ts-expect-error testing invalid options
     const queue = new Queue({ concurrency: "two", interval: "hundred" });
     expect(queue.concurrency).toBe(1);
     expect(queue.interval).toBe(0);

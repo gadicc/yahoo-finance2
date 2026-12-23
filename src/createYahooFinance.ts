@@ -85,12 +85,11 @@ export class YahooFinance {
     this._notices = new Notices(this);
 
     // deno-coverage-ignore-start
-    // @ts-ignore: relevant for ts-json-schema-generator
     this._logObj = stdoutIsTerminal()
-      ? // biome-ignore lint/suspicious/noExplicitAny: The internal logger accepts the existing unvalidated payload contract.
+      ? // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The internal logger accepts the existing unvalidated payload contract.
         (obj: any, opts?: { depth?: number }) =>
           this._opts.logger!.dir(obj, { depth: opts?.depth ?? 4, colors: true })
-      : // biome-ignore lint/suspicious/noExplicitAny: The internal logger accepts the existing unvalidated payload contract.
+      : // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The internal logger accepts the existing unvalidated payload contract.
         (obj: any) => this._opts.logger!.info(JSON.stringify(obj, null, 2));
     // deno-coverage-ignore-stop
 
@@ -112,7 +111,7 @@ export class YahooFinance {
   }
 }
 
-// biome-ignore lint/suspicious/noExplicitAny: Custom modules retain their individual argument and return types through the factory generic.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Custom modules retain their individual argument and return types through the factory generic.
 type ModuleMethod = (...args: any[]) => any;
 
 interface CreateYahooFinanceOptions {
@@ -123,9 +122,7 @@ interface CreateYahooFinanceOptions {
 }
 
 export type YahooFinanceWithModules<T extends CreateYahooFinanceOptions> = {
-  new (
-    options?: YahooFinanceOptions,
-  ): YahooFinance & {
+  new (options?: YahooFinanceOptions): YahooFinance & {
     [K in keyof T["modules"]]: T["modules"][K];
   };
 } & {

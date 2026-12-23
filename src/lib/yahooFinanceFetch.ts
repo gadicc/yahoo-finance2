@@ -10,7 +10,7 @@ import { getSetCookieHeaders } from "./headers.ts";
 type Fetch = typeof fetch;
 
 interface YahooFinanceFetchThisEnv {
-  // biome-ignore lint/suspicious/noExplicitAny: Module instances may carry additional runtime-specific environment fields.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Module instances may carry additional runtime-specific environment fields.
   [key: string]: any;
   fetch: Fetch | null;
   fetchDevel?: () => (
@@ -20,7 +20,7 @@ interface YahooFinanceFetchThisEnv {
 }
 
 interface YahooFinanceFetchThis {
-  // biome-ignore lint/suspicious/noExplicitAny: Fetch contexts retain the existing module-specific instance extension contract.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Fetch contexts retain the existing module-specific instance extension contract.
   [key: string]: any;
   _env: YahooFinanceFetchThisEnv;
   _opts: YahooFinanceOptions;
@@ -63,9 +63,8 @@ function instanceQueue(instance: object): Queue {
   return queue;
 }
 
-// biome-ignore lint/suspicious/noExplicitAny: Queue overrides preserve the existing dynamically validated option contract.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Queue overrides preserve the existing dynamically validated option contract.
 function assertQueueOptions(queue: any, opts: any) {
-  opts; //?
   if (
     typeof opts.concurrency === "number" &&
     queue.concurrency !== opts.concurrency
@@ -192,6 +191,7 @@ async function yahooFinanceFetch(
         throw new Error(
           `Response.ok where we expect JSON, but the response was not parsable.  ` +
             `Response: "${responseText}".  Error: "${error.message}"`,
+          { cause: error },
         );
       }
     }

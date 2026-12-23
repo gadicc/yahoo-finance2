@@ -17,3 +17,10 @@ export function beforeAll(body: NativeBody, timeout?: number): void;
 export function afterAll(body: NativeBody, timeout?: number): void;
 export function beforeEach(body: NativeBody, timeout?: number): void;
 export function afterEach(body: NativeBody, timeout?: number): void;
+export const jest: {
+  useFakeTimers(options: { now: number | Date }): void;
+  useRealTimers(): void;
+  advanceTimersByTime(ms: number): void;
+  advanceTimersByTimeAsync(ms: number): Promise<void>;
+  runAllTimers(): void;
+};

@@ -41,7 +41,7 @@ describe("moduleExec", () => {
     });
 
     it("throws otherwise", async () => {
-      // biome-ignore lint/suspicious/noExplicitAny: This negative test deliberately passes input outside the public typed contract.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- This negative test deliberately passes input outside the public typed contract.
       const yfc = (symbol: any) => yf.chart(symbol, periodOpts);
       await expect(yfc(["AAPL"])).rejects.toThrow(/string symbol/);
     });
@@ -49,13 +49,13 @@ describe("moduleExec", () => {
 
   describe("options validation", () => {
     it("throws InvalidOptions on invalid options", async () => {
-      // biome-ignore lint/suspicious/noExplicitAny: This negative test deliberately passes input outside the public typed contract.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- This negative test deliberately passes input outside the public typed contract.
       const rwo = (options: any) => yf.search("symbol", options);
       await expect(rwo({ invalid: true })).rejects.toThrow(InvalidOptionsError);
     });
 
     it("does not throw InvalidOptions on invalid options with validateOptions = false", async (t, onFinish) => {
-      // biome-ignore lint/suspicious/noExplicitAny: This negative test deliberately passes input outside the public typed contract.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- This negative test deliberately passes input outside the public typed contract.
       const rwo = (options: any) =>
         yf.search("symbol", options, {
           validateOptions: false,
@@ -77,7 +77,7 @@ describe("moduleExec", () => {
         logger,
         validation: { logOptionsErrors: true },
       });
-      // biome-ignore lint/suspicious/noExplicitAny: This negative test deliberately passes input outside the public typed contract.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- This negative test deliberately passes input outside the public typed contract.
       const rwo = (options: any) => yf.search("symbol", options);
       await expect(rwo({ invalid: true })).rejects.toThrow(InvalidOptionsError);
       expect(
@@ -93,7 +93,7 @@ describe("moduleExec", () => {
         logger,
         validation: { logOptionsErrors: false },
       });
-      // biome-ignore lint/suspicious/noExplicitAny: This negative test deliberately passes input outside the public typed contract.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- This negative test deliberately passes input outside the public typed contract.
       const rwo = (options: any) => yf.search("symbol", options);
       await expect(rwo({ invalid: true })).rejects.toThrow(InvalidOptionsError);
       expect(

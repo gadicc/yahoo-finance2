@@ -83,10 +83,10 @@ const defLogParams: ValidateParams = {
   },
   logger,
   logObj: process.stdout.isTTY
-    ? // biome-ignore lint/suspicious/noExplicitAny: Validation logging deliberately accepts the unvalidated test payload.
+    ? // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Validation logging deliberately accepts the unvalidated test payload.
       (obj: any, opts?: { depth?: number }) =>
         logger.dir(obj, { depth: opts?.depth ?? 4, colors: true })
-    : // biome-ignore lint/suspicious/noExplicitAny: Validation logging deliberately accepts the unvalidated test payload.
+    : // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Validation logging deliberately accepts the unvalidated test payload.
       (obj: any) => logger.info(JSON.stringify(obj, null, 2)),
   versionCheck: false,
 };

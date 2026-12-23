@@ -30,7 +30,7 @@ Contents:
 
 ## Quick Start
 
-For local development, first follow the pinned Bun 1.4.3 setup in
+For local development, first follow the pinned Bun 1.5.0 setup in
 [CONTRIBUTING](../CONTRIBUTING.md), then replace the `npx` command below with:
 
 ```bash

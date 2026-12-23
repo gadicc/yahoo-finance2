@@ -46,16 +46,16 @@ test("schema repair enforces normalized dates through the trusted checker", () =
     "  count: number;",
     "  count: number; newListingDate?: Date;",
   );
-  expect(proposedSources(p, () => original).get("src/modules/example.ts"))
-    .toContain("newListingDate?: Date");
+  expect(
+    proposedSources(p, () => original).get("src/modules/example.ts"),
+  ).toContain("newListingDate?: Date");
   const before = original.replace("count: number;", "eventDate: Date;");
   expect(() =>
     assertSchemaOnly(
       before,
       before.replace("eventDate: Date", "eventDate: string"),
-    )
-  )
-    .toThrow(/Date contract/);
+    ),
+  ).toThrow(/Date contract/);
 });
 
 test("schema repair accepts literal fields and new named data interfaces", () => {
@@ -82,13 +82,11 @@ test("schema repair allows optionality alone on existing indexed objects", () =>
   assertSchemaOnly(before, after);
   assertSchemaOnly(after, before);
 
-  for (
-    const changed of [
-      after.replace("provider: string", "provider: number"),
-      after.replace("details?", "readonly details?"),
-      after.replace("provider:", "/** @type any */ provider:"),
-    ]
-  ) {
+  for (const changed of [
+    after.replace("provider: string", "provider: number"),
+    after.replace("details?", "readonly details?"),
+    after.replace("provider:", "/** @type any */ provider:"),
+  ]) {
     expect(() => assertSchemaOnly(before, changed)).toThrow();
   }
   const plain = before.replace("[key: string]: unknown; provider", "provider");

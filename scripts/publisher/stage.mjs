@@ -91,7 +91,7 @@ export function stagePlan(directory) {
   const metadata = JSON.parse(readFileSync(join(root, "deno.json"), "utf8"));
   const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
   assert(
-    manifest.private === true && manifest.packageManager === "bun@1.4.3",
+    manifest.private === true && manifest.packageManager === "bun@1.5.0",
     "Publisher requires private Bun root",
   );
   const parsed = ts.parseConfigFileTextToJson(

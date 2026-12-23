@@ -1,4 +1,3 @@
-// @ts-ignore: for ts-json-schema-geneartor
 import type { JSONSchema7 } from "json-schema";
 
 // Also a problem for ts-json-schema-generator
@@ -46,7 +45,7 @@ export function set(
   instancePath: string,
 ) {
   if (dataCtx && dataCtx.parentData && dataCtx.parentDataProperty !== "") {
-    // @ts-ignore: later
+    // @ts-expect-error: later
     dataCtx.parentData[dataCtx.parentDataProperty] = value;
   } else {
     throw new Error(
@@ -190,7 +189,7 @@ export default function validateAndCoerce(
           serializedInput === undefined
             ? undefined
             : JSON.parse(serializedInput);
-        // @ts-ignore: it's ok
+        // @ts-expect-error: it's ok
         dataCtx.parentData[dataCtx.parentDataProperty] = input;
       }
     }
@@ -241,7 +240,10 @@ export default function validateAndCoerce(
         ctx.definitions,
       )[0];
 
-      if (_subSchema.properties?.hasOwnProperty(discriminator)) {
+      if (
+        _subSchema.properties &&
+        Object.hasOwn(_subSchema.properties, discriminator)
+      ) {
         validateAndCoerce(
           input,
           subSchema,
@@ -276,7 +278,7 @@ export default function validateAndCoerce(
           serializedInput === undefined
             ? undefined
             : JSON.parse(serializedInput);
-        // @ts-ignore: it's ok
+        // @ts-expect-error: it's ok
         dataCtx.parentData[dataCtx.parentDataProperty] = input;
       }
     }
@@ -309,7 +311,7 @@ export default function validateAndCoerce(
       let _errors: ValidationError[] = [];
       for (const type of schema.type) {
         _errors = [];
-        // @ts-ignore: another day
+        // @ts-expect-error: another day
         const validator = byType[type];
         if (!validator) {
           throw new Error(
@@ -338,7 +340,7 @@ export default function validateAndCoerce(
         return errors;
       }
     } else {
-      // @ts-ignore: another day
+      // @ts-expect-error: another day
       const validator = byType[schema.type];
       if (!validator) {
         throw new Error(

@@ -91,7 +91,7 @@ lifecycle execution, lockfile repair or unlocked fallback.
 Before preparing a candidate or starting federation, the selected base must
 contain the exact executable/configuration closure from the workflow checkout:
 all `scripts/` files and adjacent `*.test.*` cases; executable and JSON test-support files outside fixture,
-result and documentation data; root Bun/package/lock/TypeScript/Biome/loader and
+result and documentation data; root Bun/package/lock/TypeScript/bunfig/loader and
 Git configuration inputs. Modes and blob identities must match, and the trusted
 working files must still match their committed blobs. Missing Bun metadata or
 historical Deno-only tooling produces an explicit incompatible-base failure.
@@ -135,7 +135,7 @@ Codex runs if configuration is wrong. Credential-bearing configuration is not
 written to a file or supplied as command-line arguments.
 
 The official Codex action stays pinned to
-`bdf19a4a223ec2549a3e2274a0cf61556bc07675`, checked out outside `candidate`.
+`72a8252ca7bc8723ad872daa57b92783c378dc11`, checked out outside `candidate`.
 That upstream version changes global Linux user-namespace sysctls, including
 Ubuntu's AppArmor default restriction. A maintained local adaptation verifies the
 exact upstream checkout and whole `action.yml` hash, removes only the exact

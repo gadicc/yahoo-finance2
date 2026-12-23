@@ -1,6 +1,6 @@
 # Contributing
 
-Target pull requests at `dev`. Use exact Bun 1.4.3 and Node 24.21.0 as the
+Target pull requests at `dev`. Use exact Bun 1.5.0 and Node 24.21.0 as the
 auxiliary tool host, selected locally on PATH:
 
 ```sh
@@ -10,7 +10,7 @@ bun install --frozen-lockfile
 
 Keep normal lifecycle hooks. The private root `package.json` and `bun.lock` own
 root dependencies; the public npm manifest is generated. Workers retain their
-separate npm 10.9.9 graph and lock. Deno >=2 remains a consumer target and may
+separate npm 10.9.11 graph and lock. Deno >=2 remains a consumer target and may
 execute only inside the dedicated isolated publisher. See
 [development](docs/development.md) for dependency, compiler, editor and API-doc
 policies, and [platforms](docs/platforms.md) for runtime qualifications.
@@ -67,6 +67,44 @@ Never recache as verification. API docs use `bun run docs:gen`, `docs:lint` and
 fail; do not rewrite warning baselines automatically. See
 [development](docs/development.md#api-documentation).
 
+### Dates in result interfaces
+
+Result interfaces describe **normalized values returned to consumers**, which
+can differ from Yahoo's JSON representation. Model calendar dates and timestamps
+as `Date`, even when a successful fixture contains a `YYYY-MM-DD`/ISO string, a
+Unix timestamp in seconds, or a numeric `{ raw, fmt }` wrapper. For numeric
+timestamps in milliseconds, use the existing `DateInMs` alias imported from
+`src/lib/commonTypes.ts`; ordinary `Date` coercion treats numbers as seconds.
+Compare equivalent fields in other modules before adding a new declaration.
+
+Schema generation emits the date-time marker that activates runtime conversion.
+Regenerate every affected schema after changing a declaration. Do not introduce
+a separate converter when the existing coercion handles the observed format.
+Preserve evidence-backed optionality and nullability. Ordinary date-field
+declarations rely on the date checker, schema synchronization, and shared
+coercion tests; they do not each need a dedicated module test. Add targeted
+tests for new formats, ambiguous units, or module-specific transformations that
+existing coverage does not exercise. When testing conversion behavior, assert
+the returned Date instance **and its exact value**: successful validation alone
+can miss a date string incorrectly coerced to a number.
+
+The shared [date contract checker](./scripts/date-contracts.ts) runs before
+schema generation and in trusted
+automatic repair verification. Properties ending in `Date` must be date-valued,
+including arrays, local date aliases, and nullable/optional dates. Exceptions
+are exact file/interface/property/type entries in trusted tooling, with reasons:
+`semantic` exceptions cover values such as `currentQuarterEstimateDate: "2Q"`,
+which is a quarter label; `next-major` entries freeze known published mistakes
+until their migration. New raw date declarations must not copy those mistakes.
+Changing an exception's recorded type or removing its field fails the check
+until its entry is explicitly reviewed and updated/removed. Candidate comments
+cannot grant exceptions. Lowercase chart labels/years and user-input date unions
+are outside the suffix rule.
+
+Changing a published primitive/Date contract normally requires a major release,
+even when correcting an original mistake. Review the
+[next-major checklist](./docs/next-major.md) when preparing a major release.
+
 ## Builds and changes
 
 `bun run build:npm` creates generated `npm/`. Custom output must be a new/empty
@@ -76,7 +114,7 @@ installed-consumer checks. [Runtime security](docs/runtime-security.md) records
 CLI/MCP, cookies, native replay and trusted-tool limits. CLI data commands contact
 Yahoo and are not offline verification.
 
-Preserve explicit `.ts` local imports. Use Biome for maintained JS/TS/JSON/JSONC;
+Preserve explicit `.ts` local imports. Use Bun for maintained JS/TS/JSON/JSONC.
 Markdown and YAML need manual review. Avoid unsafe fixes, generated output and
 unrelated local work. A new module needs concrete interfaces/schema, cached or
 synthetic tests, public exports and factual API/README documentation.

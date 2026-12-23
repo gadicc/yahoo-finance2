@@ -24,7 +24,7 @@ const logger = { log() {} };
 const breaking = {
   hash: "1111111",
   message:
-    "feat(runtime)!: migrate development and require modern consumers\n\nBREAKING CHANGE: Development requires Bun 1.4.3 and Linux strict CI or explicit trusted native replay. Consumers require Node >=22 or Bun >=1.4.3; Deno >=2.0 and JSR distribution remain supported.",
+    "feat(runtime)!: migrate development and require modern consumers\n\nBREAKING CHANGE: Development requires Bun 1.5.0 and Linux strict CI or explicit trusted native replay. Consumers require Node >=22 or Bun >=1.4.3; Deno >=2.0 and JSR distribution remain supported.",
 };
 const commits = [
   breaking,

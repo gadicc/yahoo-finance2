@@ -164,7 +164,7 @@ def validate_lcov(root, path, required=None, *, merged_lines=False):
     if merged_lines:
         totals.update(functions=None, functionsHit=None,
                       functionsUnavailable="Bun batch function identities are unavailable; aggregate function coverage cannot be reconstructed")
-    return {"sources": len(sources), **totals, "areas": areas, "branches": "not emitted by Bun 1.4.3"}
+    return {"sources": len(sources), **totals, "areas": areas, "branches": "not emitted by Bun 1.5.0"}
 
 
 
@@ -376,7 +376,7 @@ def stage_harness(root, scratch):
 
 def workers(bun, node, npm):
     bun, node, npm = [regular(Path(value).absolute()) for value in (bun, node, npm)]
-    for command, expected in (([bun, "--version"], "1.4.3"), ([node, "--version"], "v24.21.0"), ([node, npm, "--version"], "10.9.9")):
+    for command, expected in (([bun, "--version"], "1.5.0"), ([node, "--version"], "v24.21.0"), ([node, npm, "--version"], "10.9.11")):
         actual = subprocess.check_output(list(map(str, command)), text=True).strip()
         if actual != expected:
             raise ValueError(f"Unexpected tool version: {actual}, expected {expected}")

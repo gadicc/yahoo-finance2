@@ -266,7 +266,7 @@ class CoverageCombineTests(unittest.TestCase):
         for index, path in enumerate(self.native):
             path.parent.mkdir()
             path.write_text(report("scripts/native-platform.ts", count=index+1) + report("src/lib/runtime-detect.ts"))
-        (self.root / ".bun-version").write_text("1.4.3\n")
+        (self.root / ".bun-version").write_text("1.5.0\n")
         (self.root / "bun.lock").write_text("frozen lock")
         (self.root / "package.json").write_text("frozen manifest")
         (self.root / "tests/package").mkdir(parents=True)
@@ -274,7 +274,7 @@ class CoverageCombineTests(unittest.TestCase):
         self.context = {"sha": "1" * 40, "runId": "123", "attempt": "1"}
         self.summary_path = self.root / "native-summary.json"
         self.summary = {
-            "status": "passed", "platform": "linux", "bun": "1.4.3", "github": self.context.copy(),
+            "status": "passed", "platform": "linux", "bun": "1.5.0", "github": self.context.copy(),
             "phases": {"install": "passed", "replay": "passed", "package": "passed"},
             "proofSourcesUnchanged": True, "fixtureBytesUnchanged": True, "lockUnchanged": True, "manifestUnchanged": True,
             "fixtureBefore": "a" * 64, "fixtureAfter": "a" * 64,
@@ -477,7 +477,7 @@ class StagingTests(unittest.TestCase):
                 created.append(Path(directory.name))
                 return directory
 
-            with patch.object(ci.tempfile, "TemporaryDirectory", side_effect=temporary), patch.object(ci.subprocess, "check_output", side_effect=["1.4.3", "v24.21.0", "10.9.9"]), patch.object(ci, "run", side_effect=subprocess.CalledProcessError(1, "build")) as call:
+            with patch.object(ci.tempfile, "TemporaryDirectory", side_effect=temporary), patch.object(ci.subprocess, "check_output", side_effect=["1.5.0", "v24.21.0", "10.9.11"]), patch.object(ci, "run", side_effect=subprocess.CalledProcessError(1, "build")) as call:
                 with self.assertRaises(subprocess.CalledProcessError):
                     ci.workers(str(tool), str(tool), str(tool))
                 self.assertEqual(call.call_count, 1)
@@ -489,7 +489,7 @@ class StagingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as value:
             tool = Path(value) / "tool"
             tool.write_text("placeholder")
-            with patch.object(ci.subprocess, "check_output", side_effect=["1.4.3", "v24.21.0", "11.0.0"]), patch.object(ci, "run") as call:
+            with patch.object(ci.subprocess, "check_output", side_effect=["1.5.0", "v24.21.0", "11.0.0"]), patch.object(ci, "run") as call:
                 with self.assertRaises(ValueError):
                     ci.workers(str(tool), str(tool), str(tool))
                 call.assert_not_called()

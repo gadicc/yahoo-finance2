@@ -189,7 +189,7 @@ export default function trendingSymbols(
     result: {
       definitions,
       schemaKey: "#/definitions/TrendingSymbolsResult",
-      // biome-ignore lint/suspicious/noExplicitAny: The raw Yahoo envelope is normalized before result schema validation.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The raw Yahoo envelope is normalized before result schema validation.
       transformWith(result: any) {
         if (!result.finance) {
           throw new Error("Unexpected result: " + JSON.stringify(result));

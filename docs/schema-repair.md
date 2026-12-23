@@ -122,7 +122,7 @@ lowercase hexadecimal commit SHAs; the placeholders below are not commit IDs.
    `scripts/ci_repair.py`, plus every other required input checked by the
    coordinator. The entire executable/config closure must match that trusted
    workflow commit exactly, including tracked paths, modes and contents for the
-   Bun lockfile, scripts, adjacent tests, test support and compiler/Biome
+   Bun lockfile, scripts, adjacent tests, test support and compiler/Bun
    configuration, including documentation tools and their configuration closure.
    Supported nested local JSON/JSONC extends targets must match too; the verifier
    discovers them using the trusted documentation collector under the guard.
@@ -240,7 +240,7 @@ workflows. The independent verification job already runs before PR creation. See
 
 ## Bun workflow compatibility
 
-The migration workflow uses exact Bun 1.4.3 and Node 24.21.0, a fresh frozen
+The migration workflow uses exact Bun 1.5.0 and Node 24.21.0, a fresh frozen
 trusted dependency installation, and the reviewed Linux guard. It never invokes
 a Deno binary. Repair verification and draft-PR restoration use trusted
 workflow-sha AST code; no candidate lifecycle hooks run.

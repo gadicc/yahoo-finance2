@@ -540,8 +540,10 @@ export interface FundProfileFeesExpensesInvestment {
   totalNetAssets?: number;
 }
 
-export interface FundProfileFeesExpensesInvestmentCat
-  extends Omit<FundProfileFeesExpensesInvestment, "projectionValues"> {
+export interface FundProfileFeesExpensesInvestmentCat extends Omit<
+  FundProfileFeesExpensesInvestment,
+  "projectionValues"
+> {
   [key: string]: unknown;
   projectionValuesCat: object;
 }
@@ -751,13 +753,14 @@ export interface Price {
   /**
    * The current state of the market for the security.
    */
-  marketState?: /**
-   * - Pre-market before regular pre-market hours
-   * - postMarket* fields are "overnight"
-   * - e.g. "This price reflects trading activity during the overnight
-   *     session on the Blue Ocean ATS, available 8 PM to 4 AM ET,
-   *     Sunday through Thursday, when regular markets are closed."
-   */
+  marketState?:
+    /**
+     * - Pre-market before regular pre-market hours
+     * - postMarket* fields are "overnight"
+     * - e.g. "This price reflects trading activity during the overnight
+     *     session on the Blue Ocean ATS, available 8 PM to 4 AM ET,
+     *     Sunday through Thursday, when regular markets are closed."
+     */
     | "PREPRE"
     /** Pre-market */
     | "PRE"
@@ -1089,12 +1092,7 @@ export interface UpgradeDowngradeHistoryHistory {
   fromGrade?: Grade;
   action: Action;
   priceTargetAction:
-    | "Lowers"
-    | "Raises"
-    | "Maintains"
-    | "Announces"
-    | "Adjusts"
-    | "";
+    "Lowers" | "Raises" | "Maintains" | "Announces" | "Adjusts" | "";
   currentPriceTarget: number; // 210,
   priorPriceTarget: number; // 230
 }

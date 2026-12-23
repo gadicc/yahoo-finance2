@@ -44,7 +44,7 @@ describe("ExtendedCookieJar", () => {
     const jar = new ExtendedCookieJar();
     const url = "https://finance.yahoo.com/";
 
-    // @ts-ignore testing invalid/undefined input
+    // @ts-expect-error testing invalid/undefined input
     await jar.setFromSetCookieHeaders(undefined, url);
 
     const cookies = await jar.getCookies(url);

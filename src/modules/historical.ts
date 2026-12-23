@@ -276,7 +276,7 @@ export default function historical(
   symbol: string,
   queryOptionsOverrides: HistoricalOptions,
   moduleOptions?: ModuleOptionsWithValidateFalse,
-  // biome-ignore lint/suspicious/noExplicitAny: Disabling result validation preserves the existing unvalidated return contract.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Disabling result validation preserves the existing unvalidated return contract.
 ): Promise<any>;
 
 /**
@@ -376,7 +376,7 @@ export default async function historical(
   symbol: string,
   queryOptionsOverrides: HistoricalOptions,
   moduleOptions?: ModuleOptions,
-  // biome-ignore lint/suspicious/noExplicitAny: The implementation unifies the existing validated and unvalidated overloads.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The implementation unifies the existing validated and unvalidated overloads.
 ): Promise<any> {
   let _schemaKey: string;
   this._notices.show("ripHistorical");

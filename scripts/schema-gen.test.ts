@@ -73,6 +73,26 @@ test("schema CLI flags and errors have predictable exit codes", () => {
   expect(schemaMain([], { root: "/missing", log: quiet })).toBe(1);
 });
 
+test("schema generation rejects raw dates before writing output", () => {
+  const f = fixture();
+  try {
+    f.write(
+      "example.ts",
+      "// @yf-schema\nexport interface Example { listingDate: string; }",
+    );
+    const messages: string[] = [];
+    const options = {
+      root: f.root,
+      log: (line: string) => messages.push(line),
+    };
+    expect(runSchemas(flags(["src/example.ts"]), options)).toBe(1);
+    expect(messages.join("\n")).toContain("Date contract");
+    expect(existsSync(f.schema)).toBe(false);
+  } finally {
+    f.cleanup();
+  }
+});
+
 // Multiple schema generations need a bounded integration budget on constrained CI.
 test("schema check is read-only and detects imported changes regardless of timestamps", () => {
   const f = fixture();

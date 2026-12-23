@@ -62,7 +62,7 @@ test("publisher stage retains public closure and root-derived exact dependencies
   expect(plan.metadata).not.toHaveProperty("tasks");
   expect(plan.metadata).not.toHaveProperty("permissions");
   expect(plan.metadata.imports["@modelcontextprotocol/sdk/server/mcp.js"]).toBe(
-    "npm:@modelcontextprotocol/sdk@1.32.0/server/mcp.js",
+    "npm:@modelcontextprotocol/sdk@1.32.3/server/mcp.js",
   );
   expect(plan.metadata.imports["json-schema"]).toBe(
     "npm:@types/json-schema@7.0.15",
@@ -76,7 +76,7 @@ test("publisher plan rejects unsafe paths, symlink inputs, undeclared dependenci
   const scratch = mkdtempSync(join(tmpdir(), "yf-publisher-plan-"));
   const pkg = {
     private: true,
-    packageManager: "bun@1.4.3",
+    packageManager: "bun@1.5.0",
     dependencies: { zod: "4.6.5" },
     devDependencies: { "@types/json-schema": "7.0.15" },
   };
@@ -556,7 +556,7 @@ test("publisher rejects unsupported lexical type references before resolving the
   const scratch = mkdtempSync(join(tmpdir(), "yf-publisher-type-closure-"));
   const pkg = {
     private: true,
-    packageManager: "bun@1.4.3",
+    packageManager: "bun@1.5.0",
     dependencies: { zod: "4.6.5" },
     devDependencies: { "@types/json-schema": "7.0.15" },
   };
@@ -599,7 +599,7 @@ test("publisher rejects unsupported lexical type references before resolving the
       join(scratch, "src/index.ts"),
       [
         'export const a = "// @deno-types=unread";',
-        // biome-ignore lint/suspicious/noTemplateCurlyInString: This fixture must contain an actual template expression for lexical boundary coverage.
+        // This fixture must contain an actual template expression for lexical boundary coverage.
         'export const b = `template ${"safe"} // @ts-types=unread`;',
         "export const c = /@deno-types/;",
         'export const d = "/// <reference path=unread />";',
@@ -708,7 +708,7 @@ test("publisher classifies ASCII and Unicode fold variants of Deno/TS hints befo
   const scratch = mkdtempSync(join(tmpdir(), "yf-publisher-hint-case-"));
   const pkg = {
     private: true,
-    packageManager: "bun@1.4.3",
+    packageManager: "bun@1.5.0",
     dependencies: { zod: "4.6.5" },
     devDependencies: { "@types/json-schema": "7.0.15" },
   };
@@ -805,7 +805,7 @@ test("publisher refuses reference-bearing comments across Unicode whitespace wit
   const scratch = mkdtempSync(join(tmpdir(), "yf-publisher-reference-space-"));
   const pkg = {
     private: true,
-    packageManager: "bun@1.4.3",
+    packageManager: "bun@1.5.0",
     dependencies: {},
     devDependencies: { "@types/json-schema": "7.0.15" },
   };

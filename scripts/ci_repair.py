@@ -15,9 +15,9 @@ import uuid
 
 ROOT = Path(__file__).resolve().parent.parent
 CANDIDATE = ROOT.with_name(ROOT.name + "-schema-repair-candidate")
-CODEX_SHA = "bdf19a4a223ec2549a3e2274a0cf61556bc07675"
-CODEX_ORIGINAL = "448852e9e59565440bf25174b54bbf661bd66102be295af2e526fa09eaaf3bd7"
-CODEX_ADAPTED = "766147ff38ef6eedcc8f934193b52f00784afbf8db703eb609962e55af0c5e0c"
+CODEX_SHA = "72a8252ca7bc8723ad872daa57b92783c378dc11"
+CODEX_ORIGINAL = "7dadc30c1a182ee153d6fd1551ac7d11ff9d6aa259ee801b46bcee4f1c11b891"
+CODEX_ADAPTED = "c581747de32182ef665a776d4d3fd2fc6a730b09f013692723364c061d186d61"
 CODEX_STEP_START = b"    - name: Enable Linux user namespaces for bubblewrap\n"
 CODEX_STEP_END = b"    - name: Drop sudo privilege, if appropriate\n"
 SHA = re.compile(r"[0-9a-f]{40}\Z")
@@ -101,14 +101,14 @@ def compatible(base, *, root=None):
     require(SHA.fullmatch(base), "Expected full repair base SHA")
     trusted = tree("HEAD", cwd=root)
     proposed = tree(base, cwd=root)
-    required = {"package.json", "bun.lock", ".bun-version", "scripts/test.ts", "scripts/schema-gen.ts",
-                "scripts/typecheck.ts", "scripts/schema-repair.ts", "scripts/ci_repair.py", "scripts/testing/offline.py", "biome.json",
+    required = {"package.json", "bun.lock", ".bun-version", "scripts/test.ts", "scripts/schema-gen.ts", "scripts/date-contracts.ts",
+                "scripts/typecheck.ts", "scripts/schema-repair.ts", "scripts/ci_repair.py", "scripts/testing/offline.py", "bunfig.toml",
                 "scripts/docs.ts", "scripts/docs/inputs.ts", "scripts/docs/worker.ts", "scripts/docs/model.ts",
                 "scripts/docs/diagnostics-baseline.json", "scripts/docs/parser-compatibility.json", "tsconfig.library.json"}
     left = {path: data for path, data in trusted.items() if closure(path)}
     right = {path: data for path, data in proposed.items() if closure(path)}
     require(required <= left.keys() and left == right,
-            "Incompatible repair base: select a trusted dev commit with the workflow's exact Bun lockfile, tooling, test support and compiler/Biome configuration; historical Deno bases are not bootstrapped")
+            "Incompatible repair base: select a trusted dev commit with the workflow's exact Bun lockfile, tooling, test support and compiler/Bun configuration; historical Deno bases are not bootstrapped")
     for path, (mode, kind, digest) in left.items():
         require(kind == "blob" and mode in {"100644", "100755"}, "Executable/config closure must contain regular tracked files")
         data = regular(root / path).read_bytes()
@@ -337,8 +337,8 @@ def verify(base, proposal, output):
                 stream.write(data["summary"] + "\n\n" + "\n".join("- " + item for item in data["evidence"]) + "\n")
         require(data.get("ready") is True, "Schema drift needs manual repair; proposal is blocked")
         closure_result = regenerate(CANDIDATE, scratch, bun)
-        for command in ([bun, "--no-env-file", ROOT / "node_modules/@biomejs/biome/bin/biome", "format", "src/modules"],
-                        [bun, "--no-env-file", ROOT / "node_modules/@biomejs/biome/bin/biome", "lint", "src/modules"],
+        for command in ([bun, "--no-env-file", "fmt", "--check", "src/modules"],
+                        [bun, "--no-env-file", "lint", "--no-script", "src/modules"],
                         [bun, "--no-env-file", CANDIDATE / "scripts/typecheck.ts"],
                         [bun, "--no-env-file", CANDIDATE / "scripts/docs.ts", "lint"]):
             child = guarded(CANDIDATE, scratch, command)

@@ -1,5 +1,5 @@
 import { it as nativeIt } from "bun:test";
-import { sprintf } from "sprintf-js";
+import { format } from "node:util";
 export {
   afterAll,
   afterEach,
@@ -59,7 +59,7 @@ export async function runTest(body: TestBody, context?: TestContext) {
 
 type EachTable = ReadonlyArray<unknown | ReadonlyArray<unknown>>;
 // Table rows determine the callback arguments at runtime.
-// biome-ignore lint/suspicious/noExplicitAny: Each table supplies heterogeneous callback arguments at runtime.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Each table supplies heterogeneous callback arguments at runtime.
 type EachTestBody = (...args: any[]) => void | PromiseLike<void>;
 
 function each(table: EachTable) {
@@ -67,7 +67,7 @@ function each(table: EachTable) {
     for (const item of table) {
       const row = Array.isArray(item) ? item : [item];
       projectIt(
-        sprintf(name, ...row),
+        format(name, ...row),
         (context, onFinish) => body(...row, context, onFinish),
         timeout,
       );

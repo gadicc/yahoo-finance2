@@ -5,7 +5,7 @@ read-only contents and nonpersisted checkout credentials. Release depends on the
 entire reusable Tests result, including Workers and the native matrix. No gate
 uses continue-on-error. [Workflow policy](workflow-policy.md) owns branch rules.
 
-Setup selects exact Bun 1.4.3 and Node 24.21.0, checks the toolchain before normal
+Setup selects exact Bun 1.5.0 and Node 24.21.0, checks the toolchain before normal
 `bun install --frozen-lockfile`, and caches downloads rather than node_modules.
 Cache keys include OS, architecture, Bun and both independent lockfiles. Copilot
 setup mirrors the maintained setup. Ordinary CI does not execute Deno.
@@ -14,7 +14,7 @@ Linux jobs use `ubuntu-24.04`, matching the reviewed disposable-runner AppArmor
 provisioner. Setup requires Bubblewrap, Python 3, libseccomp, iproute2 and util-linux,
 then runs real guard preflight. Missing tools or denied namespaces stop the job.
 
-The gate set includes Python CI controls, Biome format/lint, full project types
+The gate set includes Python CI controls, Bun formatting and linting, full project types
 and negative controls, no-write stale schemas, API docs lint, release-note
 compatibility, complete replay and validated coverage. Docs lint renders privately
 and rejects new diagnostics using the same policy as repair verification.

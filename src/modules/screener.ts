@@ -319,8 +319,7 @@ export type ScreenerCriteriaFieldsFund =
   | "full_day_change_percent"
   | "full_day_price";
 
-export interface ScreenerResultConservativeForeignFunds
-  extends ScreenerResultBase {
+export interface ScreenerResultConservativeForeignFunds extends ScreenerResultBase {
   canonicalName: "CONSERVATIVE_FOREIGN_FUNDS";
   criteriaMeta: ScreenerCriteriaMeta & {
     includeFields: ScreenerCriteriaFieldsFund[];
@@ -412,8 +411,7 @@ export interface ScreenerResultDayLosers extends ScreenerResultBase {
   };
 }
 
-export interface ScreenerResultGrowthTechnologyStocks
-  extends ScreenerResultBase {
+export interface ScreenerResultGrowthTechnologyStocks extends ScreenerResultBase {
   canonicalName: "GROWTH_TECHNOLOGY_STOCKS";
   criteriaMeta: ScreenerCriteriaMeta & {
     includeFields: ScreenerCriteriaFieldDaily[];
@@ -455,16 +453,14 @@ export interface ScreenerResultSmallCapGainers extends ScreenerResultBase {
   };
 }
 
-export interface ScreenerResultSolidLargeGrowthFunds
-  extends ScreenerResultBase {
+export interface ScreenerResultSolidLargeGrowthFunds extends ScreenerResultBase {
   canonicalName: "SOLID_LARGE_GROWTH_FUNDS";
   criteriaMeta: ScreenerCriteriaMeta & {
     includeFields: ScreenerCriteriaFieldsFund[];
   };
 }
 
-export interface ScreenerResultSolidMidcapGrowthFunds
-  extends ScreenerResultBase {
+export interface ScreenerResultSolidMidcapGrowthFunds extends ScreenerResultBase {
   canonicalName: "SOLID_MIDCAP_GROWTH_FUNDS";
   criteriaMeta: ScreenerCriteriaMeta & {
     includeFields: ScreenerCriteriaFieldsFund[];
@@ -478,8 +474,7 @@ export interface ScreenerResultTopMutualFunds extends ScreenerResultBase {
   };
 }
 
-export interface ScreenerResultUndervaluedGrowthStocks
-  extends ScreenerResultBase {
+export interface ScreenerResultUndervaluedGrowthStocks extends ScreenerResultBase {
   canonicalName: "UNDERVALUED_GROWTH_STOCKS";
   criteriaMeta: ScreenerCriteriaMeta & {
     includeFields: ScreenerCriteriaFieldDaily[];
@@ -755,7 +750,7 @@ export default function screener(
     result: {
       definitions,
       schemaKey: "#/definitions/ScreenerResult",
-      // biome-ignore lint/suspicious/noExplicitAny: The raw Yahoo envelope is normalized before result schema validation.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The raw Yahoo envelope is normalized before result schema validation.
       transformWith(result: any) {
         // console.log(result);
         if (!result.finance) {

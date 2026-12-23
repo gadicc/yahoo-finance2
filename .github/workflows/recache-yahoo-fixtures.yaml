@@ -484,7 +484,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: openai/codex-action
-          ref: bdf19a4a223ec2549a3e2274a0cf61556bc07675
+          ref: 72a8252ca7bc8723ad872daa57b92783c378dc11
           path: .trusted-codex-action
           persist-credentials: false
       - name: Apply the reviewed one-step action adaptation

@@ -164,7 +164,7 @@ Want your project listed? Open a PR to add it here.
 
 ## Contributing
 
-Pull requests target `dev`. Development uses pinned Bun 1.4.3 and the private
+Pull requests target `dev`. Development uses pinned Bun 1.5.0 and the private
 root `bun.lock`; consumers retain Node >=22, Bun >=1.4.3 and Deno >=2/JSR.
 Use the maintained [contributor setup and replay commands](./CONTRIBUTING.md).
 Deno execution is confined to the isolated publisher. Join our list of heroes:

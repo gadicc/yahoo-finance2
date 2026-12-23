@@ -1,8 +1,8 @@
 interface Job {
   func: () => Promise<unknown>;
-  // biome-ignore lint/suspicious/noExplicitAny: Stored callbacks preserve the existing heterogeneous job contract.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Stored callbacks preserve the existing heterogeneous job contract.
   resolve: (arg: any) => void;
-  // biome-ignore lint/suspicious/noExplicitAny: Stored callbacks preserve the existing heterogeneous job contract.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Stored callbacks preserve the existing heterogeneous job contract.
   reject: (arg: any) => void;
 }
 

@@ -178,8 +178,9 @@ function onlyOptionalityChanged(
   // Preserve even nested comments and existing index signatures verbatim.
   const text = optional.getFullText();
   const offset = optional.questionToken.getStart() - optional.getFullStart();
-  return text.slice(0, offset) + text.slice(offset + 1) ===
-    required.getFullText();
+  return (
+    text.slice(0, offset) + text.slice(offset + 1) === required.getFullText()
+  );
 }
 
 function assertDataMember(member: ts.TypeElement, old?: ts.TypeElement) {
@@ -309,11 +310,7 @@ function assertStringUnionAdditions(
   );
 }
 
-export function assertSchemaOnly(
-  before: string,
-  after: string,
-  path: string,
-) {
+export function assertSchemaOnly(before: string, after: string, path: string) {
   requireCondition(
     before.includes("@yf-schema"),
     "Source must already participate in schema generation",

@@ -260,7 +260,6 @@ export function verificationToolVersions(root = repository) {
     return version;
   };
   return {
-    biome: pin("@biomejs/biome"),
     typescript: pin("typescript"),
     nodeTypes: pin("@types/node"),
   };
@@ -269,8 +268,8 @@ export function verificationToolVersions(root = repository) {
 export async function main(options: Options): Promise<void> {
   assert.equal(
     process.versions.bun,
-    "1.4.3",
-    "Proof driver requires development Bun 1.4.3",
+    "1.5.0",
+    "Proof driver requires development Bun 1.5.0",
   );
   const tools = verificationToolVersions();
   const results = resolve(options.results);
@@ -412,13 +411,8 @@ export async function main(options: Options): Promise<void> {
           hookLog.includes("Toolchain OK"),
         "Root preinstall must actually execute",
       );
-      assert.equal(
-        command("local-biome", process.execPath, [
-          "node_modules/@biomejs/biome/bin/biome",
-          "--version",
-        ]).trim(),
-        `Version: ${tools.biome}`,
-      );
+      command("format", process.execPath, ["run", "format:check"]);
+      command("lint", process.execPath, ["run", "lint"]);
       const installed = packageInventory(join(repository, "node_modules"));
       writeFileSync(
         join(results, "installed-packages.json"),

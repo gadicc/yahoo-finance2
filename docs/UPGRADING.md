@@ -99,7 +99,7 @@ older runtime supported. Node and explicit Bun CLI/MCP execution remain availabl
 Runtime support and actual platform evidence are recorded in the
 [runtime policy](./platforms.md).
 
-Contributors use pinned Bun 1.4.3 and Node 24.21.0 with the root private
+Contributors use pinned Bun 1.5.0 and Node 24.21.0 with the root private
 `package.json` and frozen `bun.lock`. Deno is confined to the isolated publisher;
 do not run the historical Deno development commands in the current checkout.
 See [contributor setup](../CONTRIBUTING.md) and

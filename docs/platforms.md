@@ -2,7 +2,7 @@
 
 Consumers require Node >=22.0.0, Bun >=1.4.3 or Deno >=2.0.0 on platforms
 supported by those runtimes. The Bun consumer floor is a separate policy from
-the exact Bun 1.4.3 development pin. JSR and npm distribution remain supported.
+the exact Bun 1.5.0 development pin. JSR and npm distribution remain supported.
 The constructor warns on unsupported runtime/version and continues; warnings do
 not make an older runtime supported. The internal consumer policy also owns
 npm Node/Bun engines and minimum-runtime proof selection.
@@ -27,7 +27,7 @@ The driver runs clean installation, replay and package phases using one owned
 canonical results directory outside the checkout. Install requires absent
 node_modules, a fresh download cache, normal frozen hooks and actual toolchain
 success. Ordinary verification tool versions derive from root devDependencies;
-installed Biome must match the exact root pin. Results record the actual installed
+the pinned Bun runs formatting and lint checks. Results record the installed
 manifest tree, distinct from the installer's package count.
 
 Replay runs native parallel, serial and coverage inventories plus explicit
@@ -56,14 +56,14 @@ limits; Linux success is not proof of those native behaviors.
 
 ## Cloudflare Workers
 
-Workers retain the independent npm 10.9.9 graph, Node 24.21.0 tool host,
+Workers retain the independent npm 10.9.11 graph, Node 24.21.0 tool host,
 `nodejs_compat` and compatibility date `2026-06-12`. The root checker does not
 substitute Node declarations for Worker source types. Never install the harness
 with Bun or regenerate its lock with a different npm major.
 
 ```sh
-python3 scripts/ci.py workers --bun /absolute/bun-1.4.3 \
-  --node /absolute/node-24.21.0 --npm /absolute/npm-10.9.9/bin/npm-cli.js
+python3 scripts/ci.py workers --bun /absolute/bun-1.5.0 \
+  --node /absolute/node-24.21.0 --npm /absolute/npm-10.9.11/bin/npm-cli.js
 ```
 
 This maintained gate privately builds the package, copies the seven canonical

@@ -183,9 +183,12 @@ export function assertDateContracts(
   for (const node of source.statements) {
     if (ts.isTypeAliasDeclaration(node)) aliases.set(node.name.text, node);
     if (
-      ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node) ||
-      ts.isClassDeclaration(node) || ts.isEnumDeclaration(node) ||
-      ts.isModuleDeclaration(node) || ts.isImportEqualsDeclaration(node)
+      ts.isInterfaceDeclaration(node) ||
+      ts.isTypeAliasDeclaration(node) ||
+      ts.isClassDeclaration(node) ||
+      ts.isEnumDeclaration(node) ||
+      ts.isModuleDeclaration(node) ||
+      ts.isImportEqualsDeclaration(node)
     ) {
       if (node.name) declared.add(node.name.text);
     }
@@ -202,9 +205,11 @@ export function assertDateContracts(
           if (
             (binding.propertyName ?? binding.name).text === "DateInMs" &&
             ts.isStringLiteral(node.moduleSpecifier) &&
-            normalize(join(dirname(fileName), node.moduleSpecifier.text))
-                .replaceAll("\\", "/") === "src/lib/commonTypes.ts"
-          ) millisecondImports.add(binding.name.text);
+            normalize(
+              join(dirname(fileName), node.moduleSpecifier.text),
+            ).replaceAll("\\", "/") === "src/lib/commonTypes.ts"
+          )
+            millisecondImports.add(binding.name.text);
         }
       }
     }
@@ -212,9 +217,11 @@ export function assertDateContracts(
 
   function absent(node: ts.TypeNode): boolean {
     if (ts.isParenthesizedTypeNode(node)) return absent(node.type);
-    return node.kind === ts.SyntaxKind.UndefinedKeyword ||
-      ts.isLiteralTypeNode(node) &&
-        node.literal.kind === ts.SyntaxKind.NullKeyword;
+    return (
+      node.kind === ts.SyntaxKind.UndefinedKeyword ||
+      (ts.isLiteralTypeNode(node) &&
+        node.literal.kind === ts.SyntaxKind.NullKeyword)
+    );
   }
 
   function dateType(
@@ -227,8 +234,10 @@ export function assertDateContracts(
     }
     if (ts.isUnionTypeNode(node)) {
       const values = node.types.filter((type) => !absent(type));
-      return values.length > 0 &&
-        values.every((type) => dateType(type, bound, resolving));
+      return (
+        values.length > 0 &&
+        values.every((type) => dateType(type, bound, resolving))
+      );
     }
     if (ts.isArrayTypeNode(node)) {
       return dateType(node.elementType, bound, resolving);
@@ -247,9 +256,11 @@ export function assertDateContracts(
     const alias = aliases.get(name);
     if (alias) {
       if (
-        alias.typeParameters?.length || node.typeArguments?.length ||
+        alias.typeParameters?.length ||
+        node.typeArguments?.length ||
         resolving.has(name)
-      ) return false;
+      )
+        return false;
       return dateType(alias.type, new Set(), new Set([...resolving, name]));
     }
     if (name === "Date" && !declared.has(name)) {
@@ -257,8 +268,10 @@ export function assertDateContracts(
     }
     if (millisecondImports.has(name)) return !node.typeArguments?.length;
     if ((name === "Array" || name === "ReadonlyArray") && !declared.has(name)) {
-      return node.typeArguments?.length === 1 &&
-        dateType(node.typeArguments[0], bound, resolving);
+      return (
+        node.typeArguments?.length === 1 &&
+        dateType(node.typeArguments[0], bound, resolving)
+      );
     }
     return false;
   }
@@ -275,9 +288,10 @@ export function assertDateContracts(
       ]);
     }
     if (ts.isPropertySignature(node)) {
-      const name = ts.isIdentifier(node.name) || ts.isStringLiteral(node.name)
-        ? node.name.text
-        : undefined;
+      const name =
+        ts.isIdentifier(node.name) || ts.isStringLiteral(node.name)
+          ? node.name.text
+          : undefined;
       const member = `${owner}.${name}`;
       const exception = entries.get(member);
       if (exception) {
@@ -291,7 +305,8 @@ export function assertDateContracts(
           );
         }
       } else if (
-        name?.endsWith("Date") && (!node.type || !dateType(node.type, bound))
+        name?.endsWith("Date") &&
+        (!node.type || !dateType(node.type, bound))
       ) {
         const { line } = source.getLineAndCharacterOfPosition(
           node.getStart(source),

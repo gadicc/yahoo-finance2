@@ -1,32 +1,24 @@
-import FakeTimers from "@sinonjs/fake-timers";
-/** Only the FakeTime API used by this suite; async ticks drain microtasks. */
+import { jest } from "bun:test";
+
+/** Scope the Bun test clock to the lifetime of a test or suite. */
 export class FakeTime {
-  private clock;
   private restored = false;
+
   constructor(now: string | number | Date = Date.now()) {
-    this.clock = FakeTimers.install({
-      now: typeof now === "string" ? new Date(now) : now,
-      toFake: [
-        "Date",
-        "setTimeout",
-        "clearTimeout",
-        "setInterval",
-        "clearInterval",
-      ],
-    });
+    jest.useFakeTimers({ now: typeof now === "string" ? new Date(now) : now });
   }
   tick(ms: number) {
-    return this.clock.tick(ms);
+    jest.advanceTimersByTime(ms);
   }
   tickAsync(ms: number) {
-    return this.clock.tickAsync(ms);
+    return jest.advanceTimersByTimeAsync(ms);
   }
   runAll() {
-    return this.clock.runAll();
+    jest.runAllTimers();
   }
   restore() {
     if (this.restored) return;
-    this.clock.uninstall();
+    jest.useRealTimers();
     this.restored = true;
   }
   [Symbol.dispose]() {

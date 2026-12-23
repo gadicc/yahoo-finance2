@@ -6,7 +6,7 @@ export {
   beforeEach,
 } from "./helpers/runner.ts";
 import { expect as _expect } from "./helpers/assertions.ts";
-import { getType } from "jest-get-type";
+import { getType } from "@jest/get-type";
 import fetchCache, { fetchCacheSetup } from "./fetchCache.ts";
 import { spy } from "./helpers/mock.ts";
 
@@ -21,17 +21,17 @@ const FETCH_DEVEL_RECACHE_CONCURRENCY = Number(
 
 function spyLogger(shouldLog = false) {
   return {
-    // biome-ignore lint/suspicious/noExplicitAny: Test loggers preserve the existing console-compatible argument contract.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Test loggers preserve the existing console-compatible argument contract.
     info: spy((...args: any[]) => shouldLog && console.log(...args)),
     warn: spy(
-      // biome-ignore lint/suspicious/noExplicitAny: Test loggers preserve the existing console-compatible argument contract.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Test loggers preserve the existing console-compatible argument contract.
       (...args: any[]) => shouldLog && console.warn(555, shouldLog, ...args),
     ),
-    // biome-ignore lint/suspicious/noExplicitAny: Test loggers preserve the existing console-compatible argument contract.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Test loggers preserve the existing console-compatible argument contract.
     error: spy((...args: any[]) => shouldLog && console.error(...args)),
-    // biome-ignore lint/suspicious/noExplicitAny: Test loggers preserve the existing console-compatible argument contract.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Test loggers preserve the existing console-compatible argument contract.
     dir: spy((...args: any[]) => shouldLog && console.dir(...args)),
-    // biome-ignore lint/suspicious/noExplicitAny: Test loggers preserve the existing console-compatible argument contract.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Test loggers preserve the existing console-compatible argument contract.
     debug: spy((..._args: any[]) => shouldLog && console.debug(..._args)),
     // _setShouldLog: (value: boolean) => shouldLog = value,
   };

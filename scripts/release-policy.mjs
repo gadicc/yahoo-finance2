@@ -108,7 +108,7 @@ export function checkReleasePolicy(options = {}) {
   );
   assert.equal(
     npmMetadata.version,
-    "11.21.1",
+    "11.21.3",
     "Re-review publisher behavior when the pinned npm changes",
   );
   const source = json(join(root, "deno.json"));

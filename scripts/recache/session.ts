@@ -10,8 +10,7 @@ const key = Symbol.for("yahoo-finance2.capture-session");
 
 export function captureSession(): CaptureSession | undefined {
   return (globalThis as Record<symbol, unknown>)[key] as
-    | CaptureSession
-    | undefined;
+    CaptureSession | undefined;
 }
 
 export function installCaptureSession(session: CaptureSession): void {

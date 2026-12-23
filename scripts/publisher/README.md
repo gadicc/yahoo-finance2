@@ -25,7 +25,7 @@ A rehearsal is explicitly selected and always writes a new outside directory:
 ```sh
 node scripts/publisher/rehearse.mjs --publisher-rehearsal \
   --results /absolute/new-publisher-results --version 9.8.7-next.1 \
-  --bun /absolute/pinned-bun-1.4.3 \
+  --bun /absolute/pinned-bun-1.5.0 \
   --minimum-deno /absolute/checksum-verified-deno-2.0.0
 ```
 
@@ -58,7 +58,7 @@ Source files must match the stated Git commit before and after copying. Version
 preparation changes the stage metadata and generated npm metadata together;
 root `package.json`, `bun.lock` and `deno.json` stay unchanged.
 
-Pinned `semantic-release-jsr` 4.0.2 resolves through pinned JSR CLI 0.14.3,
+Pinned `semantic-release-jsr` 4.0.3 resolves through pinned JSR CLI 0.14.3,
 whose release downloader verifies its embedded archive hash for Deno 2.6.7.
 The real initial JSR dry-run performs full source/type/slow-type checks with
 `pkgJsonPath=null`. No Node compatibility `--no-check`, slow-type exemption,

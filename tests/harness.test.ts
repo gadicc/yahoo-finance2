@@ -103,7 +103,7 @@ test("thenables complete before cleanup and thrown undefined still fails", async
       order.push("finish");
     });
     return {
-      // biome-ignore lint/suspicious/noThenProperty: This fixture deliberately tests PromiseLike assimilation before cleanup.
+      // This fixture deliberately tests PromiseLike assimilation before cleanup.
       then(resolve: () => void) {
         order.push("body");
         resolve();
@@ -250,7 +250,8 @@ test("fake clocks preserve timer order, cancellation, intervals, and Date", () =
   }, 10);
   time.tick(10);
   clearInterval(interval);
-  expect(order).toEqual(["interval", "interval", "first", "second"]);
+  // At 10ms, Bun runs the two original timeouts before the rescheduled interval.
+  expect(order).toEqual(["interval", "first", "second", "interval"]);
   expect(Date.now()).toBe(start + 10);
   setTimeout(() => {
     order.push("last");
@@ -310,7 +311,7 @@ test("sync ticks defer native microtasks and disposal survives timer errors", as
   );
   const first = new FakeTime(100);
   first.restore();
-  using second = new FakeTime(200);
+  using _second = new FakeTime(200);
   first.restore(); // An old disposer must not uninstall the next clock.
   expect(Date.now()).toBe(200);
 });
