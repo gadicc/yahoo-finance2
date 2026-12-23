@@ -541,7 +541,13 @@ test("compiler inputs reject imported JSON/source/schema links and escapes while
         `src/lib/${name}`,
         readFileSync(path.join(repository, "src/lib", name), "utf8"),
       );
-    put("package.json", '{"private":true,"type":"module"}');
+    const manifest = JSON.parse(
+      readFileSync(path.join(repository, "package.json"), "utf8"),
+    );
+    // A compatible pin can be newer than the published lower bound.
+    manifest.dependencies.zod = "0.4.7";
+    metadata.imports.zod = "npm:zod@^0.4.0";
+    put("package.json", JSON.stringify(manifest));
     put("deno.json", JSON.stringify(metadata));
     put("src/index.ts", index);
     put("src/payload.json", payload);
@@ -569,6 +575,18 @@ test("compiler inputs reject imported JSON/source/schema links and escapes while
         readdirSync(clone).filter((name) => name.startsWith(".yf-npm-build-")),
       ).toEqual([]);
     };
+    manifest.dependencies.zod = "0.5.0";
+    put("package.json", JSON.stringify(manifest));
+    refuses(
+      "Incompatible dependency zod: npm range ^0.4.0 must include root pin 0.5.0",
+    );
+    manifest.dependencies.zod = "0.4.7";
+    const types = manifest.devDependencies["@types/json-schema"];
+    delete manifest.devDependencies["@types/json-schema"];
+    put("package.json", JSON.stringify(manifest));
+    refuses("Incompatible dependency @types/json-schema");
+    manifest.devDependencies["@types/json-schema"] = types;
+    put("package.json", JSON.stringify(manifest));
     const external = path.join(scratch, "external.json");
     writeFileSync(
       external,

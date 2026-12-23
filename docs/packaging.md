@@ -26,7 +26,10 @@ The root manifest stays private. Public npm ranges come from the retained
 production mappings, with Node >=22.0.0 and Bun >=1.4.3 engines. Runtime dependencies
 are tough-cookie, tough-cookie-file-store, MCP SDK and zod. `@types/json-schema`
 remains a declaration dependency; the JavaScript json-schema package and
-test-only fetch-mock-cache are not shipped runtime dependencies.
+test-only fetch-mock-cache are not shipped runtime dependencies. The builder
+checks that each npm caret range includes the exact root pin used for JSR,
+including the public JSON schema types. When updating a pin beyond its range,
+update the corresponding mappings in `deno.json` in the same change.
 
 The explicit package allowlist includes the output trees, LICENSE, README and
 `skills/`. It excludes original non-declaration TS, fixtures, tests, tool graphs,

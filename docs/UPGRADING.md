@@ -128,6 +128,10 @@ executable binding still requires a token or the explicit unsafe opt-out.
 
 ### Scoped executable diagnostics
 
+On Node 22.0 through 22.11, importing the npm ESM package or starting the CLI
+can print an `ExperimentalWarning` about JSON modules to stderr. The command
+can still succeed. Use Node 22.12 or later if you need quiet stderr.
+
 Cookie preparation/load/close failures and synchronous cookie-parser warnings
 use fixed diagnostics. MCP unknown-option errors omit the supplied assignment,
 configured startup tokens are redacted and HTTP listen failures use a fixed
@@ -153,8 +157,8 @@ Workers host evidence takes precedence over Node compatibility globals.
 Incidental Bun/Deno objects cannot override a mismatching Node host, and throwing
 optional getters act as unavailable APIs. Terminal behavior uses the selected
 host's API. Detection remains a heuristic over mutable globals. The constructor
-continues warning rather than throwing for unsupported runtimes; supported floors
-are unchanged. See [runtime security](runtime-security.md) and
+continues to warn on unsupported runtimes. The new Bun minimum is 1.4.3.
+See [runtime security](runtime-security.md) and
 [platform qualifications](platforms.md).
 
 <a name="from-v3-to-v4"></a>

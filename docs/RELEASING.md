@@ -15,7 +15,9 @@ retain their named prerelease channels. The Release workflow keeps its original
 push filters, manual trigger, branch-ref guard and noncanceling concurrency.
 [Workflow policy](./workflow-policy.md) describes eligibility. Reusable Tests,
 including its Linux/macOS/Windows native matrix, must succeed before publishing.
-A local synthetic check does not establish that a future workflow run will pass.
+The Codecov upload is also required. An upload or OIDC outage blocks publication
+until the workflow succeeds. Before promoting `dev`, check that the commits
+since the last release still include the migration's breaking change marker.
 
 The publisher uses `ubuntu-24.04`, whose setup provisions the strict test guard,
 Node 24.21.0 as its controller,

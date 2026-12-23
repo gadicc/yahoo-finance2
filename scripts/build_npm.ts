@@ -374,6 +374,37 @@ function schemaFiles(directory: string): string[] {
   return result;
 }
 
+// Keep the builder's Bun API local to this module, outside consumer types.
+declare const Bun: {
+  semver: { satisfies(version: string, range: string): boolean };
+};
+
+/** Every npm range must admit the exact version staged for JSR. */
+function checkDependencyRanges(ranges: Record<string, string>) {
+  const manifest = path.join(repository, "package.json");
+  ownedInput(manifest);
+  const root = JSON.parse(readFileSync(manifest, "utf8"));
+  const pins: Record<string, string> = {
+    ...root.dependencies,
+    "@types/json-schema": root.devDependencies?.["@types/json-schema"],
+  };
+  for (const name of new Set([...Object.keys(pins), ...Object.keys(ranges)])) {
+    const pin = pins[name];
+    const range = ranges[name];
+    if (
+      typeof pin !== "string" ||
+      !/^\d+\.\d+\.\d+$/.test(pin) ||
+      typeof range !== "string" ||
+      !/^\^\d+\.\d+\.\d+$/.test(range) ||
+      !Bun.semver.satisfies(pin, range)
+    ) {
+      throw new Error(
+        `Incompatible dependency ${name}: npm range ${range} must include root pin ${pin}`,
+      );
+    }
+  }
+}
+
 export function buildNpm(options: BuildOptions = {}): string {
   const output = path.resolve(options.outDir ?? path.join(repository, "npm"));
   validateOutput(output);
@@ -515,6 +546,16 @@ export function buildNpm(options: BuildOptions = {}): string {
       sourceMetadata.imports["@modelcontextprotocol/sdk/client/index.js"];
     if (!/^npm:@modelcontextprotocol\/sdk@[^/]+\/client\/index\.js$/.test(sdk))
       throw new Error("Unsupported SDK dependency mapping");
+    const dependencies = {
+      "tough-cookie": dependency("tough-cookie"),
+      "tough-cookie-file-store": dependency("tough-cookie-file-store"),
+      "@modelcontextprotocol/sdk": sdk
+        .slice("npm:@modelcontextprotocol/sdk@".length)
+        .replace(/\/client\/index\.js$/, ""),
+      zod: dependency("zod"),
+      "@types/json-schema": dependency("@types/json-schema"),
+    };
+    checkDependencyRanges(dependencies);
     json(path.join(staging, "package.json"), {
       name: "yahoo-finance2",
       version,
@@ -556,15 +597,7 @@ export function buildNpm(options: BuildOptions = {}): string {
         "yahoo-finance-mcp": "./esm/bin/yahoo-finance-mcp.js",
       },
       files: ["esm/", "script/", "LICENSE", "README.md", "skills/"],
-      dependencies: {
-        "tough-cookie": dependency("tough-cookie"),
-        "tough-cookie-file-store": dependency("tough-cookie-file-store"),
-        "@modelcontextprotocol/sdk": sdk
-          .slice("npm:@modelcontextprotocol/sdk@".length)
-          .replace(/\/client\/index\.js$/, ""),
-        zod: dependency("zod"),
-        "@types/json-schema": dependency("@types/json-schema"),
-      },
+      dependencies,
     });
     for (const name of ["LICENSE", "README.md", "skills"])
       copyTree(path.join(repository, name), path.join(staging, name));
