@@ -173,9 +173,11 @@ library instances within each file, including cookie/crumb requests, with at
 least three seconds between request starts. Set `FETCH_DEVEL_RECACHE_INTERVAL`
 in milliseconds to change the delay. Cached responses remain immediate. A live
 HTTP 429 is rejected before writing a fixture and stops the run, even if the
-current test catches the error. The workflow also checks the log and changed/new
-fixtures before staging, committing, or pushing any fixture changes. Other test
-failures continue to capture response drift.
+current test catches the error. A live HTTP 5xx fails that request without
+overwriting the fixture, and the batch continues. Before staging any changes,
+the workflow checks the log for rate limits and rejects new or modified fixtures
+with HTTP 429 or 5xx responses. Other test failures continue to capture response
+drift.
 
 The abort diagnostics include the current test file, endpoint, observation time,
 `Retry-After` when supplied, and whether the request supplied a cookie header

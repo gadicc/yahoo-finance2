@@ -39,7 +39,7 @@ function reportRecacheStats() {
 const fetchCache = createFetchCache({
   Store,
   // Wrap the network fetch inside the cache so replay is neither delayed nor
-  // aborted, and a live 429 is rejected before fetch-mock-cache can store it.
+  // aborted, and live 429 and 5xx responses cannot overwrite fixtures.
   fetch: recacheFetch ?? originalFetch,
   // Cached Set-Cookie headers rebuild the cookie jar during replay. Preserve
   // those while retaining the default redaction policy for request headers.

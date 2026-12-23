@@ -1,4 +1,4 @@
-/** Reject rate-limited recache runs before any fixtures are staged or pushed. */
+/** Detect rate limits even when no fixture was written. */
 export function hasRateLimitLog(log: string): boolean {
   // ANSI color codes can appear between "status" and its numeric value.
   // deno-lint-ignore no-control-regex
@@ -7,11 +7,20 @@ export function hasRateLimitLog(log: string): boolean {
     .test(plain);
 }
 
-export function isRateLimitedFixture(fixture: unknown): boolean {
-  return typeof fixture === "object" && fixture !== null &&
-    "response" in fixture && typeof fixture.response === "object" &&
-    fixture.response !== null && "status" in fixture.response &&
-    fixture.response.status === 429;
+/** Never stage a rate limit or an upstream server error as response drift. */
+export function blockedFixtureStatus(fixture: unknown): number | undefined {
+  if (
+    typeof fixture !== "object" || fixture === null || !("response" in fixture)
+  ) return;
+  const { response } = fixture;
+  if (
+    typeof response !== "object" || response === null || !("status" in response)
+  ) return;
+  const { status } = response;
+  if (
+    status === 429 ||
+    (typeof status === "number" && status >= 500 && status < 600)
+  ) return status;
 }
 
 if (import.meta.main) {
@@ -20,19 +29,16 @@ if (import.meta.main) {
     throw new Error("Expected the recache log path and changed fixtures");
   }
 
-  let rateLimited = hasRateLimitLog(await Deno.readTextFile(logPath));
+  let blocked = hasRateLimitLog(await Deno.readTextFile(logPath));
+  if (blocked) console.error("Yahoo rate-limited the recache run.");
   for (const path of fixturePaths) {
     const fixture: unknown = JSON.parse(await Deno.readTextFile(path));
-    if (isRateLimitedFixture(fixture)) {
-      console.error(`HTTP 429 recorded in ${path}`);
-      rateLimited = true;
+    const status = blockedFixtureStatus(fixture);
+    if (status !== undefined) {
+      console.error(`HTTP ${status} recorded in ${path}`);
+      blocked = true;
     }
   }
 
-  if (rateLimited) {
-    console.error(
-      "Yahoo rate-limited the recache run; do not commit or push fixtures.",
-    );
-    Deno.exit(1);
-  }
+  if (blocked) Deno.exit(1);
 }

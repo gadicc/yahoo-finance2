@@ -186,7 +186,7 @@ jobs:
 
           echo "status=$status" >> "$GITHUB_OUTPUT"
 
-      - name: Reject rate-limited recache results
+      - name: Reject rate limits and HTTP 5xx fixtures
         if: steps.baseline.outputs.passed == 'true'
         shell: bash
         run: |
@@ -201,7 +201,7 @@ jobs:
             {
               echo "## Yahoo fixture recache aborted"
               echo
-              echo "The rate-limit check failed. Inspect the log for HTTP 429 responses or unreadable fixtures."
+              echo "Check the log for rate limits, HTTP 5xx fixtures, or unreadable fixtures."
               echo "No fixtures were staged, committed, or pushed."
             } >> "$GITHUB_STEP_SUMMARY"
             exit 1

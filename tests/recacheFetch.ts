@@ -155,6 +155,13 @@ export function createRecacheFetch(
         await response.body?.cancel();
         throw rateLimit;
       }
+      // Keep the previous fixture intact, but let unrelated requests continue.
+      if (response.status >= 500 && response.status < 600) {
+        await response.body?.cancel();
+        throw new Error(
+          `Yahoo recache skipped HTTP ${response.status} for ${endpoint}`,
+        );
+      }
       // Do not reuse HTTP errors or session-changing responses. Buffer successful
       // data so every consumer gets an independent body and fixture-write choice.
       if (key && response.ok && !response.headers.has("set-cookie")) {

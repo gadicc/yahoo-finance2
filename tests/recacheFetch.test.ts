@@ -143,7 +143,7 @@ Deno.test("recache leaves auth flows, POST bodies, errors, and new cookies uncac
     const request = input instanceof Request ? input : new Request(input, init);
     if (request.method === "POST") bodies.push(await request.text());
     if (request.url.includes("error")) {
-      return new Response("upstream error", { status: 503 });
+      return new Response("not found", { status: 404 });
     }
     if (request.url.includes("new-cookie")) {
       return new Response("session", { headers: { "set-cookie": "A3=new" } });
@@ -340,6 +340,28 @@ Deno.test("recache fetch can continue after an ordinary network failure", async 
     "connection failed",
   );
   expect((await fetch("https://example.com/two")).status).toBe(200);
+});
+
+Deno.test("recache preserves the previous fixture on server errors and continues", async () => {
+  const statuses = [404, 500, 503, 599, 200];
+  const fetch = createRecacheFetch(
+    () => Promise.resolve(new Response(null, { status: statuses.shift() })),
+    0,
+  );
+  const cache = createFetchCache({ Store: MemoryStore, fetch });
+  const url = "https://query2.finance.yahoo.com/v10/finance/quoteSummary/QQQ";
+  const id = "quoteSummary-secFilings-QQQ";
+  cache.once({ id, mode: "record" });
+  expect((await cache(url, {})).status).toBe(404);
+  for (const status of [500, 503, 599]) {
+    cache.once({ id, mode: "record" });
+    await expect(cache(url, {})).rejects.toThrow(`HTTP ${status}`);
+    cache.once({ id, mode: "replay" });
+    expect((await cache(url, {})).status).toBe(404);
+  }
+  cache.once({ id, mode: "record" });
+  expect((await cache(url, {})).status).toBe(200);
+  expect(fetch.getStats()[0].requests).toBe(5);
 });
 
 Deno.test("recache cache rejects rate limits before storing and preserves replay", async () => {

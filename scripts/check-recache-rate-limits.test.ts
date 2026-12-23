@@ -1,7 +1,7 @@
 import { expect } from "@std/expect";
 import {
+  blockedFixtureStatus,
   hasRateLimitLog,
-  isRateLimitedFixture,
 } from "./check-recache-rate-limits.ts";
 
 Deno.test("recache guard catches rate limits in logs even without a written fixture", () => {
@@ -32,9 +32,15 @@ Deno.test("recache guard permits schema drift and unrelated numbers", () => {
   }
 });
 
-Deno.test("recache guard catches a cached 429 even if the log omits it", () => {
-  expect(isRateLimitedFixture({ response: { status: 429 } })).toBe(true);
-  expect(isRateLimitedFixture({ response: { status: 200 } })).toBe(false);
-  expect(isRateLimitedFixture({ response: { status: 404 } })).toBe(false);
-  expect(isRateLimitedFixture(null)).toBe(false);
+Deno.test("recache guard catches cached rate limits and server errors even if the log omits them", () => {
+  for (const status of [429, 500, 502, 503, 599]) {
+    expect(blockedFixtureStatus({ response: { status } })).toBe(status);
+  }
+});
+
+Deno.test("recache guard permits other fixture statuses including expected 404s", () => {
+  for (const status of [200, 404, 499, 600]) {
+    expect(blockedFixtureStatus({ response: { status } })).toBeUndefined();
+  }
+  expect(blockedFixtureStatus(null)).toBeUndefined();
 });
