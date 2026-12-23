@@ -51,7 +51,11 @@ test("capture stages current local bytes privately and atomically publishes only
       fixture({ error: "unavailable" }, 503),
     );
     const result = await publishStage(stage);
-    expect(result).toEqual({ published: 2, rejected: ["server-error"] });
+    expect(result).toEqual({
+      published: 2,
+      rejected: ["server-error"],
+      newRejections: ["server-error"],
+    });
     expect(
       JSON.parse(await readFile(join(originals, "local.json"), "utf8")).response
         .bodyJson,
@@ -61,7 +65,16 @@ test("capture stages current local bytes privately and atomically publishes only
       "local.json",
       "updated.json",
     ]);
-    expect((await publishStage(stage)).published).toBe(0);
+    expect(await publishStage(stage)).toEqual({
+      published: 0,
+      rejected: ["server-error"],
+      newRejections: [],
+    });
+    await writeFile(
+      join(stage.fixtureRoot, "transient.json"),
+      fixture({ changed: true }, 503),
+    );
+    expect((await publishStage(stage)).newRejections).toEqual(["server-error"]);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

@@ -15,6 +15,7 @@ import { projectIt as test } from "../tests/helpers/runner.ts";
 import { parseRecacheArguments, runRecache } from "./recache-tests.ts";
 import { runBaseline } from "./recache/baseline.ts";
 import {
+  formatRecacheFailures,
   recacheInventory,
   selectRecacheFiles,
 } from "./recache/orchestrator.ts";
@@ -288,6 +289,17 @@ for (const scenario of ["success", "drift", "limited"]) {
   });
 }
 
+test("recache keeps the first 40 failures and summarizes the remainder", () => {
+  const failures = Array.from(
+    { length: 42 },
+    (_, index) => `- file ${index + 1}`,
+  );
+  const output = formatRecacheFailures(failures);
+  expect(output).toContain("### Recache failures (42)\n\n- file 1\n");
+  expect(output.endsWith("- file 40\n- 2 more failures omitted\n")).toBe(true);
+  expect(output).not.toContain("- file 41");
+});
+
 test("a shared stage rejection fails the run without blaming later successful files", async () => {
   const root = await sandbox();
   const logs: string[] = [];
@@ -311,6 +323,23 @@ test("a shared stage rejection fails the run without blaming later successful fi
       join(root, "src", "status429.test.ts"),
       'import { test } from "bun:test"; test("success", () => {});',
     );
+    await writeFile(
+      join(root, "src", "long" + "x".repeat(180) + ".test.ts"),
+      'import { test } from "bun:test"; test("success", () => {});',
+    );
+    await writeFile(
+      join(root, "src", "third.test.ts"),
+      `
+      import { test } from "bun:test";
+      import { writeFileSync } from "node:fs";
+      import { captureSession } from ${JSON.stringify(session)};
+      test("another invalid capture", () => {
+        if (process.env.FMC_CACHE_MODE === "replay") return;
+        writeFileSync(captureSession().fixtureRoot + "/other.json", "PRIVATE_BODY");
+        throw Error("PRIVATE_FAILURE");
+      });
+    `,
+    );
     expect(
       await runRecache(parseRecacheArguments(["--live"], "0"), {
         root,
@@ -321,13 +350,17 @@ test("a shared stage rejection fails the run without blaming later successful fi
       }),
     ).toBe(1);
     const output = logs.join("\n");
-    expect(output).toContain("Recaching file 2/2");
-    expect(output).toContain("### Recache failures (1)");
+    expect(output).toContain("Recaching file 2/4 (file #2)");
+    expect(output).not.toContain("longxxxx");
+    expect(output).toContain("### Recache failures (2)");
     expect(output).toContain(
-      "- src/first.test.ts (exit 0) first fixture rejection",
+      "- src/first.test.ts (exit 0) fixture rejected (invalid-capture)",
+    );
+    expect(output).toContain(
+      "- src/third.test.ts (exit 1) capture failed, fixture rejected (invalid-capture)",
     );
     expect(output).not.toContain("status429");
-    expect(output).not.toContain("PRIVATE_BODY");
+    expect(output).not.toContain("PRIVATE_");
     expect(await readdir(join(root, "tests", "fixtures", "http"))).toEqual([]);
   } finally {
     await rm(root, { recursive: true, force: true });

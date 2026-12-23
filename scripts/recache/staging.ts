@@ -21,6 +21,7 @@ export interface FixtureStage {
   fixtureRoot: string;
   originals: Map<string, string>;
   baseline: Map<string, string>;
+  previousRejections: Set<string>;
 }
 
 /** Copy current bytes, including earlier local edits, into a private capture tree. */
@@ -43,7 +44,13 @@ export async function stageFixtures(
     await writeFile(destination, bytes, { mode: 0o600, flag: "wx" });
     baseline.set(destination, hash);
   }
-  return { originalRoot, fixtureRoot, originals, baseline };
+  return {
+    originalRoot,
+    fixtureRoot,
+    originals,
+    baseline,
+    previousRejections: new Set(),
+  };
 }
 
 export function protectedGenericFixture(name: string): boolean {
@@ -95,6 +102,7 @@ async function unchangedDestination(
 export interface PublishResult {
   published: number;
   rejected: string[];
+  newRejections: string[];
 }
 
 /**
@@ -109,7 +117,20 @@ export async function publishStage(
 ): Promise<PublishResult> {
   const after = await snapshotFixtures(stage.fixtureRoot);
   const paths = new Set([...stage.baseline.keys(), ...after.keys()]);
-  const result: PublishResult = { published: 0, rejected: [] };
+  const result: PublishResult = {
+    published: 0,
+    rejected: [],
+    newRejections: [],
+  };
+  // Keep validating every staged file. Only deduplicate the diagnostics for
+  // identical failures carried over from the preceding capture.
+  const currentRejections = new Set<string>();
+  function reject(path: string, reason: string) {
+    result.rejected.push(reason);
+    const key = JSON.stringify([path, after.get(path), reason]);
+    currentRejections.add(key);
+    if (!stage.previousRejections.has(key)) result.newRejections.push(reason);
+  }
   if (profile) {
     const prefix = `getCrumb-geo-${profile}-`;
     if (
@@ -117,7 +138,9 @@ export async function publishStage(
         name.startsWith(prefix),
       )
     ) {
-      return { published: 0, rejected: ["profile-already-exists"] };
+      reject(prefix, "profile-already-exists");
+      stage.previousRejections = currentRejections;
+      return result;
     }
   }
   for (const path of [...paths].sort()) {
@@ -133,39 +156,39 @@ export async function publishStage(
         ? !name.startsWith(`getCrumb-geo-${profile}-`)
         : protectedGenericFixture(name))
     ) {
-      result.rejected.push("protected-fixture");
+      reject(path, "protected-fixture");
       continue;
     }
     if (!after.has(path)) {
-      result.rejected.push("fixture-removal");
+      reject(path, "fixture-removal");
       continue;
     }
     let bytes: Buffer;
     try {
       bytes = await readFixtureBytes(path, true);
     } catch {
-      result.rejected.push("unsafe-staged-fixture");
+      reject(path, "unsafe-staged-fixture");
       continue;
     }
     if (digest(bytes) !== after.get(path)) {
-      result.rejected.push("stage-changed");
+      reject(path, "stage-changed");
       continue;
     }
     const reason = validateCapture(bytes, !!profile);
     if (reason) {
-      result.rejected.push(reason);
+      reject(path, reason);
       continue;
     }
     const destination = join(stage.originalRoot, name);
     if (!(await unchangedDestination(stage, destination))) {
-      result.rejected.push("local-fixture-changed");
+      reject(path, "local-fixture-changed");
       continue;
     }
     const temporary = join(stage.originalRoot, `.yf-capture-${randomUUID()}`);
     try {
       await writeFile(temporary, bytes, { mode: 0o600, flag: "wx" });
       if (!(await unchangedDestination(stage, destination))) {
-        result.rejected.push("local-fixture-changed");
+        reject(path, "local-fixture-changed");
         continue;
       }
       await rename(temporary, destination);
@@ -179,5 +202,6 @@ export async function publishStage(
       await rm(temporary, { force: true });
     }
   }
+  stage.previousRejections = currentRejections;
   return result;
 }

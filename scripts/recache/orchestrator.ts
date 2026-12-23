@@ -148,6 +148,15 @@ export function selectRecacheFiles(root: string, paths: string[]): string[] {
   return select(root, available, paths);
 }
 
+/** Keep early failures in the bounded log tail used by the workflow. */
+export function formatRecacheFailures(failures: string[]): string {
+  const limit = 40;
+  const lines = failures.slice(0, limit);
+  if (failures.length > limit)
+    lines.push(`- ${failures.length - limit} more failures omitted`);
+  return `\n### Recache failures (${failures.length})\n\n${lines.join("\n")}\n`;
+}
+
 export async function runRecache(
   options: RecacheOptions,
   dependencies: RecacheDependencies = {},
@@ -200,7 +209,6 @@ export async function runRecache(
       options.interval,
     );
     const failures: string[] = [];
-    let rejectionReported = false;
     const snapshots = new Map<string, RecacheEndpointStats[]>();
     let limitedFile: string | undefined;
     let previousBrokerStats: RecacheEndpointStats[] = [];
@@ -260,11 +268,9 @@ export async function runRecache(
           reasons.push("HTTP 429");
         } else if (result.timedOut) reasons.push("capture timed out");
         else if (result.code !== 0) reasons.push("capture failed");
-        // Rejected files stay in the shared stage and can be seen again after
-        // unrelated tests. Only attribute the first rejection to a file.
-        if (published.rejected.length && !rejectionReported) {
-          reasons.push("first fixture rejection");
-          rejectionReported = true;
+        if (published.newRejections.length) {
+          const categories = [...new Set(published.newRejections)];
+          reasons.push(`fixture rejected (${categories.join(", ")})`);
         }
         if (reasons.length) {
           const detail = `- ${label} (exit ${result.code}) ${reasons.join(", ")}`;
@@ -277,14 +283,7 @@ export async function runRecache(
         if (limitedFile) break;
       }
       log(formatRecacheStats(mergeRecacheStats(snapshots.values())));
-      // Keep early failures in the bounded log tail used by the workflow.
-      if (failures.length) {
-        const limit = 40;
-        log(`\n### Recache failures (${failures.length})\n`);
-        for (const line of failures.slice(0, limit)) log(line);
-        if (failures.length > limit)
-          log(`- ${failures.length - limit} more failures omitted`);
-      }
+      if (failures.length) log(formatRecacheFailures(failures));
       if (limitedFile)
         log(
           "Recache ABORTED: HTTP 429; no further test files started. Exit status: 1.",
