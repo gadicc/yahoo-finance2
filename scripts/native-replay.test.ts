@@ -429,6 +429,54 @@ test("POSIX cancellation force-kills TERM-ignoring groups before the close watch
   }
 });
 
+test("Darwin post-close EPERM requires confirmation that the group disappeared", async () => {
+  for (const scenario of [
+    "gone",
+    "denied",
+    "live",
+    "unknown",
+    "earlier failure",
+  ]) {
+    const child = fakeChild();
+    const controller = new AbortController();
+    const denied = Object.assign(new Error("group denied"), { code: "EPERM" });
+    const earlier = new Error("initial termination failed");
+    const signals: NodeJS.Signals[] = [];
+    let probes = 0;
+    child.kill = () => true;
+    const result = waitNativeChild(child, controller.signal, 5000, {
+      platform: "darwin",
+      signalGroup: (_, signal) => {
+        signals.push(signal);
+        if (signal === "SIGKILL") throw denied;
+        child.emit("close", null, "SIGTERM");
+        if (scenario === "earlier failure") throw earlier;
+      },
+      probeGroup: (pid) => {
+        expect(pid).toBe(123);
+        probes++;
+        if (scenario === "live") return;
+        if (scenario === "unknown") throw new Error("probe failed");
+        if (scenario === "gone" && probes === 2)
+          throw Object.assign(new Error("gone"), { code: "ESRCH" });
+        throw denied;
+      },
+    });
+    controller.abort();
+    if (scenario === "gone") {
+      await expect(result).resolves.toEqual({ code: 143, timeout: false });
+      expect(probes).toBe(2);
+    } else if (scenario === "earlier failure") {
+      await expect(result).rejects.toBe(earlier);
+      expect(probes).toBe(0);
+    } else {
+      await expect(result).rejects.toBe(denied);
+      expect(probes).toBe(scenario === "denied" ? 5 : 1);
+    }
+    expect(signals).toEqual(["SIGTERM", "SIGKILL"]);
+  }
+});
+
 test("unverified close destroys only owned pipes and bounds a held-stderr controller", async () => {
   for (const throwingGetter of [false, true]) {
     const child = fakeChild();

@@ -145,6 +145,30 @@ interface NativeWaitControls {
   killTimeout?: number;
   terminateWindows?: (child: ChildProcess) => void;
   signalGroup?: (pid: number, signal: NodeJS.Signals) => void;
+  probeGroup?: (pid: number) => void;
+}
+
+// Darwin's killpg1 can return EPERM for a group containing only zombies.
+// After close, wait briefly for the group to disappear. Signal zero never
+// kills a process, even if the numeric group ID has since been reused.
+async function groupDisappeared(
+  pid: number,
+  probe = (id: number): void => {
+    process.kill(-id, 0);
+  },
+): Promise<boolean> {
+  for (const delay of [10, 20, 40, 80, 160]) {
+    await new Promise((resolve) => setTimeout(resolve, delay));
+    try {
+      probe(pid);
+      return false;
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code;
+      if (code === "ESRCH") return true;
+      if (code !== "EPERM") return false;
+    }
+  }
+  return false;
 }
 
 /** A failed native cleanup must settle visibly even if close never arrives. */
@@ -255,7 +279,13 @@ export async function waitNativeChild(
       try {
         group(child.pid, "SIGKILL");
       } catch (error) {
-        cleanupError ??= error;
+        if (
+          platform !== "darwin" ||
+          cleanupError ||
+          (error as NodeJS.ErrnoException).code !== "EPERM" ||
+          !(await groupDisappeared(child.pid, controls.probeGroup))
+        )
+          cleanupError ??= error;
       }
     }
   }

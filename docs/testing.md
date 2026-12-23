@@ -100,7 +100,9 @@ including failed or handled aborted runs; they do not prevent writes or roll
 back user work. Hard termination can bypass the final comparison. The store
 rejects linked fixtures and nonportable/traversing/reserved filename IDs.
 
-POSIX native cleanup uses a dedicated process group. Windows uses bounded
+POSIX native cleanup uses a dedicated process group. On macOS a final
+post-close `EPERM` triggers up to five signal-zero probes over 310 ms. Only
+`ESRCH` confirms disappearance. Earlier failures remain fatal. Windows uses bounded
 `taskkill /PID /T /F` and stream-close deadlines. Failure reports cleanup
 uncertainty rather than claiming every descendant was terminated. Forced Windows
 termination is not interactive Ctrl-C or guaranteed finally-hook execution.
