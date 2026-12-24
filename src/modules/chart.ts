@@ -132,6 +132,12 @@
  * **Intervals**: Intraday intervals (1m, 5m, etc.) have limited historical availability
  * (~60 days for 1-minute data). Daily and longer intervals have extensive history.
  *
+ * **Daily timestamps** follow Yahoo's response. Depending on the requested range,
+ * the same session may be timestamped at market open or at the last trade.
+ * The timestamp alone does not tell you when the close became final. To display
+ * the date in the exchange's time zone, use
+ * `new Intl.DateTimeFormat("en-GB", { timeZone: result.meta.exchangeTimezoneName }).format(quote.date)`.
+ *
  * **Market Hours**: Pre/post market data is included by default but may not be
  * available for all symbols or time periods.
  *
