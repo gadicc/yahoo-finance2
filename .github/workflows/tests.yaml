@@ -19,7 +19,7 @@ permissions:
 jobs:
   tests:
     name: Tests
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
       contents: read
@@ -53,7 +53,7 @@ jobs:
   coverage:
     name: Complete coverage
     needs: [tests, native-platforms]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -96,7 +96,7 @@ jobs:
   codecov:
     name: Codecov
     needs: coverage
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     # Fork/Dependabot PRs retain the artifact but never require an OIDC upload.
     if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
@@ -124,7 +124,7 @@ jobs:
 
   cloudflare-workers:
     name: Cloudflare Workers
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
       contents: read
