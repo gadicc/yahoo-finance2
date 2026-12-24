@@ -34,8 +34,9 @@ describe("createYahooFinance", () => {
     expect("onlyA" in second).toBe(false);
     expect(new A()._opts.YF_QUERY_HOST).toBe("a.example");
     expect(second._opts.YF_QUERY_HOST).toBe("b.example");
-    expect(new A({ YF_QUERY_HOST: "override.example" })._opts.YF_QUERY_HOST)
-      .toBe("override.example");
+    expect(
+      new A({ YF_QUERY_HOST: "override.example" })._opts.YF_QUERY_HOST,
+    ).toBe("override.example");
     expect(first instanceof A).toBe(true);
     expect(first instanceof B).toBe(false);
     expect(first instanceof Base).toBe(true);
@@ -71,9 +72,12 @@ describe("createYahooFinance", () => {
     expect(strict._opts.validation?.allowAdditionalProps).toBe(false);
     expect(strict._env.fetchDevel).toBeDefined();
     expect(new Strict()._env.fetchDevel).toBe(strict._env.fetchDevel);
-    for (
-      const client of [before, new Plain(), new Later(), new DefaultClient()]
-    ) {
+    for (const client of [
+      before,
+      new Plain(),
+      new Later(),
+      new DefaultClient(),
+    ]) {
       expect(client._opts.validation?.allowAdditionalProps).toBe(true);
       expect(client._env.fetchDevel).toBeUndefined();
     }

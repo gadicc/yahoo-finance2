@@ -442,9 +442,8 @@ export default async function historical(
     symbol: string,
     options: ChartOptionsWithReturnArray,
     moduleOptions: ModuleOptionsWithValidateTrue,
-  ) => Promise<ChartResultArray> = typeof this.chart === "function"
-    ? this.chart
-    : chart;
+  ) => Promise<ChartResultArray> =
+    typeof this.chart === "function" ? this.chart : chart;
   const result = await getChart.call(this, symbol, chartQueryOpts, {
     ...moduleOptions,
     validateResult: true,

@@ -9,9 +9,7 @@ type Notice = {
 };
 
 export type NOTICE_IDS =
-  | "yahooSurvey"
-  | "ripHistorical"
-  | "quoteSummaryFinancialStatements";
+  "yahooSurvey" | "ripHistorical" | "quoteSummaryFinancialStatements";
 
 const notices: Record<NOTICE_IDS, Notice> = {
   quoteSummaryFinancialStatements: {

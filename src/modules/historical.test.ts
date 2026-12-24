@@ -74,43 +74,35 @@ describe("historical", () => {
     ).rejects.toThrow(/invalid date provided/);
   });
 
-  it(
-    "validates dividends without a registered chart module (#557)",
-    async (t, onFinish) => {
-      const HistoryOnly = createTestYahooFinance({ modules: { historical } });
-      const client = new HistoryOnly({ suppressNotices: ["ripHistorical"] });
-      expect("chart" in client).toBe(false);
-      const rows = await client.historical(
-        "MSFT",
-        {
-          period1: "2021-02-01",
-          period2: "2022-01-31",
-          events: "dividends",
+  it("validates dividends without a registered chart module (#557)", async (t, onFinish) => {
+    const HistoryOnly = createTestYahooFinance({ modules: { historical } });
+    const client = new HistoryOnly({ suppressNotices: ["ripHistorical"] });
+    expect("chart" in client).toBe(false);
+    const rows = await client.historical(
+      "MSFT",
+      {
+        period1: "2021-02-01",
+        period2: "2022-01-31",
+        events: "dividends",
+      },
+      {
+        devel: {
+          id: "historical-via-chart-MSFT-dividends-2021-02-01-to-2022-01-31",
+          t,
+          onFinish,
         },
-        {
-          devel: {
-            id: "historical-via-chart-MSFT-dividends-2021-02-01-to-2022-01-31",
-            t,
-            onFinish,
-          },
-        },
-      );
-      expect(rows.map((row) => row.dividends)).toEqual([
-        0.56,
-        0.56,
-        0.56,
-        0.62,
-      ]);
-    },
-  );
+      },
+    );
+    expect(rows.map((row) => row.dividends)).toEqual([0.56, 0.56, 0.56, 0.62]);
+  });
 
   it("calls a custom chart with the historical client as its receiver", async () => {
-    let receiver: unknown;
+    const receivers: unknown[] = [];
     const Custom = createTestYahooFinance({
       modules: {
         historical,
         chart(this: unknown) {
-          receiver = this;
+          receivers.push(this);
           return Promise.resolve({ quotes: [] });
         },
       },
@@ -121,7 +113,8 @@ describe("historical", () => {
       period2: "2022-01-31",
     });
     expect(rows).toEqual([]);
-    expect(receiver).toBe(client);
+    expect(receivers).toHaveLength(1);
+    expect(receivers[0]).toBe(client);
   });
 
   it("splits pass validation (#557)", async (t, onFinish) => {
