@@ -8,9 +8,20 @@ type Notice = {
   onceOnly?: boolean;
 };
 
-export type NOTICE_IDS = "yahooSurvey" | "ripHistorical";
+export type NOTICE_IDS =
+  | "yahooSurvey"
+  | "ripHistorical"
+  | "quoteSummaryFinancialStatements";
 
 const notices: Record<NOTICE_IDS, Notice> = {
+  quoteSummaryFinancialStatements: {
+    id: "quoteSummaryFinancialStatements",
+    text:
+      "Yahoo returns incomplete balance sheets, income statements and cash flow statements " +
+      "through quoteSummary(). Use fundamentalsTimeSeries() for detailed financial statements.",
+    level: "warn",
+    onceOnly: true,
+  },
   yahooSurvey: {
     id: "yahooSurvey",
     text:

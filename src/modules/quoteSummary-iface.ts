@@ -15,10 +15,14 @@
 export interface QuoteSummaryResult {
   [key: string]: unknown;
   assetProfile?: AssetProfile;
+  /** @deprecated Use fundamentalsTimeSeries with module "balance-sheet" and type "annual". */
   balanceSheetHistory?: BalanceSheetHistory;
+  /** @deprecated Use fundamentalsTimeSeries with module "balance-sheet" and type "quarterly". */
   balanceSheetHistoryQuarterly?: BalanceSheetHistory;
   calendarEvents?: CalendarEvents;
+  /** @deprecated Use fundamentalsTimeSeries with module "cash-flow" and type "annual". */
   cashflowStatementHistory?: CashflowStatementHistory;
+  /** @deprecated Use fundamentalsTimeSeries with module "cash-flow" and type "quarterly". */
   cashflowStatementHistoryQuarterly?: CashflowStatementHistory;
   defaultKeyStatistics?: DefaultKeyStatistics;
   earnings?: QuoteSummaryEarnings;
@@ -28,7 +32,9 @@ export interface QuoteSummaryResult {
   fundOwnership?: Ownership;
   fundPerformance?: FundPerformance;
   fundProfile?: FundProfile;
+  /** @deprecated Use fundamentalsTimeSeries with module "financials" and type "annual". */
   incomeStatementHistory?: IncomeStatementHistory;
+  /** @deprecated Use fundamentalsTimeSeries with module "financials" and type "quarterly". */
   incomeStatementHistoryQuarterly?: IncomeStatementHistory;
   indexTrend?: IndexTrend;
   industryTrend?: Trend;
@@ -107,6 +113,7 @@ export interface CompanyOfficer {
   unexercisedValue?: number;
 }
 
+/** @deprecated For detailed balance sheets use fundamentalsTimeSeries with module "balance-sheet". */
 export interface BalanceSheetHistory {
   [key: string]: unknown;
   balanceSheetStatements: BalanceSheetStatement[];
@@ -140,6 +147,7 @@ export interface CalendarEventsEarnings {
   defaultMethodology?: "nongaap" | "gaap";
 }
 
+/** @deprecated For detailed cash flows use fundamentalsTimeSeries with module "cash-flow". */
 export interface CashflowStatementHistory {
   cashflowStatements: CashflowStatement[];
   maxAge: number;
@@ -542,6 +550,7 @@ export interface FundProfileBrokerage {
   [key: string]: unknown;
 }
 
+/** @deprecated For detailed income statements use fundamentalsTimeSeries with module "financials". */
 export interface IncomeStatementHistory {
   [key: string]: unknown;
   incomeStatementHistory: IncomeStatementHistoryElement[];

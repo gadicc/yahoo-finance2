@@ -56,7 +56,6 @@ import type {
   ModuleOptionsWithValidateTrue,
   ModuleThis,
 } from "../lib/moduleCommon.ts";
-import type { YahooFinance } from "../createYahooFinance.ts";
 
 import { getTypedDefinitions } from "../lib/validate/index.ts";
 export type * from "./quoteSummary-iface.ts";
@@ -185,6 +184,15 @@ const queryOptionsDefaults = {
   modules: ["price", "summaryDetail"],
 };
 
+const statementModules = new Set<QuoteSummaryModules>([
+  "balanceSheetHistory",
+  "balanceSheetHistoryQuarterly",
+  "cashflowStatementHistory",
+  "cashflowStatementHistoryQuarterly",
+  "incomeStatementHistory",
+  "incomeStatementHistoryQuarterly",
+]);
+
 /**
  * Get comprehensive quote summary data with validation enabled.
  *
@@ -248,28 +256,6 @@ export default function quoteSummary(
   queryOptionsOverrides?: QuoteSummaryOptions,
   moduleOptions?: ModuleOptions,
 ): Promise<QuoteSummaryResult> {
-  const financeModules: QuoteSummaryModules[] = [
-    "balanceSheetHistory",
-    "balanceSheetHistoryQuarterly",
-    "cashflowStatementHistory",
-    "cashflowStatementHistoryQuarterly",
-    "incomeStatementHistory",
-    "incomeStatementHistoryQuarterly",
-  ];
-  const usedFinanceModules = financeModules.filter((m) =>
-    queryOptionsOverrides?.modules?.includes(m)
-  );
-  if (usedFinanceModules.length) {
-    // TODO https://github.com/gadicc/yahoo-finance2/issues/950
-    const yahooFinance = this as unknown as YahooFinance;
-
-    yahooFinance._opts.logger!.warn(
-      "QuoteSummary financial statements submodules like " +
-        usedFinanceModules.join(", ") +
-        " have provided almost no data since Nov 2024. Use `fundamentalsTimeSeries` instead.",
-    );
-  }
-
   return this._moduleExec({
     moduleName: "quoteSummary",
 
@@ -281,9 +267,14 @@ export default function quoteSummary(
       schemaKey: "#/definitions/QuoteSummaryOptions",
       defaults: queryOptionsDefaults,
       overrides: queryOptionsOverrides,
-      transformWith(options: QuoteSummaryOptions) {
+      transformWith: (options: QuoteSummaryOptions) => {
         if (options.modules === "all") {
           options.modules = quoteSummary_modules as Array<QuoteSummaryModules>;
+        } else if (
+          Array.isArray(options.modules) &&
+          options.modules.some((m) => statementModules.has(m))
+        ) {
+          this._notices.show("quoteSummaryFinancialStatements");
         }
         return options;
       },

@@ -8,9 +8,39 @@ Maintainers preparing v5: review the [next-major checklist](./next-major.md) and
 The listed date/share-count corrections are planned breaking changes, not
 changes already included in v4.
 
+- [Quote summary changes in v5](#quote-summary-changes-in-v5) (unreleased)
 - [From v3 to v4](#from-v3-to-v4) (2026)
 - [From v2 to v3](#from-v2-to-v3) (2025)
 - [From v1 to v2](#from-v1-to-v2) (2021)
+
+## Quote summary changes in v5
+
+### Financial statements
+
+Yahoo still returns some data for six deprecated `quoteSummary()` modules, but
+fields can be missing or contain placeholder zeros. Use
+`fundamentalsTimeSeries()` for detailed statements. It returns an array of
+periods. Choose `type: "annual"` for the first column or `type: "quarterly"` for
+the second.
+
+| Annual module              | Quarterly module                    | `fundamentalsTimeSeries` module |
+| -------------------------- | ----------------------------------- | ------------------------------- |
+| `balanceSheetHistory`      | `balanceSheetHistoryQuarterly`      | `"balance-sheet"`               |
+| `cashflowStatementHistory` | `cashflowStatementHistoryQuarterly` | `"cash-flow"`                   |
+| `incomeStatementHistory`   | `incomeStatementHistoryQuarterly`   | `"financials"`                  |
+
+```ts
+const rows = await yf.fundamentalsTimeSeries("AAPL", {
+  period1: "2022-01-01",
+  module: "balance-sheet",
+  type: "annual",
+});
+```
+
+Explicitly requesting any of the six modules warns once per client. To silence
+this warning, use
+`new YahooFinance({ suppressNotices: ["quoteSummaryFinancialStatements"] })`.
+Requesting `modules: "all"` remains quiet.
 
 <a name="from-v3-to-v4"></a>
 
@@ -68,8 +98,9 @@ Other notable changes:
 - Not specific to v3, but sometime back, Yahoo moved a lot of financial data
   from `quoteSummary` to
   [`fundamentalsTimeSeries`](https://jsr.io/@gadicc/yahoo-finance2/doc/modules/fundamentalsTimeSeries).
-  The old quoteSummaryry `balanceSheetHistory`, `cashFlowStatementHistory` and
-  `incomeStatementHistory` return very little data now.
+  The old `quoteSummary` modules `balanceSheetHistory`,
+  `cashflowStatementHistory` and `incomeStatementHistory` return very little
+  data now.
 
 - **If we missed anything out, please let us know!** Just open an issue.
 

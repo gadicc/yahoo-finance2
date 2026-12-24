@@ -87,19 +87,22 @@ Available modules:
 [`options`](https://jsr.io/@gadicc/yahoo-finance2/doc/modules/options),
 [`quote`](https://jsr.io/@gadicc/yahoo-finance2/doc/modules/quote),
 [`quoteSummary`](https://jsr.io/@gadicc/yahoo-finance2/doc/modules/quoteSummary)
-(submodules: assetProfile, balanceSheetHistory, balanceSheetHistoryQuarterly,
-calendarEvents, cashflowStatementHistory, cashflowStatementHistoryQuarterly,
-defaultKeyStatistics, earnings, earningsHistory, earningsTrend, financialData,
-fundOwnership, fundPerformance, fundProfile, incomeStatementHistory,
-incomeStatementHistoryQuarterly, indexTrend, industryTrend, insiderHolders,
-insiderTransactions, institutionOwnership, majorDirectHolders,
-majorHoldersBreakdown, netSharePurchaseActivity, price, quoteType,
-recommendationTrend, secFilings, sectorTrend, summaryDetail, summaryProfile,
-symbol, topHoldings, upgradeDowngradeHistory),
+(submodules: assetProfile, calendarEvents, defaultKeyStatistics, earnings,
+earningsHistory, earningsTrend, financialData, fundOwnership, fundPerformance,
+fundProfile, indexTrend, industryTrend, insiderHolders, insiderTransactions,
+institutionOwnership, majorDirectHolders, majorHoldersBreakdown,
+netSharePurchaseActivity, price, quoteType, recommendationTrend, secFilings,
+sectorTrend, summaryDetail, summaryProfile, topHoldings,
+upgradeDowngradeHistory),
 [`recommendationsBySymbol`](https://jsr.io/@gadicc/yahoo-finance2/doc/modules/recommendationsBySymbol),
 [`screener`](https://jsr.io/@gadicc/yahoo-finance2/doc/modules/screener),
 [`search`](https://jsr.io/@gadicc/yahoo-finance2/doc/modules/search),
 [`trendingSymbols`](https://jsr.io/@gadicc/yahoo-finance2/doc/modules/trendingSymbols).
+
+For detailed financial statements, use
+[`fundamentalsTimeSeries()`](./docs/UPGRADING.md#financial-statements). Yahoo
+returns incomplete data for the deprecated annual and quarterly `quoteSummary()`
+balance sheet, cash flow and income statement modules.
 
 Extras:
 [`quoteCombine`](https://jsr.io/@gadicc/yahoo-finance2/doc/other/quoteCombine).

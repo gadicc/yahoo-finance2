@@ -9,19 +9,23 @@
           "$ref": "#/definitions/AssetProfile"
         },
         "balanceSheetHistory": {
-          "$ref": "#/definitions/BalanceSheetHistory"
+          "$ref": "#/definitions/BalanceSheetHistory",
+          "deprecated": "Use fundamentalsTimeSeries with module \"balance-sheet\" and type \"annual\"."
         },
         "balanceSheetHistoryQuarterly": {
-          "$ref": "#/definitions/BalanceSheetHistory"
+          "$ref": "#/definitions/BalanceSheetHistory",
+          "deprecated": "Use fundamentalsTimeSeries with module \"balance-sheet\" and type \"quarterly\"."
         },
         "calendarEvents": {
           "$ref": "#/definitions/CalendarEvents"
         },
         "cashflowStatementHistory": {
-          "$ref": "#/definitions/CashflowStatementHistory"
+          "$ref": "#/definitions/CashflowStatementHistory",
+          "deprecated": "Use fundamentalsTimeSeries with module \"cash-flow\" and type \"annual\"."
         },
         "cashflowStatementHistoryQuarterly": {
-          "$ref": "#/definitions/CashflowStatementHistory"
+          "$ref": "#/definitions/CashflowStatementHistory",
+          "deprecated": "Use fundamentalsTimeSeries with module \"cash-flow\" and type \"quarterly\"."
         },
         "defaultKeyStatistics": {
           "$ref": "#/definitions/DefaultKeyStatistics"
@@ -48,10 +52,12 @@
           "$ref": "#/definitions/FundProfile"
         },
         "incomeStatementHistory": {
-          "$ref": "#/definitions/IncomeStatementHistory"
+          "$ref": "#/definitions/IncomeStatementHistory",
+          "deprecated": "Use fundamentalsTimeSeries with module \"financials\" and type \"annual\"."
         },
         "incomeStatementHistoryQuarterly": {
-          "$ref": "#/definitions/IncomeStatementHistory"
+          "$ref": "#/definitions/IncomeStatementHistory",
+          "deprecated": "Use fundamentalsTimeSeries with module \"financials\" and type \"quarterly\"."
         },
         "indexTrend": {
           "$ref": "#/definitions/IndexTrend"
@@ -296,7 +302,8 @@
         "balanceSheetStatements",
         "maxAge"
       ],
-      "additionalProperties": {}
+      "additionalProperties": {},
+      "deprecated": "For detailed balance sheets use fundamentalsTimeSeries with module \"balance-sheet\"."
     },
     "BalanceSheetStatement": {
       "type": "object",
@@ -408,7 +415,8 @@
         "cashflowStatements",
         "maxAge"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "deprecated": "For detailed cash flows use fundamentalsTimeSeries with module \"cash-flow\"."
     },
     "CashflowStatement": {
       "type": "object",
@@ -1830,7 +1838,8 @@
         "incomeStatementHistory",
         "maxAge"
       ],
-      "additionalProperties": {}
+      "additionalProperties": {},
+      "deprecated": "For detailed income statements use fundamentalsTimeSeries with module \"financials\"."
     },
     "IncomeStatementHistoryElement": {
       "type": "object",

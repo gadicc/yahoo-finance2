@@ -82,16 +82,51 @@ describe("quoteSummary", () => {
   });
 
   describe("modules", () => {
-    it("deprecations", async (t, onFinish) => {
+    it(
+      "warns once per client for explicit legacy statements",
+      async (t, onFinish) => {
+        const logger = spyLogger();
+        const yahooFinance = new YahooFinance({ logger });
+        const result = await yahooFinance.quoteSummary("AAPL", {
+          modules: ["balanceSheetHistory"],
+        }, {
+          devel: { id: "quoteSummary-balanceSheetHistory-AAPL", t, onFinish },
+        });
+        expect(result.balanceSheetHistory?.balanceSheetStatements.length)
+          .toBeGreaterThan(0);
+        await yahooFinance.quoteSummary("AAPL", {
+          modules: ["incomeStatementHistoryQuarterly"],
+        }, {
+          devel: {
+            id: "quoteSummary-incomeStatementHistoryQuarterly-AAPL",
+            t,
+            onFinish,
+          },
+        });
+        expect(logger.warn.calls.length).toBe(1);
+        expect(logger.warn.calls[0].args[0].match(/fundamentalsTimeSeries/))
+          .not.toBeNull();
+      },
+    );
+
+    it("keeps all modules quiet and respects notice suppression", async () => {
       const logger = spyLogger();
-      const yahooFinance = new YahooFinance({ logger });
-      await yahooFinance.quoteSummary("AAPL", {
-        modules: ["balanceSheetHistory"],
-      }, {
-        devel: { id: "quoteSummary-balanceSheetHistory-AAPL", t, onFinish },
+      const client = new YahooFinance({ logger });
+      const quiet = new YahooFinance({
+        logger,
+        suppressNotices: ["quoteSummaryFinancialStatements"],
       });
-      expect(logger.warn.calls[0].args[0].match(/fundamentalsTimeSeries/))
-        .not.toBeNull();
+      client._fetch = quiet._fetch = () =>
+        Promise.resolve({ quoteSummary: { result: [{}] } });
+      await client.quoteSummary("AAPL", { modules: "all" });
+      await quiet.quoteSummary("AAPL", {
+        modules: ["cashflowStatementHistory"],
+      });
+      expect(logger.warn.calls.length).toBe(0);
+      await client.quoteSummary("AAPL", {
+        modules: ["cashflowStatementHistory"],
+      });
+      expect(logger.warn.calls.length).toBe(1);
     });
 
     describe("assetProfile", () => {
