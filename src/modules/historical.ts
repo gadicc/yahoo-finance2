@@ -70,7 +70,10 @@ import type {
   ModuleOptionsWithValidateTrue,
   ModuleThis,
 } from "../lib/moduleCommon.ts";
-import type _chart from "./chart.ts";
+import chart, {
+  type ChartOptionsWithReturnArray,
+  type ChartResultArray,
+} from "./chart.ts";
 import validateAndCoerceTypes from "../lib/validateAndCoerceTypes.ts";
 
 import { getTypedDefinitions } from "../lib/validate/index.ts";
@@ -433,7 +436,16 @@ export default async function historical(
     /* */
   }
 
-  const result = await (this.chart as typeof _chart)(symbol, chartQueryOpts, {
+  // A custom client can register historical without exposing chart.
+  const getChart: (
+    this: ModuleThis,
+    symbol: string,
+    options: ChartOptionsWithReturnArray,
+    moduleOptions: ModuleOptionsWithValidateTrue,
+  ) => Promise<ChartResultArray> = typeof this.chart === "function"
+    ? this.chart
+    : chart;
+  const result = await getChart.call(this, symbol, chartQueryOpts, {
     ...moduleOptions,
     validateResult: true,
   });

@@ -87,8 +87,11 @@ export class YahooFinance {
         options ?? {},
       );
       if ("_allowAdditionalProps" in createOpts) {
-        if (!this._opts.validation) this._opts.validation = {};
-        this._opts.validation.allowAdditionalProps = false;
+        // An unmodified options branch can still belong to the shared defaults.
+        this._opts.validation = {
+          ...this._opts.validation,
+          allowAdditionalProps: false,
+        };
       }
       if ("fetchDevel" in createOpts) {
         // @ts-expect-error: later
@@ -178,23 +181,20 @@ export type YahooFinanceWithModules<T extends CreateYahooFinanceOptions> =
   };
 
 /**
- * Create a new YahooFinance **class** with the given options (usually a list of modules,
- * or special options useful for testing).
+ * Create a distinct YahooFinance class with its own modules and defaults.
+ * Each call returns a subclass of {@link YahooFinance}, including when the
+ * options are identical.
  *
  * @example Basic Example
  * ```ts
- * import quote from "yahoo-finance2/modules/quote.ts";
- * import search from "yahoo-finance2/modules/search.ts";
+ * import createYahooFinance from "yahoo-finance2/createYahooFinance";
+ * import quote from "yahoo-finance2/modules/quote";
+ * import search from "yahoo-finance2/modules/search";
  *
- * // Create a YahooFinance instance with the quote and search modules only.
- * const yahooFinance = createYahooFinance({
- *   modules: { quote, search }
- * });
+ * const Client = createYahooFinance({ modules: { quote, search } });
+ * const yf = new Client();
+ * const result = await yf.quote("AAPL");
  * ```
- *
- * By using only the modules you need, you'll have a small bundle size.  But remember,
- * `yahoo-finance2` is never bundled to the client (browser), so your savings will be
- * will be marginal (e.g. a marginally faster serverless cold start time).
  *
  * @param createOpts The {@link CreateYahooFinanceOptions} that influence the class creation.
  * @returns A {@link YahooFinance} class that you can call with `new YahooFinance()`.
@@ -203,10 +203,12 @@ export default function createYahooFinance<T extends CreateYahooFinanceOptions>(
   createOpts: T,
 ): YahooFinanceWithModules<T> {
   const { modules, ...rest } = createOpts;
-  Object.assign(YahooFinance.prototype, modules);
-  Object.assign(YahooFinance.prototype, { _createOpts: rest });
+  const Base = YahooFinance;
+  const Client = class YahooFinance extends Base {};
+  // The base constructor reads _createOpts before subclass fields initialize.
+  Object.assign(Client.prototype, modules, { _createOpts: rest });
   Object.assign(
-    YahooFinance,
+    Client,
     Object.fromEntries(
       Object.keys(modules).map((key) => [key, function () {
         throw new Error(
@@ -216,7 +218,5 @@ export default function createYahooFinance<T extends CreateYahooFinanceOptions>(
       }]),
     ),
   );
-  return YahooFinance as YahooFinanceWithModules<T> & {
-    _createOpts: typeof rest;
-  };
+  return Client as YahooFinanceWithModules<T>;
 }

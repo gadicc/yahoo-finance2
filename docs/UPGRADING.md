@@ -8,10 +8,39 @@ Maintainers preparing v5: review the [next-major checklist](./next-major.md) and
 The listed date/share-count corrections are planned breaking changes, not
 changes already included in v4.
 
+- [Custom clients in v5](#custom-clients-in-v5) (unreleased)
 - [Quote summary changes in v5](#quote-summary-changes-in-v5) (unreleased)
 - [From v3 to v4](#from-v3-to-v4) (2026)
 - [From v2 to v3](#from-v2-to-v3) (2025)
 - [From v1 to v2](#from-v1-to-v2) (2021)
+
+## Custom clients in v5
+
+Each call to `createYahooFinance()` returns a distinct class. Previously, a
+later call could replace methods on existing clients, including the default
+client, and change the defaults for future instances. Register all the modules
+you use together and reuse the returned class wherever you need the same
+constructor identity.
+
+```ts
+import createYahooFinance, {
+  YahooFinance as Base,
+} from "yahoo-finance2/createYahooFinance";
+import quote from "yahoo-finance2/modules/quote";
+import search from "yahoo-finance2/modules/search";
+
+const Client = createYahooFinance({ modules: { quote, search } });
+const yf = new Client();
+console.log(yf instanceof Client, yf instanceof Base); // true true
+```
+
+An instance no longer passes `instanceof` against a different factory's class.
+Use `Base` to recognize clients across factories. The default import from
+`yahoo-finance2` still includes all built-in modules.
+
+If you register `historical` by itself, it uses the built-in chart
+implementation internally. Register `chart` too if you want to call it directly
+or override it.
 
 ## Quote summary changes in v5
 

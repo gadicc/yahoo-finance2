@@ -1,4 +1,5 @@
 import { ExtendedCookieJar } from "../cookieJar.ts";
+import { deepMerge } from "../deepmerge.ts";
 import type { YahooFinance } from "../../createYahooFinance.ts";
 import { type Logger, validateOptions as validateLogger } from "./logger.ts";
 
@@ -156,7 +157,8 @@ export function validateOptions(
 
 export function setOptions(this: YahooFinance, options: YahooFinanceOptions) {
   validateOptions.call(this, options);
-  mergeObjects(this._opts as Obj, options as Obj);
+  // Copy changed branches so updates cannot mutate another client's defaults.
+  this._opts = deepMerge(this._opts, options);
 }
 
 // Helpful and needed for JSDoc as imported in lib/options entrypoint.

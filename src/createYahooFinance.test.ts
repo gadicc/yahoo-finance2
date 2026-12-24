@@ -1,4 +1,8 @@
-import createYahooFinance from "./createYahooFinance.ts";
+import createYahooFinance, {
+  YahooFinance as Base,
+} from "./createYahooFinance.ts";
+import DefaultClient from "./index.ts";
+import { createTestYahooFinance } from "../tests/common.ts";
 import { describe, it } from "@std/testing/bdd";
 import { expect } from "@std/expect";
 import { spy } from "@std/testing/mock";
@@ -9,6 +13,83 @@ describe("createYahooFinance", () => {
   it("inits", () => {
     const YahooFinance = createYahooFinance({ modules: {} });
     new YahooFinance();
+  });
+
+  it("keeps methods and defaults on the class that registered them", () => {
+    const A = createYahooFinance({
+      modules: { identify: () => "A", onlyA: () => 1 },
+      _opts: { YF_QUERY_HOST: "a.example" },
+    });
+    const first = new A();
+    const B = createYahooFinance({
+      modules: { identify: () => "B", onlyB: () => 2 },
+      _opts: { YF_QUERY_HOST: "b.example" },
+    });
+    const second = new B();
+
+    expect(first.identify()).toBe("A");
+    expect(new A().identify()).toBe("A");
+    expect(second.identify()).toBe("B");
+    expect("onlyB" in first).toBe(false);
+    expect("onlyA" in second).toBe(false);
+    expect(new A()._opts.YF_QUERY_HOST).toBe("a.example");
+    expect(second._opts.YF_QUERY_HOST).toBe("b.example");
+    expect(new A({ YF_QUERY_HOST: "override.example" })._opts.YF_QUERY_HOST)
+      .toBe("override.example");
+    expect(first instanceof A).toBe(true);
+    expect(first instanceof B).toBe(false);
+    expect(first instanceof Base).toBe(true);
+    expect(A.name).toBe("YahooFinance");
+  });
+
+  it("isolates the default client, base class and static upgrade helpers", () => {
+    const original = new DefaultClient();
+    const quote = original.quote;
+    const Custom = createYahooFinance({ modules: { quote: () => "custom" } });
+    const Empty = createYahooFinance({ modules: {} });
+
+    expect(original.quote).toBe(quote);
+    expect(new DefaultClient().quote).toBe(quote);
+    expect(new Custom().quote()).toBe("custom");
+    expect("search" in new Custom()).toBe(false);
+    expect("quote" in new Empty()).toBe(false);
+    expect("quote" in Base.prototype).toBe(false);
+    expect("_createOpts" in Base.prototype).toBe(false);
+    expect("quote" in Base).toBe(false);
+    expect("quote" in Empty).toBe(false);
+    expect(() => Custom.quote()).toThrow(/new YahooFinance/);
+    expect(() => DefaultClient.quote()).toThrow(/new YahooFinance/);
+  });
+
+  it("keeps test fetch and strict validation local to the test factory", () => {
+    const Plain = createYahooFinance({ modules: {} });
+    const before = new Plain();
+    const Strict = createTestYahooFinance({ modules: {} });
+    const strict = new Strict();
+    const Later = createYahooFinance({ modules: {} });
+
+    expect(strict._opts.validation?.allowAdditionalProps).toBe(false);
+    expect(strict._env.fetchDevel).toBeDefined();
+    expect(new Strict()._env.fetchDevel).toBe(strict._env.fetchDevel);
+    for (
+      const client of [before, new Plain(), new Later(), new DefaultClient()]
+    ) {
+      expect(client._opts.validation?.allowAdditionalProps).toBe(true);
+      expect(client._env.fetchDevel).toBeUndefined();
+    }
+    expect(defaultOptions.validation?.allowAdditionalProps).toBe(true);
+  });
+
+  it("does not write nested option updates back to shared defaults", () => {
+    const A = createYahooFinance({ modules: {} });
+    const first = new A();
+    const B = createYahooFinance({ modules: {} });
+    const initial = defaultOptions.queue?.concurrency;
+    first._setOpts({ queue: { concurrency: 17 } });
+    expect(first._opts.queue?.concurrency).toBe(17);
+    expect(new A()._opts.queue?.concurrency).toBe(initial);
+    expect(new B()._opts.queue?.concurrency).toBe(initial);
+    expect(defaultOptions.queue?.concurrency).toBe(initial);
   });
 
   // See also `lib/options/options.test.ts`.  This tests mostly overrides
