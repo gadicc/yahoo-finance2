@@ -56,6 +56,7 @@ import type {
   ModuleOptionsWithValidateTrue,
   ModuleThis,
 } from "../lib/moduleCommon.ts";
+import { InvalidOptionsError } from "../lib/errors.ts";
 
 import { getTypedDefinitions } from "../lib/validate/index.ts";
 export type * from "./quoteSummary-iface.ts";
@@ -164,11 +165,9 @@ export type QuoteSummaryModules =
  */
 export interface QuoteSummaryOptions {
   /**
-   * Whether to return formatted strings instead of raw numbers.
-   * When true, numbers like 1000000 become "1.00M".
-   * @defaultValue false
+   * @deprecated Omit this option. Format numeric results with `Intl.NumberFormat`.
    */
-  formatted?: boolean;
+  formatted?: false;
 
   /**
    * Which data modules to include in the response.
@@ -200,7 +199,7 @@ const statementModules = new Set<QuoteSummaryModules>([
  * @see {@link [modules/quoteSummary] quoteSummary module} docs for examples and more.
  *
  * @param symbol - Stock symbol to get data for
- * @param queryOptionsOverrides - Optional configuration for modules and formatting
+ * @param queryOptionsOverrides - Modules to request
  * @param moduleOptions - Optional module configuration
  * @returns Promise resolving to validated QuoteSummaryResult
  */
@@ -218,7 +217,7 @@ export default function quoteSummary(
  * @see {@link [modules/quoteSummary] quoteSummary module} docs for examples and more.
  *
  * @param symbol - Stock symbol to get data for
- * @param queryOptionsOverrides - Optional configuration for modules and formatting
+ * @param queryOptionsOverrides - Modules to request
  * @param moduleOptions - Module configuration with validateResult: false
  * @returns Promise resolving to unvalidated raw data, but resembling {@linkcode QuoteSummaryResult}.
  */
@@ -234,7 +233,6 @@ export default function quoteSummary(
  *                 Use search() to find valid symbols.
  * @param queryOptionsOverrides - Optional configuration:
  *                                - `modules`: Specific data modules to request
- *                                - `formatted`: Return formatted strings vs raw numbers
  * @param moduleOptions - Optional module configuration (validateResult, etc.)
  *
  * @returns Promise that resolves to a QuoteSummaryResult object containing
@@ -268,6 +266,13 @@ export default function quoteSummary(
       defaults: queryOptionsDefaults,
       overrides: queryOptionsOverrides,
       transformWith: (options: QuoteSummaryOptions) => {
+        // Enforce the response format even when validateOptions is disabled.
+        if (options.formatted !== undefined && options.formatted !== false) {
+          throw new InvalidOptionsError(
+            "quoteSummary no longer supports formatted: true. Omit formatted and format numbers with Intl.NumberFormat.",
+          );
+        }
+        options.formatted = false;
         if (options.modules === "all") {
           options.modules = quoteSummary_modules as Array<QuoteSummaryModules>;
         } else if (

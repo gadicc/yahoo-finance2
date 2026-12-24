@@ -3423,7 +3423,9 @@
       "type": "object",
       "properties": {
         "formatted": {
-          "type": "boolean"
+          "type": "boolean",
+          "const": false,
+          "deprecated": "Omit this option. Format numeric results with `Intl.NumberFormat`."
         },
         "modules": {
           "anyOf": [

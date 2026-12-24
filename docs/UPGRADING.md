@@ -15,6 +15,21 @@ changes already included in v4.
 
 ## Quote summary changes in v5
 
+### Formatting numbers
+
+Remove `formatted: true` from `quoteSummary()` calls. It now raises
+`InvalidOptionsError` before the request, even with `validateOptions: false`.
+Explicit `formatted: false` still works but is deprecated. Format numbers for
+display after retrieving them so you keep the original values for calculations.
+
+```ts
+const { price } = await yf.quoteSummary("AMZN");
+if (price?.marketCap != null) {
+  const compact = new Intl.NumberFormat("en-US", { notation: "compact" });
+  console.log(compact.format(price.marketCap));
+}
+```
+
 ### Financial statements
 
 Yahoo still returns some data for six deprecated `quoteSummary()` modules, but

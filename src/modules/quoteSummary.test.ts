@@ -9,6 +9,7 @@ import {
 } from "../../tests/common.ts";
 
 import quoteSummary, { type QuoteSummaryModules } from "./quoteSummary.ts";
+import { InvalidOptionsError } from "../lib/errors.ts";
 
 const YahooFinance = createTestYahooFinance({ modules: { quoteSummary } });
 const logger = console; // spyLogger();
@@ -67,18 +68,32 @@ function itValidates(
 describe("quoteSummary", () => {
   setupCache();
 
-  describe("quoteSummary", () => {
-    // See also common module tests in moduleExec.spec.js
+  describe("formatting", () => {
+    it("requests unformatted values by default and with explicit false", async () => {
+      const client = new YahooFinance();
+      const sent: unknown[] = [];
+      client._fetch = (_url, params) => {
+        sent.push(params?.formatted);
+        return Promise.resolve({ quoteSummary: { result: [{}] } });
+      };
+      await client.quoteSummary("AMZN");
+      await client.quoteSummary("AMZN", { formatted: false });
+      expect(sent).toEqual([false, false]);
+    });
 
-    /* TODO
-    if (PERFORM_FAKE_TESTS) {
-      it("throws on invalid result", async () => {
-        await expect(
-          yf.quoteSummary("AAPL", {}, { devel: "weirdJsonResult.fake.json" }),
-        ).rejects.toThrow(/Unexpected result/);
-      });
-    }
-    */
+    it("rejects formatted responses before fetching even without option validation", async () => {
+      const client = new YahooFinance();
+      client._fetch = () => {
+        throw new Error("Unexpected fetch");
+      };
+      for (const validateOptions of [true, false]) {
+        // @ts-expect-error: JavaScript callers can still pass the old option.
+        const result = client.quoteSummary("AMZN", { formatted: true }, {
+          validateOptions,
+        });
+        await expect(result).rejects.toThrow(InvalidOptionsError);
+      }
+    });
   });
 
   describe("modules", () => {
