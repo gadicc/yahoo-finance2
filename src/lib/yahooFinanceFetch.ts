@@ -10,7 +10,7 @@ import { getSetCookieHeaders } from "./headers.ts";
 type Fetch = typeof fetch;
 
 interface YahooFinanceFetchThisEnv {
-  // deno-lint-ignore no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Module instances may carry additional runtime-specific environment fields.
   [key: string]: any;
   fetch: Fetch | null;
   fetchDevel?: () => (
@@ -20,7 +20,7 @@ interface YahooFinanceFetchThisEnv {
 }
 
 interface YahooFinanceFetchThis {
-  // deno-lint-ignore no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Fetch contexts retain the existing module-specific instance extension contract.
   [key: string]: any;
   _env: YahooFinanceFetchThisEnv;
   _opts: YahooFinanceOptions;
@@ -63,9 +63,8 @@ function instanceQueue(instance: object): Queue {
   return queue;
 }
 
-// deno-lint-ignore no-explicit-any
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Queue overrides preserve the existing dynamically validated option contract.
 function assertQueueOptions(queue: any, opts: any) {
-  opts; //?
   if (
     typeof opts.concurrency === "number" &&
     queue.concurrency !== opts.concurrency
@@ -77,10 +76,7 @@ function assertQueueOptions(queue: any, opts: any) {
     queue.timeout = opts.timeout;
   }
 
-  if (
-    typeof opts.interval === "number" &&
-    queue.interval !== opts.interval
-  ) {
+  if (typeof opts.interval === "number" && queue.interval !== opts.interval) {
     queue.interval = opts.interval;
   }
 }
@@ -116,9 +112,8 @@ async function yahooFinanceFetch(
   // TODO: adds func type to json schema which is not supported
   const queueOverride = (moduleOpts.queue as { _queue?: unknown } | undefined)
     ?._queue;
-  const queue = queueOverride instanceof Queue
-    ? queueOverride
-    : instanceQueue(this);
+  const queue =
+    queueOverride instanceof Queue ? queueOverride : instanceQueue(this);
   assertQueueOptions(queue, { ...this._opts.queue, ...moduleOpts.queue });
 
   const { fetch: envFetch, fetchDevel } = this._env;
@@ -157,8 +152,8 @@ async function yahooFinanceFetch(
   }
 
   const urlSearchParams = new URLSearchParams(params);
-  const url = substituteVariables.call(this, urlBase) + "?" +
-    urlSearchParams.toString();
+  const url =
+    substituteVariables.call(this, urlBase) + "?" + urlSearchParams.toString();
   // console.log(url);
 
   // console.log(cookieJar.serializeSync());
@@ -196,6 +191,7 @@ async function yahooFinanceFetch(
         throw new Error(
           `Response.ok where we expect JSON, but the response was not parsable.  ` +
             `Response: "${responseText}".  Error: "${error.message}"`,
+          { cause: error },
         );
       }
     }

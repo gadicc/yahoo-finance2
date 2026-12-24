@@ -276,7 +276,7 @@ export default function historical(
   symbol: string,
   queryOptionsOverrides: HistoricalOptions,
   moduleOptions?: ModuleOptionsWithValidateFalse,
-  // deno-lint-ignore no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Disabling result validation preserves the existing unvalidated return contract.
 ): Promise<any>;
 
 /**
@@ -376,9 +376,9 @@ export default async function historical(
   symbol: string,
   queryOptionsOverrides: HistoricalOptions,
   moduleOptions?: ModuleOptions,
-  // deno-lint-ignore no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The implementation unifies the existing validated and unvalidated overloads.
 ): Promise<any> {
-  let _schemaKey;
+  let _schemaKey: string;
   this._notices.show("ripHistorical");
 
   if (
@@ -442,15 +442,14 @@ export default async function historical(
     symbol: string,
     options: ChartOptionsWithReturnArray,
     moduleOptions: ModuleOptionsWithValidateTrue,
-  ) => Promise<ChartResultArray> = typeof this.chart === "function"
-    ? this.chart
-    : chart;
+  ) => Promise<ChartResultArray> =
+    typeof this.chart === "function" ? this.chart : chart;
   const result = await getChart.call(this, symbol, chartQueryOpts, {
     ...moduleOptions,
     validateResult: true,
   });
 
-  let out;
+  let out: unknown[];
   if (queryOpts.events === "dividends") {
     out = (result.events?.dividends ?? []).map((d) => ({
       date: d.date,
@@ -491,7 +490,8 @@ export default async function historical(
       });
   }
 
-  const validateResult = !moduleOptions ||
+  const validateResult =
+    !moduleOptions ||
     moduleOptions.validateResult === undefined ||
     moduleOptions.validateResult === true;
 

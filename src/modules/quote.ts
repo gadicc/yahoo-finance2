@@ -67,7 +67,7 @@ const definitions = getTypedDefinitions(schema);
  * including stocks, ETFs, options, cryptocurrencies, etc.
  */
 export interface QuoteBase {
-  // deno-lint-ignore no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The existing public quote base permits extra Yahoo fields across asset classes.
   [key: string]: any;
 
   /** Language code for the quote data, e.g., "en-US" */
@@ -811,7 +811,7 @@ export default function quote(
   query: string | string[],
   queryOptionsOverrides?: QuoteOptions,
   moduleOptions?: ModuleOptionsWithValidateFalse,
-  // deno-lint-ignore no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Disabling result validation preserves the existing unvalidated return contract.
 ): Promise<any>;
 
 /**
@@ -889,7 +889,7 @@ export default async function quote(
   query: string | string[],
   queryOptionsOverrides?: QuoteOptions,
   moduleOptions?: ModuleOptions,
-  // deno-lint-ignore no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The implementation unifies the existing validated and unvalidated overloads.
 ): Promise<any> {
   const symbols = typeof query === "string" ? query : query.join(",");
   const returnAs = queryOptionsOverrides && queryOptionsOverrides.return;
@@ -919,7 +919,7 @@ export default async function quote(
     result: {
       definitions,
       schemaKey: "#/definitions/QuoteResponseArray",
-      // deno-lint-ignore no-explicit-any
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The raw Yahoo envelope is normalized before result schema validation.
       transformWith(rawResult: any) {
         let results = rawResult?.quoteResponse?.result;
 
@@ -929,7 +929,7 @@ export default async function quote(
 
         // Filter out quoteType==='NONE'
         // So that delisted stocks will be undefined just like symbol-not-found
-        // deno-lint-ignore no-explicit-any
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Delisted raw entries are filtered before result schema validation.
         results = results.filter((quote: any) => quote?.quoteType !== "NONE");
 
         return results;
@@ -944,7 +944,7 @@ export default async function quote(
       case "array":
         return results as Quote[];
       case "object": {
-        // deno-lint-ignore no-explicit-any
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The symbol-keyed result preserves the existing public object-return contract.
         const object = {} as any;
         for (const result of results) object[result.symbol] = result;
         return object; // TODO: type

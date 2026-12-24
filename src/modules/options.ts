@@ -251,7 +251,7 @@ export default function options(
     result: {
       definitions,
       schemaKey: "#/definitions/OptionsResult",
-      // deno-lint-ignore no-explicit-any
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The raw Yahoo envelope is normalized before result schema validation.
       transformWith(result: any) {
         if (!result.optionChain) {
           throw new Error("Unexpected result: " + JSON.stringify(result));

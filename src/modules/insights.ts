@@ -95,7 +95,6 @@ import type { DateInMs } from "../lib/commonTypes.ts";
 import { getTypedDefinitions } from "../lib/validate/index.ts";
 
 // @yf-schema: see the docs on how this file is automatically updated.
-// @ts-ignore: tmp
 import schema from "./insights.schema.json" with { type: "json" };
 const definitions = getTypedDefinitions(schema);
 

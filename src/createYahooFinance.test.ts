@@ -3,9 +3,9 @@ import createYahooFinance, {
 } from "./createYahooFinance.ts";
 import DefaultClient from "./index.ts";
 import { createTestYahooFinance } from "../tests/common.ts";
-import { describe, it } from "@std/testing/bdd";
-import { expect } from "@std/expect";
-import { spy } from "@std/testing/mock";
+import { describe, it } from "../tests/helpers/runner.ts";
+import { expect } from "../tests/helpers/assertions.ts";
+import { spy } from "../tests/helpers/mock.ts";
 import trendingSymbols from "./modules/trendingSymbols.ts";
 import defaultOptions from "./lib/options/defaults.ts";
 
@@ -34,8 +34,9 @@ describe("createYahooFinance", () => {
     expect("onlyA" in second).toBe(false);
     expect(new A()._opts.YF_QUERY_HOST).toBe("a.example");
     expect(second._opts.YF_QUERY_HOST).toBe("b.example");
-    expect(new A({ YF_QUERY_HOST: "override.example" })._opts.YF_QUERY_HOST)
-      .toBe("override.example");
+    expect(
+      new A({ YF_QUERY_HOST: "override.example" })._opts.YF_QUERY_HOST,
+    ).toBe("override.example");
     expect(first instanceof A).toBe(true);
     expect(first instanceof B).toBe(false);
     expect(first instanceof Base).toBe(true);
@@ -71,9 +72,12 @@ describe("createYahooFinance", () => {
     expect(strict._opts.validation?.allowAdditionalProps).toBe(false);
     expect(strict._env.fetchDevel).toBeDefined();
     expect(new Strict()._env.fetchDevel).toBe(strict._env.fetchDevel);
-    for (
-      const client of [before, new Plain(), new Later(), new DefaultClient()]
-    ) {
+    for (const client of [
+      before,
+      new Plain(),
+      new Later(),
+      new DefaultClient(),
+    ]) {
       expect(client._opts.validation?.allowAdditionalProps).toBe(true);
       expect(client._env.fetchDevel).toBeUndefined();
     }
@@ -140,8 +144,8 @@ describe("createYahooFinance", () => {
     });
 
     it("can be set at instance time", () => {
-      const fetch =
-        (() => new Response("test")) as unknown as typeof globalThis.fetch;
+      const fetch = (() =>
+        new Response("test")) as unknown as typeof globalThis.fetch;
       const YahooFinance = createYahooFinance({ modules: {} });
       const yf = new YahooFinance({ fetch });
       // @ts-expect-error: yes this isn't final
@@ -193,25 +197,25 @@ describe("createYahooFinance", () => {
 
     it("will accept a per module fetch override", async () => {
       const validResult = {
-        "finance": {
-          "result": [
+        finance: {
+          result: [
             {
-              "count": 1,
-              "quotes": [
+              count: 1,
+              quotes: [
                 {
-                  "symbol": "^AORD",
+                  symbol: "^AORD",
                 },
               ],
-              "jobTimestamp": 0,
-              "startInterval": 0,
+              jobTimestamp: 0,
+              startInterval: 0,
             },
           ],
-          "error": null,
+          error: null,
         },
       };
 
       const mockFetch = spy(() =>
-        Promise.resolve(new Response(JSON.stringify(validResult)))
+        Promise.resolve(new Response(JSON.stringify(validResult))),
       );
 
       const YahooFinance = createYahooFinance({ modules: { trendingSymbols } });

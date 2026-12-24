@@ -1,0 +1,12 @@
+[fmt]
+printWidth = 80
+tabWidth = 2
+ignorePatterns = [
+  "tests/fixtures/", "tests/http/", "tests/migration/", "*.schema.json",
+  ".agents/", ".codex/", ".claude/", "plans/", "tests/cloudflare/package-lock.json",
+  "*.md", "*.yaml", "*.yml", "*.html", "*.toml",
+]
+
+[lint]
+maxWarnings = 0
+ignorePatterns = ["tests/fixtures/", "tests/http/", "tests/migration/", ".agents/", ".codex/", ".claude/", "plans/"]

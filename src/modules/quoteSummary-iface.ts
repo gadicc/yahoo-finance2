@@ -540,8 +540,10 @@ export interface FundProfileFeesExpensesInvestment {
   totalNetAssets?: number;
 }
 
-export interface FundProfileFeesExpensesInvestmentCat
-  extends Omit<FundProfileFeesExpensesInvestment, "projectionValues"> {
+export interface FundProfileFeesExpensesInvestmentCat extends Omit<
+  FundProfileFeesExpensesInvestment,
+  "projectionValues"
+> {
   [key: string]: unknown;
   projectionValuesCat: object;
 }
@@ -1090,12 +1092,7 @@ export interface UpgradeDowngradeHistoryHistory {
   fromGrade?: Grade;
   action: Action;
   priceTargetAction:
-    | "Lowers"
-    | "Raises"
-    | "Maintains"
-    | "Announces"
-    | "Adjusts"
-    | "";
+    "Lowers" | "Raises" | "Maintains" | "Announces" | "Adjusts" | "";
   currentPriceTarget: number; // 210,
   priorPriceTarget: number; // 230
 }

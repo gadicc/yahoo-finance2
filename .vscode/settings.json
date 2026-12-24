@@ -1,15 +1,17 @@
 {
   "files.eol": "\n",
-
-  "deno.enable": true,
-  "deno.lint": true,
-  "deno.enablePaths": ["."],
-  "deno.disablePaths": ["./tests/fixtures/http"],
-
-  "editor.defaultFormatter": "denoland.vscode-deno",
-  "editor.formatOnSave": true,
-
+  "deno.enable": false,
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
   "typescript.disableAutomaticTypeAcquisition": true,
-  "javascript.validate.enable": false,
-  "typescript.validate.enable": false
+  "javascript.validate.enable": true,
+  "typescript.validate.enable": true,
+  "[typescript][typescriptreact][javascript][javascriptreact][json][jsonc]": {
+    "editor.formatOnSave": false,
+    "editor.codeActionsOnSave": {
+      "source.fixAll": "never",
+      "source.organizeImports": "never"
+    }
+  },
+  "typescript.preferences.importModuleSpecifierEnding": "js"
 }

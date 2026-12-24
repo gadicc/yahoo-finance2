@@ -1,17 +1,13 @@
-import { describe, it } from "@std/testing/bdd";
-import { expect } from "@std/expect";
+import { describe, it } from "../../tests/helpers/runner.ts";
+import { expect } from "../../tests/helpers/assertions.ts";
 import {
   type CompletedConfig,
   type Config,
   ts,
 } from "ts-json-schema-generator";
 
-import moduleOptionsSchema from "../../src/lib/options/options.schema.json" with {
-  type: "json",
-};
-import optionsSchema from "../../src/modules/options.schema.json" with {
-  type: "json",
-};
+import moduleOptionsSchema from "../../src/lib/options/options.schema.json" with { type: "json" };
+import optionsSchema from "../../src/modules/options.schema.json" with { type: "json" };
 import createSchemaGenerator from "./createGenerator.ts";
 
 type Schema = {
@@ -63,8 +59,8 @@ function createVirtualProgram() {
     getCurrentDirectory: () => "/",
     getDefaultLibFileName: () => "",
     getNewLine: () => "\n",
-    getSourceFile: (path) => path === fileName ? sourceFile : undefined,
-    readFile: (path) => path === fileName ? moduleOptionsSource : undefined,
+    getSourceFile: (path) => (path === fileName ? sourceFile : undefined),
+    readFile: (path) => (path === fileName ? moduleOptionsSource : undefined),
     useCaseSensitiveFileNames: () => true,
     writeFile: () => {},
   };
@@ -102,8 +98,10 @@ describe("schema generator integration", () => {
       expose: "export",
       topRef: true,
     } as Config as CompletedConfig;
-    const schema = createSchemaGenerator(createVirtualProgram(), config)
-      .createSchema(config.type) as Schema;
+    const schema = createSchemaGenerator(
+      createVirtualProgram(),
+      config,
+    ).createSchema(config.type) as Schema;
     const definitions = schema.definitions!;
     const base = definitions.ModuleOptions;
     const falseOptions = definitions.ModuleOptionsWithValidateFalse;

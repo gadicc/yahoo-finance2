@@ -134,7 +134,8 @@ export function validateOptions(
     );
   }
   if (
-    maxSymbolsPerRequest !== undefined && maxSymbolsPerRequest !== Infinity &&
+    maxSymbolsPerRequest !== undefined &&
+    maxSymbolsPerRequest !== Infinity &&
     (!Number.isInteger(maxSymbolsPerRequest) || maxSymbolsPerRequest < 1)
   ) {
     throw new RangeError(

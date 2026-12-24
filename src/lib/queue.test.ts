@@ -1,6 +1,6 @@
 import { describe, expect, it } from "../../tests/common.ts";
 import Queue from "./queue.ts";
-import { FakeTime } from "@std/testing/time";
+import { FakeTime } from "../../tests/helpers/time.ts";
 
 describe("Queue", () => {
   it("sequential default: concurrency defaults to 1", async () => {
@@ -118,7 +118,7 @@ describe("Queue", () => {
   });
 
   it("constructor option handling: ignores non-number values", () => {
-    // @ts-ignore testing invalid options
+    // @ts-expect-error testing invalid options
     const queue = new Queue({ concurrency: "two", interval: "hundred" });
     expect(queue.concurrency).toBe(1);
     expect(queue.interval).toBe(0);

@@ -63,9 +63,7 @@ export type * from "./quoteSummary-iface.ts";
 
 // @yf-schema: see the docs on how this file is automatically updated.
 import optsSchema from "./quoteSummary.schema.json" with { type: "json" };
-import resultsSchema from "./quoteSummary-iface.schema.json" with {
-  type: "json",
-};
+import resultsSchema from "./quoteSummary-iface.schema.json" with { type: "json" };
 const optsDefinitions = getTypedDefinitions(optsSchema);
 const resultsDefinitions = getTypedDefinitions(resultsSchema);
 
@@ -288,7 +286,7 @@ export default function quoteSummary(
     result: {
       definitions: resultsDefinitions,
       schemaKey: "#/definitions/QuoteSummaryResult",
-      // deno-lint-ignore no-explicit-any
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The raw Yahoo envelope is normalized before result schema validation.
       transformWith(result: any) {
         if (!result.quoteSummary) {
           throw new Error("Unexpected result: " + JSON.stringify(result));

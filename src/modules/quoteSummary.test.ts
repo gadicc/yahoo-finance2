@@ -87,42 +87,53 @@ describe("quoteSummary", () => {
         throw new Error("Unexpected fetch");
       };
       for (const validateOptions of [true, false]) {
-        // @ts-expect-error: JavaScript callers can still pass the old option.
-        const result = client.quoteSummary("AMZN", { formatted: true }, {
-          validateOptions,
-        });
+        const result = client.quoteSummary(
+          "AMZN",
+          // @ts-expect-error: JavaScript callers can still pass the old option.
+          { formatted: true },
+          {
+            validateOptions,
+          },
+        );
         await expect(result).rejects.toThrow(InvalidOptionsError);
       }
     });
   });
 
   describe("modules", () => {
-    it(
-      "warns once per client for explicit legacy statements",
-      async (t, onFinish) => {
-        const logger = spyLogger();
-        const yahooFinance = new YahooFinance({ logger });
-        const result = await yahooFinance.quoteSummary("AAPL", {
+    it("warns once per client for explicit legacy statements", async (t, onFinish) => {
+      const logger = spyLogger();
+      const yahooFinance = new YahooFinance({ logger });
+      const result = await yahooFinance.quoteSummary(
+        "AAPL",
+        {
           modules: ["balanceSheetHistory"],
-        }, {
+        },
+        {
           devel: { id: "quoteSummary-balanceSheetHistory-AAPL", t, onFinish },
-        });
-        expect(result.balanceSheetHistory?.balanceSheetStatements.length)
-          .toBeGreaterThan(0);
-        await yahooFinance.quoteSummary("AAPL", {
+        },
+      );
+      expect(
+        result.balanceSheetHistory?.balanceSheetStatements.length,
+      ).toBeGreaterThan(0);
+      await yahooFinance.quoteSummary(
+        "AAPL",
+        {
           modules: ["incomeStatementHistoryQuarterly"],
-        }, {
+        },
+        {
           devel: {
             id: "quoteSummary-incomeStatementHistoryQuarterly-AAPL",
             t,
             onFinish,
           },
-        });
-        expect(logger.warn.calls.length).toBe(1);
-        expect(logger.warn.calls[0].args[0].match(/fundamentalsTimeSeries/))
-          .not.toBeNull();
-      },
-    );
+        },
+      );
+      expect(logger.warn.calls.length).toBe(1);
+      expect(
+        logger.warn.calls[0].args[0].match(/fundamentalsTimeSeries/),
+      ).not.toBeNull();
+    });
 
     it("keeps all modules quiet and respects notice suppression", async () => {
       const logger = spyLogger();

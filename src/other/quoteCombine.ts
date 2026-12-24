@@ -169,14 +169,16 @@ export default function quoteCombine(
   }
 
   if (
-    _queryOptionsOverrides.return && _queryOptionsOverrides.return !== "array"
+    _queryOptionsOverrides.return &&
+    _queryOptionsOverrides.return !== "array"
   ) {
     throw new Error("Can't specify other return types using quoteCombine()");
   }
   const queryOptionsOverrides =
     _queryOptionsOverrides as QuoteOptionsWithReturnArray;
 
-  const validateOptions = !moduleOptions ||
+  const validateOptions =
+    !moduleOptions ||
     moduleOptions.validateOptions === undefined ||
     moduleOptions.validateOptions === true;
 
@@ -217,8 +219,8 @@ export default function quoteCombine(
     group = { pending: new Map() };
     slugMap.set(key, group);
   }
-  const entry: Batch = group.pending.get(symbol) ?? group.open ??
-    { symbols: new Map() };
+  const entry: Batch = group.pending.get(symbol) ??
+    group.open ?? { symbols: new Map() };
 
   return new Promise((resolve, reject) => {
     let symbolPromiseCallbacks = entry.symbols.get(symbol);
@@ -255,30 +257,32 @@ export default function quoteCombine(
       thisQuote(symbols, queryOptionsOverrides, {
         ...moduleOptions,
         validateResult: true,
-      }).then((results) => {
-        for (const result of results) {
-          const promises = entry.symbols.get(result.symbol);
-          if (!promises) continue; // symbol normalized/renamed by Yahoo; requester resolves undefined below (#150 loop)
-          for (const promise of promises) {
-            promise.resolve(result);
-            promise.resolved = true;
-          }
-        }
-
-        // Check for symbols we asked for and didn't get back,
-        // e.g. non-existant symbols (#150)
-        for (const [_symbol, promises] of entry.symbols) {
-          for (const promise of promises) {
-            if (!promise.resolved) {
-              promise.resolve(undefined);
+      })
+        .then((results) => {
+          for (const result of results) {
+            const promises = entry.symbols.get(result.symbol);
+            if (!promises) continue; // symbol normalized/renamed by Yahoo; requester resolves undefined below (#150 loop)
+            for (const promise of promises) {
+              promise.resolve(result);
+              promise.resolved = true;
             }
           }
-        }
-      }).catch((error) => {
-        for (const symbolPromiseCallbacks of entry.symbols.values()) {
-          for (const promise of symbolPromiseCallbacks) promise.reject(error);
-        }
-      });
+
+          // Check for symbols we asked for and didn't get back,
+          // e.g. non-existant symbols (#150)
+          for (const [_symbol, promises] of entry.symbols) {
+            for (const promise of promises) {
+              if (!promise.resolved) {
+                promise.resolve(undefined);
+              }
+            }
+          }
+        })
+        .catch((error) => {
+          for (const symbolPromiseCallbacks of entry.symbols.values()) {
+            for (const promise of symbolPromiseCallbacks) promise.reject(error);
+          }
+        });
     };
     entry.timeout = setTimeout(dispatch, debounceTime);
     if (maxWait !== undefined && entry.deadline === undefined) {

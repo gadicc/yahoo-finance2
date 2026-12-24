@@ -9,9 +9,7 @@ type Notice = {
 };
 
 export type NOTICE_IDS =
-  | "yahooSurvey"
-  | "ripHistorical"
-  | "quoteSummaryFinancialStatements";
+  "yahooSurvey" | "ripHistorical" | "quoteSummaryFinancialStatements";
 
 const notices: Record<NOTICE_IDS, Notice> = {
   quoteSummaryFinancialStatements: {
@@ -63,7 +61,8 @@ export default class Notices {
     if (this._suppressed.has(id)) return;
     if (n.onceOnly) this._suppressed.add(id);
 
-    const text = n.text +
+    const text =
+      n.text +
       (n.onceOnly ? "  This will only be shown once, but you" : "You") +
       " can suppress this message in future with `new YahooFinance({ suppressNotices: ['" +
       id +
