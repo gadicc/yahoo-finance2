@@ -798,6 +798,7 @@ export interface FundamentalsTimeSeriesCashFlowResult {
   cashReceiptsfromLoans?: number;
   cashReceiptsfromDepositsbyBanksandCustomers?: number;
   cashReceiptsfromTaxRefunds?: number;
+  /** Cash flow amount reported under Yahoo’s `AmortizationAmortizationCashFlow` key. */
   amortizationAmortizationCashFlow?: number;
 }
 
