@@ -46,7 +46,9 @@ npm 10.9.11 Workers graph; never install it with Bun.
 Strict tests need Linux, Bubblewrap, Python 3, libseccomp and namespace support.
 They fail closed, clear capture controls, deny Unix/IP/VSOCK sockets and io_uring,
 and mount fixtures read-only for descendants. Exactly five reviewed tooling
-controls use an explicit separate Unix-IPC profile; new files stay strict. Direct `bun test` bypasses this policy. Explicit
+controls use an explicit separate Unix-IPC profile. New files stay strict.
+Direct `bun test` stops with usage guidance. Import test helpers from
+`tests/common.ts` or `tests/helpers/runner.ts` in new test files. Explicit
 native replay provides a narrower trusted library/portable-tooling inventory,
 a read-only FMC store and fixture-byte checks, without an OS sandbox. It never
 retries a failed strict run automatically. Read [testing](./docs/testing.md) and

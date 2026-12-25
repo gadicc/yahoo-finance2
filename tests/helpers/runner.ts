@@ -1,3 +1,4 @@
+import "./require-launcher.ts";
 import { it as nativeIt } from "bun:test";
 import { format } from "node:util";
 export {

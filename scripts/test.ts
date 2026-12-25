@@ -194,7 +194,10 @@ export function fingerprint(
       const path = join(directory, entry.name);
       if (path === join(root, "tests", "cloudflare")) continue;
       if (entry.isDirectory()) visit(path);
-      else if (entry.isFile() && /\.(?:[cm]?[jt]sx?|json)$/.test(entry.name)) {
+      else if (
+        entry.isFile() &&
+        /\.(?:[cm]?[jt]sx?|json|toml)$/.test(entry.name)
+      ) {
         hashFile(path);
       }
     }
@@ -265,6 +268,7 @@ async function runBatch(
   const command = [
     process.execPath,
     "test",
+    `--config=${join(repository, "scripts/testing/launcher.toml")}`,
     "--no-env-file",
     "--no-orphans",
     ...(options.native

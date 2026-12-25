@@ -165,8 +165,8 @@ bun run test:serial -- src/modules/quote.test.ts
 Use focused/serial replay for iteration. Full strict validation also covers
 compiler/package/subprocess/kernel tooling, so its timing is not the original
 1,319-test/43-file benchmark. Strict replay requires Linux, Bubblewrap, Python 3,
-libseccomp and namespace support, and fails closed. Direct `bun test` bypasses
-that boundary. Explicit `bun run test:native` offers narrower trusted portable
+libseccomp and namespace support, and fails closed. Direct `bun test` stops with
+usage guidance. Explicit `bun run test:native` offers narrower trusted portable
 replay with a read-only FMC store and fixture-byte checks, without an OS sandbox
 or automatic retry. See `docs/testing.md`.
 

@@ -11,8 +11,9 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import * as ts from "typescript";
 import { test } from "../tests/helpers/runner.ts";
 import { expect } from "../tests/helpers/assertions.ts";
 import {
@@ -60,6 +61,77 @@ function workspace() {
     },
   };
 }
+
+test("direct Bun tests stop at the root preload or the shared subdirectory guard", () => {
+  using space = workspace();
+  for (const path of [
+    "bunfig.toml",
+    "tests/helpers/require-launcher.ts",
+    "tests/helpers/runner.ts",
+  ]) {
+    space.put(
+      path,
+      readFileSync(new URL("../" + path, import.meta.url), "utf8"),
+    );
+  }
+  // A plain Bun file must be stopped before even its top-level code runs.
+  space.put("src/plain.test.ts", `console.log("EVALUATED_MODULE"); ${pass}`);
+  const guarded = `import {test} from "../../tests/helpers/runner.ts";
+    console.log("EVALUATED_MODULE");
+    test("guarded leaf", () => console.log("SELECTED_LEAF"));`;
+  space.put("src/modules/one.test.ts", guarded);
+  space.put("src/modules/two.test.ts", guarded);
+
+  for (const [directory, ...args] of [
+    [""],
+    ["", "src/plain.test.ts"],
+    ["src", "modules/one.test.ts"],
+    ["src/modules"],
+  ]) {
+    const child = spawnSync(process.execPath, ["test", ...args], {
+      cwd: join(space.root, directory),
+      encoding: "utf8",
+      timeout: 5000,
+    });
+    if (child.error) throw child.error;
+    const output = child.stdout + child.stderr;
+    expect(child.status, output).toBe(1);
+    expect(child.stderr).toContain("bun run test -- <file>");
+    expect(child.stderr).toContain("docs/testing.md");
+    expect(output).not.toContain("EVALUATED_MODULE");
+    expect(output).not.toContain("SELECTED_LEAF");
+  }
+
+  for (const flags of [[], ["--serial"], ["--native"]]) {
+    const result = space.run([...flags, "src/modules"]);
+    expect(result.code, result.output).toBe(0);
+    expect(result.output.match(/SELECTED_LEAF/g)).toHaveLength(2);
+  }
+}, 20000);
+
+test("all maintained tests import the guarded runner or common harness", () => {
+  const root = fileURLToPath(new URL("../", import.meta.url));
+  const helpers = new Set([
+    join(root, "tests/helpers/runner.ts"),
+    join(root, "tests/common.ts"),
+  ]);
+  for (const file of inventory(root)) {
+    const path = join(root, file);
+    const source = ts.createSourceFile(
+      path,
+      readFileSync(path, "utf8"),
+      ts.ScriptTarget.Latest,
+    );
+    const guarded = source.statements.some(
+      (statement) =>
+        ts.isImportDeclaration(statement) &&
+        !statement.importClause?.isTypeOnly &&
+        ts.isStringLiteral(statement.moduleSpecifier) &&
+        helpers.has(resolve(dirname(path), statement.moduleSpecifier.text)),
+    );
+    expect(guarded, file).toBe(true);
+  }
+});
 
 test("inventory is recursive, sorted, and excludes Workers, generated files and symlinks", () => {
   using space = workspace();
@@ -674,7 +746,12 @@ test("watch reruns after config, executable and root policy changes", async () =
       },
     });
   space.put("tsconfig.paths.json", config("one"));
-  for (const name of ["tsconfig.migration.json", "deno.json", "bunfig.toml"]) {
+  for (const name of [
+    "tsconfig.migration.json",
+    "deno.json",
+    "bunfig.toml",
+    "scripts/testing/launcher.toml",
+  ]) {
     const before = fingerprint(space.root);
     space.put(name, name.endsWith(".toml") ? "# runtime configuration" : "{}");
     expect(fingerprint(space.root), name).not.toBe(before);

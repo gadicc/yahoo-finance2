@@ -35,7 +35,9 @@ Default replay is the maintained library tier, `src/**/*.test.ts` plus top-level
 focused tooling paths remain supported. `--list` prints either selected tier.
 Use `bun run test:watch -- PATH` for iteration. Strict replay needs Linux,
 Bubblewrap, Python 3, libseccomp and namespaces and fails closed. Direct
-`bun test` bypasses the policy. Read [testing](docs/testing.md) for guards,
+`bun test` stops with advice to use the project launcher. Import test helpers
+from `tests/common.ts` or `tests/helpers/runner.ts` so the check also runs in
+subdirectories. Read [testing](docs/testing.md) for guards,
 filter/timeout/coverage semantics and the explicit trusted native option for
 Linux/macOS/Windows. [CI](docs/ci.md) owns complete validation and upload policy.
 

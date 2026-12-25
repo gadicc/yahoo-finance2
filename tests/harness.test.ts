@@ -2,6 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 import {
   afterAll,
@@ -358,10 +359,17 @@ function childTests(sources: string[], flags: string[] = []) {
       writeFileSync(path, source);
       return path;
     });
-    const child = spawnSync(process.execPath, ["test", ...flags, ...paths], {
-      encoding: "utf8",
-      timeout: 20_000,
-    });
+    const config = fileURLToPath(
+      new URL("../scripts/testing/launcher.toml", import.meta.url),
+    );
+    const child = spawnSync(
+      process.execPath,
+      ["test", `--config=${config}`, ...flags, ...paths],
+      {
+        encoding: "utf8",
+        timeout: 20_000,
+      },
+    );
     if (child.error) throw child.error;
     return { status: child.status, output: child.stdout + child.stderr };
   } finally {

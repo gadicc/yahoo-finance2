@@ -1,0 +1,4 @@
+# The project launchers select this config explicitly. Unlike an environment
+# variable, the define does not carry over to a nested `bun test`.
+[define]
+__YF_TEST_LAUNCHER__ = "true"

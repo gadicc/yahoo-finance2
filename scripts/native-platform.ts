@@ -447,6 +447,7 @@ export async function main(options: Options): Promise<void> {
       summary.nativeRuns = {};
       command("portable-helper-controls", process.execPath, [
         "test",
+        `--config=${join(repository, "scripts/testing/launcher.toml")}`,
         "--preload",
         join(repository, "scripts/testing/native-platform-preload.mjs"),
         "scripts/native-platform.test.ts",

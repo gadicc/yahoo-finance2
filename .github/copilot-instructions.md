@@ -27,7 +27,8 @@ bun run docs:lint
 
 Use `bun run test:replay` for guarded library replay, `bun run test:full` for
 the complete library/tooling inventory and `bun run test:watch` for iteration. Strict tests need Linux/Bubblewrap/Python/libseccomp/namespaces and
-fail closed. Direct `bun test` bypasses the launcher. Explicit
+fail closed. Direct `bun test` stops with usage guidance. Import test helpers
+from `tests/common.ts` or `tests/helpers/runner.ts` in new test files. Explicit
 `bun run test:native` is narrower trusted portable library replay, with a
 read-only cache store and fixture-byte detection, without an OS sandbox or
 an automatic fallback. See [native scope](../docs/testing.md#explicit-native-replay).

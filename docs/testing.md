@@ -22,10 +22,21 @@ bun run test -- --filter quote --name 'validates|symbol'
 bun scripts/test.ts --list
 ```
 
+Run these commands from the repository root. Direct `bun test` skips the
+project launcher, so the root `bunfig.toml` preload stops it before test files
+load and prints the supported commands. Bun skips that config when started in
+a subdirectory. In that case, the shared test runner stops the file when
+imported. Earlier imports can still run. Use a runtime import from
+`tests/common.ts` or `tests/helpers/runner.ts` in each new test file.
+
+The launchers explicitly select `scripts/testing/launcher.toml`. Its Bun
+define applies only to that invocation, so a nested direct `bun test` still
+gets the warning. This check catches accidental use. It cannot enforce
+isolation or prove that a process is sandboxed.
+
 Strict replay needs Linux, Python 3, Bubblewrap, libseccomp and working user,
 mount, network and PID namespaces. Missing prerequisites fail closed. WSL/VM
-setups must actually satisfy them. Direct `bun test` bypasses the launcher and
-is not accepted strict verification. No guard failure retries in native mode.
+setups must actually satisfy them. No guard failure retries in native mode.
 
 The launcher clears capture controls, selects replay and uses read-only host
 and fixture mounts plus private writable scratch. Children inherit its boundary.

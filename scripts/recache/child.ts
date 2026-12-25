@@ -13,6 +13,9 @@ import {
 } from "../../tests/recacheStats.ts";
 
 const guard = fileURLToPath(new URL("../testing/offline.py", import.meta.url));
+const config = fileURLToPath(
+  new URL("../testing/launcher.toml", import.meta.url),
+);
 const preload = fileURLToPath(new URL("./preload.ts", import.meta.url));
 
 export interface CaptureChildResult {
@@ -57,6 +60,7 @@ export async function runCaptureChild(
       "--",
       process.execPath,
       "test",
+      `--config=${config}`,
       "--no-env-file",
       "--no-orphans",
       "--isolate",
