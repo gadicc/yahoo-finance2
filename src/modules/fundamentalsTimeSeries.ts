@@ -1010,20 +1010,15 @@ const processResponse = function (
       if (!keyedByTimestamp[timestamp]) {
         keyedByTimestamp[timestamp] = { date: timestamp };
       }
-      if (
-        !result[dataKey][ct] ||
-        !result[dataKey][ct].reportedValue ||
-        !result[dataKey][ct].reportedValue.raw
-      ) {
-        continue;
-      }
+      const raw = result[dataKey][ct]?.reportedValue?.raw;
+      if (raw == null) continue;
 
       const short = dataKey.replace(replace, "");
       const key =
         short === short.toUpperCase()
           ? short
           : short[0].toLowerCase() + short.slice(1);
-      keyedByTimestamp[timestamp][key] = result[dataKey][ct].reportedValue.raw;
+      keyedByTimestamp[timestamp][key] = raw;
 
       const thisPeriodType = result[dataKey][ct].periodType;
       if (thisPeriodType) {

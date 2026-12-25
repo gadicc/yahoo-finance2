@@ -22,6 +22,41 @@ describe("fundamentalsTimeSeries", () => {
   const period1 = "2020-01-01";
   const period2 = "2025-12-31";
 
+  it("keeps an all-zero period and skips missing and null observations", async () => {
+    const client = new YahooFinance();
+    client._fetch = () =>
+      Promise.resolve({
+        timeseries: {
+          result: [
+            {
+              meta: {},
+              timestamp: [1664496000, 1696032000, 1727654400, 1759190400],
+              annualTaxEffectOfUnusualItems: [
+                { periodType: "12M", reportedValue: { raw: 0 } },
+                null,
+                { periodType: "12M" },
+                { periodType: "12M", reportedValue: { raw: null } },
+              ],
+            },
+          ],
+        },
+      });
+    const result = await client.fundamentalsTimeSeries("AAPL", {
+      type: "annual",
+      period1,
+      period2,
+      module: "all",
+    });
+    expect(result).toEqual([
+      {
+        TYPE: "ALL",
+        periodType: "12M",
+        date: new Date("2022-09-30"),
+        taxEffectOfUnusualItems: 0,
+      },
+    ]);
+  });
+
   it.each(allSymbols)(
     "passes validation for symbol '%s'",
     async (symbol, t, onFinish) => {
