@@ -38,8 +38,14 @@ export default class Queue {
 
     this._running++;
     this._lastRun = Date.now();
-    job
-      .func()
+    // Start immediately, but route synchronous throws through the same cleanup.
+    let promise: Promise<unknown>;
+    try {
+      promise = job.func();
+    } catch (error) {
+      promise = Promise.reject(error);
+    }
+    promise
       .then((result) => job.resolve(result))
       .catch((error) => job.reject(error))
       .finally(() => {

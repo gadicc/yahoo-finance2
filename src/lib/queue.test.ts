@@ -86,6 +86,63 @@ describe("Queue", () => {
     expect(order).toEqual(["start 1", "start 2"]);
   });
 
+  it("releases the slot when a job throws before returning a promise", async () => {
+    const queue = new Queue();
+    const error = new Error("synchronous failure");
+    let started = false;
+    const failed = queue.add(() => {
+      started = true;
+      throw error;
+    });
+
+    expect(started).toBe(true);
+    await expect(failed).rejects.toBe(error);
+    expect(await queue.add(() => Promise.resolve("next"))).toBe("next");
+  }, 1000);
+
+  it("rejects a waiting job that throws and continues to its successor", async () => {
+    const queue = new Queue();
+    const error = new Error("queued failure");
+    const first = queue.add(() => Promise.resolve("first"));
+    const failed = queue.add(() => {
+      throw error;
+    });
+    const next = queue.add(() => Promise.resolve("next"));
+
+    await Promise.all([
+      expect(first).resolves.toBe("first"),
+      expect(failed).rejects.toBe(error),
+      expect(next).resolves.toBe("next"),
+    ]);
+  }, 1000);
+
+  it("keeps the pacing interval after a synchronous throw", async () => {
+    const time = new FakeTime();
+    try {
+      const queue = new Queue({ interval: 100 });
+      const error = new Error("timer failure");
+      const starts: number[] = [];
+      const first = queue.add(() => Promise.resolve());
+      const failed = queue.add(() => {
+        starts.push(Date.now());
+        throw error;
+      });
+      const next = queue.add(() => {
+        starts.push(Date.now());
+        return Promise.resolve();
+      });
+      const rejected = expect(failed).rejects.toBe(error);
+
+      await time.tickAsync(199);
+      expect(starts).toHaveLength(1);
+      await time.tickAsync(1);
+      await Promise.all([first, rejected, next]);
+      expect(starts[1] - starts[0]).toBe(100);
+    } finally {
+      time.restore();
+    }
+  }, 1000);
+
   it("interval pacing: paces job starts with FakeTime", async () => {
     const time = new FakeTime();
     try {
