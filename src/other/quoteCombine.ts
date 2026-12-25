@@ -30,7 +30,8 @@
  *   reuse the same `fetch`, `fetchOptions`, and `queue` references and matching validation flags.
  *   Treat options as immutable while requests are pending.
  *
- * - Query options (i.e. `fields`, above) and the shape of the return result are identical to that of quote().
+ * - A missing symbol resolves to `undefined`. The batch uses array mode internally.
+ *   Omit `return` or specify `"array"` to receive the individual quote.
  *
  * - If you call `quoteCombine()` multiple times with different {@linkcode QuoteOptions}, `quote()` will be called separately for each unique set of queryOptions and its associated set of symbols.
  *
@@ -136,9 +137,9 @@ export const defaultOptions: QuoteCombineOptions = {
 export default function quoteCombine(
   this: ModuleThis,
   query: string,
-  queryOptionsOverrides?: QuoteOptions,
+  queryOptionsOverrides?: QuoteOptionsWithReturnArray,
   moduleOptions?: ModuleOptionsWithValidateTrue,
-): Promise<Quote>;
+): Promise<Quote | undefined>;
 
 /**
  * Debounce multiple calls into a single {@linkcode [modules/quote] quote()} network request.
@@ -149,7 +150,7 @@ export default function quoteCombine(
 export default function quoteCombine(
   this: ModuleThis,
   query: string,
-  queryOptionsOverrides?: QuoteOptions,
+  queryOptionsOverrides?: QuoteOptionsWithReturnArray,
   moduleOptions?: ModuleOptionsWithValidateFalse,
 ): Promise<unknown>;
 

@@ -23,6 +23,12 @@ const result = await yf.recommendationsBySymbol("BZ=F");
 const recommendations = result?.recommendedSymbols ?? [];
 ```
 
+`quoteCombine()` returns one quote or `undefined` per request. Omit `return`
+or use `"array"` for its internal batch. TypeScript now rejects the object
+and map modes that already failed at runtime. If you previously passed a
+variable typed as `QuoteOptions`, narrow it to `QuoteOptionsWithReturnArray`
+or infer the options from a literal.
+
 ## Financial statements in v5
 
 For cash flow and combined statements, use `amortizationAmortizationCashFlow`.

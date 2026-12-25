@@ -36,7 +36,7 @@ describe("quoteCombine", () => {
       client.quoteCombine("IBM", {}, {}),
     ];
     fakeTime.runAll();
-    expect((await Promise.all(results)).map((r) => r.symbol)).toEqual([
+    expect((await Promise.all(results)).map((r) => r?.symbol)).toEqual([
       "AAPL",
       "TSLA",
       "MSFT",
@@ -139,7 +139,7 @@ describe("quoteCombine", () => {
     results.push(client.quoteCombine("TSLA"));
     fakeTime.runAll();
     expect(calls).toEqual(["AAPL", "TSLA"]);
-    expect((await Promise.all(results)).map((r) => r.symbol)).toEqual([
+    expect((await Promise.all(results)).map((r) => r?.symbol)).toEqual([
       "AAPL",
       "TSLA",
       "AAPL",
@@ -153,7 +153,7 @@ describe("quoteCombine", () => {
     const promise = yf
       .quoteCombine("AAPL", undefined, { devel })
       .then((result) => {
-        expect(result.symbol).toBe("AAPL");
+        expect(result?.symbol).toBe("AAPL");
       });
 
     fakeTime.runAll();
@@ -165,11 +165,11 @@ describe("quoteCombine", () => {
 
     const promise = Promise.all([
       yf.quoteCombine("AAPL", undefined, opts).then((result) => {
-        expect(result.symbol).toBe("AAPL");
+        expect(result?.symbol).toBe("AAPL");
       }),
 
       yf.quoteCombine("TSLA", undefined, opts).then((result) => {
-        expect(result.symbol).toBe("TSLA");
+        expect(result?.symbol).toBe("TSLA");
       }),
     ]).then(() => {});
 
@@ -188,7 +188,7 @@ describe("quoteCombine", () => {
           devel: { id: "quoteCombine-AAPL", t, onFinish },
         })
         .then((result) => {
-          expect(result.symbol).toBe("AAPL");
+          expect(result?.symbol).toBe("AAPL");
         }),
 
       yf
@@ -196,7 +196,7 @@ describe("quoteCombine", () => {
           devel: { id: "quoteCombine-TSLA", t, onFinish },
         })
         .then((result) => {
-          expect(result.symbol).toBe("TSLA");
+          expect(result?.symbol).toBe("TSLA");
         }),
     ]).then(() => {});
 
@@ -219,7 +219,7 @@ describe("quoteCombine", () => {
     const opts = { devel: { id: "quoteCombine-AAPL-NONEXIST", t, onFinish } };
     const promise = Promise.all([
       yf.quoteCombine("AAPL", undefined, opts).then((result) => {
-        expect(result.symbol).toBe("AAPL");
+        expect(result?.symbol).toBe("AAPL");
       }),
 
       yf.quoteCombine("NONEXIST", undefined, opts).then((result) => {
@@ -229,6 +229,17 @@ describe("quoteCombine", () => {
 
     fakeTime.runAll();
     return promise;
+  });
+
+  it("rejects unsupported return modes with and without result validation", () => {
+    // @ts-expect-error: batches only support array mode.
+    expect(() => yf.quoteCombine("AAPL", { return: "map" })).toThrow(
+      /return types/,
+    );
+    expect(() =>
+      // @ts-expect-error: skipping validation does not enable object mode.
+      yf.quoteCombine("AAPL", { return: "object" }, { validateResult: false }),
+    ).toThrow(/return types/);
   });
 
   it("throws if symbol arg is not a single string", () => {
@@ -256,10 +267,10 @@ describe("quoteCombine", () => {
     const opts2 = { devel: { id: "quoteCombine-TSLA", t, onFinish } };
 
     const p1 = yf1.quoteCombine("AAPL", undefined, opts1).then((res) => {
-      expect(res.symbol).toBe("AAPL");
+      expect(res?.symbol).toBe("AAPL");
     });
     const p2 = yf2.quoteCombine("TSLA", undefined, opts2).then((res) => {
-      expect(res.symbol).toBe("TSLA");
+      expect(res?.symbol).toBe("TSLA");
     });
 
     fakeTime.runAll();
