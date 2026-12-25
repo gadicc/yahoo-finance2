@@ -80,9 +80,7 @@ export const object: Validator = function object(
   }
   // end TwoNumberRange.
 
-  if (typeof input !== "object") {
-    console.log({ schemaPath, schema });
-
+  if (typeof input !== "object" || input === null || Array.isArray(input)) {
     errors.push({
       instancePath,
       schemaPath,

@@ -102,6 +102,14 @@ const defNoLogParams = {
 };
 
 describe("validateAndCoerceTypes", () => {
+  it("rejects arrays and null even when an object has no required keys", () => {
+    for (const noAdditional of [[], null]) {
+      expect(() =>
+        validateAndCoerceTypes({ ...defNoLogParams, object: { noAdditional } }),
+      ).toThrow(/Failed Yahoo Schema/);
+    }
+  });
+
   describe("coersion", () => {
     describe("numbers", () => {
       it("passes regular numbers", () => {
