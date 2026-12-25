@@ -9,7 +9,10 @@ import {
 } from "../../tests/common.ts";
 
 import quoteSummary, { type QuoteSummaryModules } from "./quoteSummary.ts";
-import { InvalidOptionsError } from "../lib/errors.ts";
+import {
+  FailedYahooValidationError,
+  InvalidOptionsError,
+} from "../lib/errors.ts";
 
 const YahooFinance = createTestYahooFinance({ modules: { quoteSummary } });
 const logger = console; // spyLogger();
@@ -67,6 +70,93 @@ function itValidates(
 
 describe("quoteSummary", () => {
   setupCache();
+
+  describe("topHoldings sector weightings", () => {
+    function withSectors(sectorWeightings: unknown) {
+      const client = new YahooFinance({
+        logger: spyLogger(),
+        versionCheck: false,
+      });
+      client._fetch = () =>
+        Promise.resolve({
+          quoteSummary: {
+            result: [
+              {
+                topHoldings: {
+                  maxAge: 1,
+                  holdings: [],
+                  equityHoldings: {
+                    priceToBook: 0,
+                    priceToCashflow: 0,
+                    priceToEarnings: 0,
+                    priceToSales: 0,
+                  },
+                  bondHoldings: {},
+                  bondRatings: [{ aaa: 0.25 }, { aa: 0 }],
+                  sectorWeightings,
+                },
+              },
+            ],
+          },
+        });
+      return client;
+    }
+
+    it("keys weights by sector before coercion and preserves bond ratings", async () => {
+      const client = withSectors([
+        { realestate: 0 },
+        { technology: { raw: 0.59150004 } },
+      ]);
+      const { topHoldings } = await client.quoteSummary("QQQ", {
+        modules: ["topHoldings"],
+      });
+      expect(topHoldings?.sectorWeightings.technology).toBe(0.59150004);
+      expect(topHoldings?.sectorWeightings.realestate).toBe(0);
+      expect(topHoldings?.sectorWeightings.energy).toBeUndefined();
+      expect(topHoldings?.bondRatings).toEqual([{ aaa: 0.25 }, { aa: 0 }]);
+    });
+
+    it("returns an empty object for funds without sectors", async () => {
+      const result = await withSectors([]).quoteSummary("HISU-U.TO", {
+        modules: "all",
+      });
+      expect(result.topHoldings?.sectorWeightings).toEqual({});
+    });
+
+    it("also normalizes sectors when result validation is disabled", async () => {
+      const result = await withSectors([{ energy: 0 }]).quoteSummary(
+        "QQQ",
+        { modules: ["topHoldings"] },
+        { validateResult: false },
+      );
+      expect(result).toMatchObject({
+        topHoldings: { sectorWeightings: { energy: 0 } },
+      });
+    });
+
+    it("validates individual weights after merging", async () => {
+      const client = withSectors([{ energy: "bad" }]);
+      await expect(
+        client.quoteSummary("QQQ", { modules: ["topHoldings"] }),
+      ).rejects.toThrow(FailedYahooValidationError);
+    });
+
+    it("preserves conflicting or malformed rows for validation and unvalidated callers", async () => {
+      for (const rows of [[{ energy: 0 }, { energy: 1 }], [null], [[]]]) {
+        const client = withSectors(rows);
+        const options = { modules: ["topHoldings" as const] };
+        await expect(client.quoteSummary("QQQ", options)).rejects.toThrow(
+          FailedYahooValidationError,
+        );
+        const unchecked = await client.quoteSummary("QQQ", options, {
+          validateResult: false,
+        });
+        expect(unchecked).toMatchObject({
+          topHoldings: { sectorWeightings: rows },
+        });
+      }
+    });
+  });
 
   describe("formatting", () => {
     it("requests unformatted values by default and with explicit false", async () => {

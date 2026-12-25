@@ -1021,7 +1021,8 @@ export interface TopHoldings {
   equityHoldings: TopHoldingsEquityHoldings;
   bondHoldings: object;
   bondRatings: TopHoldingsBondRating[];
-  sectorWeightings: TopHoldingsSectorWeighting[];
+  /** Portfolio weights by sector. Empty when Yahoo reports no sectors. */
+  sectorWeightings: TopHoldingsSectorWeighting;
   cashPosition?: number;
   otherPosition?: number;
   preferredPosition?: number;

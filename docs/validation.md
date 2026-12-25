@@ -244,7 +244,7 @@ For example, say we had this error:
       },
       bondHoldings: {},
       bondRatings: [],
-      sectorWeightings: [],
+      sectorWeightings: {},
     },
   },
 ];

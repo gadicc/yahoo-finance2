@@ -71,6 +71,22 @@ or override it.
 
 ## Quote summary changes in v5
 
+### Sector weightings
+
+`topHoldings.sectorWeightings` now returns one object keyed by sector.
+Replace an array search with a property lookup. A weight of zero remains
+`0`, a missing sector returns `undefined`, and an empty list becomes `{}`.
+`bondRatings` remains an array.
+
+```ts
+const { topHoldings } = await yf.quoteSummary("QQQ", {
+  modules: ["topHoldings"],
+});
+// v4: topHoldings?.sectorWeightings.find(row => "technology" in row)?.technology
+const technology = topHoldings?.sectorWeightings.technology;
+const sectors = Object.entries(topHoldings?.sectorWeightings ?? {});
+```
+
 ### Formatting numbers
 
 Remove `formatted: true` from `quoteSummary()` calls. It now raises

@@ -181,6 +181,21 @@ const queryOptionsDefaults = {
   modules: ["price", "summaryDetail"],
 };
 
+// Leave malformed or conflicting rows intact for normal result validation.
+const normalizeSectorWeightings = (rows: unknown[]) => {
+  const weights = new Map<string, unknown>();
+  for (const row of rows) {
+    if (typeof row !== "object" || row === null || Array.isArray(row)) {
+      return rows;
+    }
+    for (const [sector, weight] of Object.entries(row)) {
+      if (weights.has(sector)) return rows;
+      weights.set(sector, weight);
+    }
+  }
+  return Object.fromEntries(weights);
+};
+
 const statementModules = new Set<QuoteSummaryModules>([
   "balanceSheetHistory",
   "balanceSheetHistoryQuarterly",
@@ -292,7 +307,14 @@ export default function quoteSummary(
           throw new Error("Unexpected result: " + JSON.stringify(result));
         }
 
-        return result.quoteSummary.result[0];
+        const summary = result.quoteSummary.result[0];
+        const holdings = summary?.topHoldings;
+        if (Array.isArray(holdings?.sectorWeightings)) {
+          holdings.sectorWeightings = normalizeSectorWeightings(
+            holdings.sectorWeightings,
+          );
+        }
+        return summary;
       },
     },
 

@@ -3071,10 +3071,7 @@
           }
         },
         "sectorWeightings": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/TopHoldingsSectorWeighting"
-          }
+          "$ref": "#/definitions/TopHoldingsSectorWeighting"
         },
         "cashPosition": {
           "type": "number"
@@ -3444,6 +3441,7 @@
       },
       "additionalProperties": false
     },
+    "normalizeSectorWeightings": {},
     "quoteSummary": {}
   }
 }
