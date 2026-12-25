@@ -249,16 +249,18 @@ export default function quoteCombine(
 
       const symbols: string[] = Array.from(entry.symbols.keys());
 
-      const thisQuote = quote.bind(this) as (
+      const batchQuote: (
+        this: ModuleThis,
         symbols: string[],
         options?: QuoteOptionsWithReturnArray,
         moduleOptions?: ModuleOptionsWithValidateTrue,
-      ) => Promise<QuoteResponseArray>;
+      ) => Promise<QuoteResponseArray> = quote;
 
-      thisQuote(symbols, queryOptionsOverrides, {
-        ...moduleOptions,
-        validateResult: true,
-      })
+      batchQuote
+        .call(this, symbols, queryOptionsOverrides, {
+          ...moduleOptions,
+          validateResult: true,
+        })
         .then((results) => {
           for (const result of results) {
             const promises = entry.symbols.get(result.symbol);

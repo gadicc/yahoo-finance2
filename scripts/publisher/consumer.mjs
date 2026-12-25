@@ -47,6 +47,7 @@ const client=new YahooFinance({cookieJar,versionCheck:false,suppressNotices:["ya
   fetches++;const url=new URL(String(input));assert.equal(url.hostname,"query2.finance.yahoo.com");assert.equal(url.pathname,"/v7/finance/quote");assert.equal(url.searchParams.get("symbols"),"PUBLISHER");assert.equal(url.searchParams.get("crumb"),"publisher-crumb");assert(JSON.stringify(init)?.includes(${JSON.stringify(version)}));return Response.json({quoteResponse:{result:[quote],error:null}});
 }});
 const result=await client.quote("PUBLISHER");
+assert(result);
 const typedSymbol:string=result.symbol;
 assert.equal(typedSymbol,"PUBLISHER");assert.equal(result.regularMarketPrice,123.45);assert(result.regularMarketTime instanceof Date);assert.equal(result.regularMarketTime.toISOString(),"2023-11-14T22:13:20.000Z");
 assert.equal(fetches,1);

@@ -12,7 +12,7 @@
  *
  * // Single symbol
  * const result = await yahooFinance.quote('AAPL');
- * console.log(result.regularMarketPrice, result.currency);
+ * if (result) console.log(result.regularMarketPrice, result.currency);
  *
  * // Multiple symbols
  * const results = await yahooFinance.quote(['AAPL', 'GOOGL', 'TSLA']);
@@ -21,7 +21,7 @@
  * const quotes = await yahooFinance.quote(['AAPL', 'GOOGL'], {
  *   return: "object"
  * });
- * console.log(quotes.AAPL.regularMarketPrice);
+ * console.log(quotes.AAPL?.regularMarketPrice);
  *
  * // Only return specific fields
  * const minimal = await yahooFinance.quote('TSLA', {
@@ -33,7 +33,7 @@
  * ```typescript
  * // Get option quote
  * const optionResult = await yahooFinance.quote("AAPL220121C00025000");
- * console.log(optionResult.strike, optionResult.expireDate);
+ * if (optionResult?.quoteType === "OPTION") console.log(optionResult.strike, optionResult.expireDate);
  * ```
  *
  * @remarks
@@ -667,7 +667,7 @@ export type QuoteResponseArray = Quote[];
 export type QuoteResponseMap = Map<string, Quote>;
 
 /** Quote result as an object with symbol as property name */
-export type QuoteResponseObject = { [key: string]: Quote };
+export type QuoteResponseObject = { [key: string]: Quote | undefined };
 
 /**
  * Configuration options for quote requests.
@@ -694,8 +694,9 @@ export interface QuoteOptions {
   region?: string;
 
   /**
-   * Format for the returned data:
-   * - `"array"` (default): Returns array of quotes in same order as input symbols
+   * Explicit formats apply to both single symbols and arrays. Without a format,
+   * a single symbol returns one quote or undefined. An array returns an array.
+   * - `"array"`: Returns an array of matching quotes
    * - `"object"`: Returns object with symbol names as keys
    * - `"map"`: Returns Map with symbol names as keys
    */
@@ -719,19 +720,31 @@ export interface QuoteOptionsWithReturnObject extends QuoteOptions {
 
 const queryOptionsDefaults = {};
 
-/* --- array input, typed output, honor "return" param --- */
+/** An explicit return mode applies even to a single symbol. */
+export default function quote(
+  this: ModuleThis,
+  query: string | string[],
+  queryOptionsOverrides: QuoteOptions & { return: "array" },
+  moduleOptions?: ModuleOptionsWithValidateTrue,
+): Promise<QuoteResponseArray>;
 
-/**
- * Get quote data for multiple symbols returning an array.
- *
- * **See the {@link [modules/quote] quote module} docs for examples and more.**
- * @see {@link [modules/quote] quote module} docs for examples and more.
- *
- * @param query - Array of symbol strings to get quotes for
- * @param queryOptionsOverrides - Optional query configuration
- * @param moduleOptions - Optional module configuration
- * @returns Promise resolving to array of Quote objects
- */
+/** Return matching quotes in a map keyed by symbol. */
+export default function quote(
+  this: ModuleThis,
+  query: string | string[],
+  queryOptionsOverrides: QuoteOptionsWithReturnMap,
+  moduleOptions?: ModuleOptionsWithValidateTrue,
+): Promise<QuoteResponseMap>;
+
+/** Return matching quotes in an object keyed by symbol. */
+export default function quote(
+  this: ModuleThis,
+  query: string | string[],
+  queryOptionsOverrides: QuoteOptionsWithReturnObject,
+  moduleOptions?: ModuleOptionsWithValidateTrue,
+): Promise<QuoteResponseObject>;
+
+/** An array of symbols defaults to an array of matching quotes. */
 export default function quote(
   this: ModuleThis,
   query: string[],
@@ -739,61 +752,43 @@ export default function quote(
   moduleOptions?: ModuleOptionsWithValidateTrue,
 ): Promise<QuoteResponseArray>;
 
-/**
- * Get quote data for multiple symbols returning a Map.
- *
- * **See the {@link [modules/quote] quote module} docs for examples and more.**
- * @see {@link [modules/quote] quote module} docs for examples and more.
- *
- * @param query - Array of symbol strings to get quotes for
- * @param queryOptionsOverrides - Query configuration with return: "map"
- * @param moduleOptions - Optional module configuration
- * @returns Promise resolving to Map with symbols as keys and Quote objects as values
- */
-export default function quote(
-  this: ModuleThis,
-  query: string[],
-  queryOptionsOverrides?: QuoteOptionsWithReturnMap,
-  moduleOptions?: ModuleOptionsWithValidateTrue,
-): Promise<QuoteResponseMap>;
-
-/**
- * Get quote data for multiple symbols returning an object.
- *
- * **See the {@link [modules/quote] quote module} docs for examples and more.**
- * @see {@link [modules/quote] quote module} docs for examples and more.
- *
- * @param query - Array of symbol strings to get quotes for
- * @param queryOptionsOverrides - Query configuration with return: "object"
- * @param moduleOptions - Optional module configuration
- * @returns Promise resolving to object with symbols as properties and Quote objects as values
- */
-export default function quote(
-  this: ModuleThis,
-  query: string[],
-  queryOptionsOverrides?: QuoteOptionsWithReturnObject,
-  moduleOptions?: ModuleOptionsWithValidateTrue,
-): Promise<QuoteResponseObject>;
-
-/* --- everything else --- */
-
-/**
- * Get quote data for a single symbol.
- *
- * **See the {@link [modules/quote] quote module} docs for examples and more.**
- * @see {@link [modules/quote] quote module} docs for examples and more.
- *
- * @param query - Symbol string to get quote for
- * @param queryOptionsOverrides - Optional query configuration
- * @param moduleOptions - Optional module configuration
- * @returns Promise resolving to a Quote object
- */
+/** A single symbol defaults to one quote, or undefined if Yahoo omits it. */
 export default function quote(
   this: ModuleThis,
   query: string,
-  queryOptionsOverrides?: QuoteOptions,
+  queryOptionsOverrides?: QuoteOptions & { return?: undefined },
   moduleOptions?: ModuleOptionsWithValidateTrue,
-): Promise<Quote>;
+): Promise<Quote | undefined>;
+
+/** Without a fixed return mode, the result depends on the runtime options. */
+export default function quote(
+  this: ModuleThis,
+  query: string[],
+  queryOptionsOverrides: QuoteOptions | undefined,
+  moduleOptions?: ModuleOptionsWithValidateTrue,
+): Promise<QuoteResponseArray | QuoteResponseMap | QuoteResponseObject>;
+
+/** Without an explicit mode, follow the shape of the query. */
+export default function quote(
+  this: ModuleThis,
+  query: string | string[],
+  queryOptionsOverrides?: QuoteOptionsWithReturnArray,
+  moduleOptions?: ModuleOptionsWithValidateTrue,
+): Promise<Quote | undefined | QuoteResponseArray>;
+
+/** Both the query shape and the return mode may vary at runtime. */
+export default function quote(
+  this: ModuleThis,
+  query: string | string[],
+  queryOptionsOverrides: QuoteOptions | undefined,
+  moduleOptions?: ModuleOptionsWithValidateTrue,
+): Promise<
+  | Quote
+  | undefined
+  | QuoteResponseArray
+  | QuoteResponseMap
+  | QuoteResponseObject
+>;
 
 /**
  * Get quote data with validation disabled.
@@ -809,8 +804,8 @@ export default function quote(
 export default function quote(
   this: ModuleThis,
   query: string | string[],
-  queryOptionsOverrides?: QuoteOptions,
-  moduleOptions?: ModuleOptionsWithValidateFalse,
+  queryOptionsOverrides: QuoteOptions | undefined,
+  moduleOptions: ModuleOptionsWithValidateFalse,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Disabling result validation preserves the existing unvalidated return contract.
 ): Promise<any>;
 
@@ -827,7 +822,7 @@ export default function quote(
  * const yahooFinance = new YahooFinance();
  *
  * const quote = await yahooFinance.quote('AAPL');
- * console.log(`${quote.symbol}: $${quote.regularMarketPrice} ${quote.currency}`);
+ * if (quote) console.log(`${quote.symbol}: $${quote.regularMarketPrice} ${quote.currency}`);
  * ```
  *
  * @example Multiple Symbols
@@ -840,7 +835,7 @@ export default function quote(
  * const quoteObj = await yahooFinance.quote(['AAPL', 'GOOGL'], {
  *   return: "object"
  * });
- * console.log(quoteObj.AAPL.regularMarketPrice);
+ * console.log(quoteObj.AAPL?.regularMarketPrice);
  * ```
  *
  * @example Specific Fields Only
@@ -853,7 +848,7 @@ export default function quote(
  * @example Options Contract
  * ```typescript
  * const option = await yahooFinance.quote("AAPL220121C00025000");
- * console.log(`Strike: $${option.strike}, Expires: ${option.expireIsoDate}`);
+ * if (option?.quoteType === "OPTION") console.log(`Strike: $${option.strike}, Expires: ${option.expireIsoDate}`);
  * ```
  *
  * @param query - Symbol or array of symbols to get quotes for.
@@ -864,9 +859,9 @@ export default function quote(
  * @param moduleOptions - Optional module configuration (validateResult, etc.)
  *
  * @returns Promise that resolves to:
- *          - Single Quote object (for string input)
+ *          - Single Quote object or undefined (for string input with default options)
  *          - Quote array (for array input with default options)
- *          - Quote object/Map (for array input with return option)
+ *          - Array, object or Map for either input with an explicit return option
  *
  * @throws Will throw an error if:
  *         - Network request fails
@@ -875,7 +870,7 @@ export default function quote(
  *
  * @remarks
  * **Important Notes:**
- * - Missing symbols are skipped in results (no undefined entries)
+ * - Collections omit missing symbols
  * - Delisted symbols (`quoteType: "NONE"`) are filtered out
  * - Some fields like earnings dates may be inaccurate (±2 days)
  * - Essential fields (`language`, `quoteType`, etc.) are always returned
@@ -944,21 +939,18 @@ export default async function quote(
       case "array":
         return results as Quote[];
       case "object": {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The symbol-keyed result preserves the existing public object-return contract.
-        const object = {} as any;
+        const object: QuoteResponseObject = {};
         for (const result of results) object[result.symbol] = result;
-        return object; // TODO: type
+        return object;
       }
       case "map": {
-        const map = new Map();
+        const map: QuoteResponseMap = new Map();
         for (const result of results) map.set(result.symbol, result);
-        return map; // TODO: type
+        return map;
       }
     }
   } else {
     // By default, match the query input shape (string or string[]).
-    return typeof query === "string"
-      ? (results[0] as Quote)
-      : (results as Quote[]);
+    return typeof query === "string" ? results[0] : results;
   }
 }

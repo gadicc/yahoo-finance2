@@ -47,7 +47,7 @@ describe("quote", () => {
   it(`single test for ticker ${ticker}`, async () => {
     const devel = `quote-${ticker}.json`;
     const result = await yf.quote(ticker, {}, { devel });
-    expect(result.symbol).toBe(ticker);
+    expect(result?.symbol).toBe(ticker);
   });
   */
 
@@ -70,7 +70,7 @@ describe("quote", () => {
   it("allows blank options", async (t, onFinish) => {
     const devel = { id: "quote-AAPL", t, onFinish };
     const result = await yf.quote("AAPL", undefined, { devel });
-    expect(result.symbol).toBe("AAPL");
+    expect(result?.symbol).toBe("AAPL");
   });
 
   it("returns an array for an array", async (t, onFinish) => {
@@ -85,7 +85,7 @@ describe("quote", () => {
     const devel = { id: "quote-AAPL", t, onFinish };
     const result = await yf.quote("AAPL", {}, { devel });
     expect(Array.isArray(result)).toBe(false);
-    expect(result.symbol).toBe("AAPL");
+    expect(result?.symbol).toBe("AAPL");
   });
 
   it("throws on unexpected result", async (t, onFinish) => {
@@ -99,16 +99,16 @@ describe("quote", () => {
     const devel = { id: "quote-TSLA-fields-symbol", t, onFinish };
     const queryOpts = { fields: ["symbol"] };
     const result = await yf.quote("TSLA", queryOpts, { devel });
-    expect(result.symbol).toBe("TSLA");
-    expect(result.displayName).not.toBeDefined();
+    expect(result?.symbol).toBe("TSLA");
+    expect(result?.displayName).not.toBeDefined();
   });
 
   it("passes through multiple ?fields", async (t, onFinish) => {
     const devel = { id: "quote-TSLA-fields-symbol-shortName", t, onFinish };
     const queryOpts = { fields: ["symbol", "displayName"] };
     const result = await yf.quote("TSLA", queryOpts, { devel });
-    expect(result.symbol).toBe("TSLA");
-    expect(result.displayName).toBeDefined();
+    expect(result?.symbol).toBe("TSLA");
+    expect(result?.displayName).toBeDefined();
   });
 
   // TODO, more generic "customFields" test?  What else is there?
@@ -116,12 +116,23 @@ describe("quote", () => {
     const devel = { id: "quote-TSLA-fields-companyLogoUrl", t, onFinish };
     const queryOpts = { fields: ["symbol", "companyLogoUrl"] };
     const result = await yf.quote("TSLA", queryOpts, { devel });
-    expect(result.symbol).toBe("TSLA");
-    expect(result.companyLogoUrl).toBeDefined();
-    expect(result.logoUrl).toBeDefined();
+    expect(result?.symbol).toBe("TSLA");
+    expect(result?.companyLogoUrl).toBeDefined();
+    expect(result?.logoUrl).toBeDefined();
   });
 
   describe("return type", () => {
+    it("honors explicit collection modes for a single symbol", async (t, onFinish) => {
+      const opts = { devel: { id: "quote-AAPL", t, onFinish } };
+      const list = await yf.quote("AAPL", { return: "array" }, opts);
+      const map = await yf.quote("AAPL", { return: "map" }, opts);
+      const object = await yf.quote("AAPL", { return: "object" }, opts);
+      expect(list[0].symbol).toBe("AAPL");
+      expect(map.get("AAPL")?.symbol).toBe("AAPL");
+      expect(object.AAPL?.symbol).toBe("AAPL");
+      expect(object.NONEXIST).toBeUndefined();
+    });
+
     it("array", async (t, onFinish) => {
       const devel = { id: "quote-AAPL-BABA", t, onFinish };
       const results = await yf.quote(
@@ -142,8 +153,8 @@ describe("quote", () => {
         { devel },
       );
       expect(Object.keys(results).length).toBe(2);
-      expect(results.AAPL.symbol).toBe("AAPL");
-      expect(results.BABA.symbol).toBe("BABA");
+      expect(results.AAPL?.symbol).toBe("AAPL");
+      expect(results.BABA?.symbol).toBe("BABA");
     });
 
     it("map", async (t, onFinish) => {
@@ -180,7 +191,7 @@ describe("quote", () => {
         ],
       };
       const result = await yf.quote("AAPL", queryOpts, { devel });
-      expect(result.symbol).toBe("AAPL");
+      expect(result?.symbol).toBe("AAPL");
       // These fields may not always be present depending on market state
       // but should pass validation when they are
     });
@@ -191,7 +202,7 @@ describe("quote", () => {
         fields: ["symbol", "dayHigh", "dayLow", "volume"],
       };
       const result = await yf.quote("AAPL", queryOpts, { devel });
-      expect(result.symbol).toBe("AAPL");
+      expect(result?.symbol).toBe("AAPL");
       // These fields may include extended hours data
     });
   });

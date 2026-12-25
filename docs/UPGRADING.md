@@ -14,6 +14,26 @@ This guide lists breaking changes and shows how to update your code.
 
 ## Missing symbols and return types in v5
 
+`quote("AAPL")` resolves to a single quote or `undefined`. An explicit
+`return` option selects an array, map or object even for a single symbol.
+Missing symbols are omitted from collections, so check object lookups too.
+The runtime behavior is unchanged. TypeScript now checks these cases.
+
+```ts
+const quote = await yf.quote("AAPL");
+if (quote) console.log(quote.symbol);
+
+const bySymbol = await yf.quote("AAPL", { return: "object" });
+console.log(bySymbol.AAPL?.regularMarketPrice);
+
+const options = { return: "map" } as const;
+const prices = await yf.quote(["AAPL", "MSFT"], options);
+console.log(prices.get("MSFT")?.regularMarketPrice);
+```
+
+Keep the return mode literal for precise inference. A variable typed as
+`QuoteOptions` can select any mode, so narrow the result before using it.
+
 For a single symbol, `recommendationsBySymbol()` can resolve to `undefined`
 when Yahoo returns no matching result. TypeScript now reflects this. Pass an
 array of symbols to receive an array, which may be empty.

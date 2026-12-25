@@ -4970,7 +4970,14 @@
     "QuoteResponseObject": {
       "type": "object",
       "additionalProperties": {
-        "$ref": "#/definitions/Quote"
+        "anyOf": [
+          {
+            "$ref": "#/definitions/Quote"
+          },
+          {
+            "not": {}
+          }
+        ]
       }
     },
     "QuoteOptions": {

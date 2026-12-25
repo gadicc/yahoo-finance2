@@ -185,7 +185,12 @@ for (const extension of ["mts", "cts"]) {
   );
   lines.push(`async function types() {
     const quote = await client.quote("AAPL");
+    // @ts-expect-error a single symbol can be absent
+    quote.symbol;
+    if (!quote) throw new Error("Missing quote");
     const symbol: string = quote.symbol;
+    const bySymbol = await client.quote("AAPL", { return: "object" });
+    const optionalSymbol: string | undefined = bySymbol.AAPL?.symbol;
     const many = await client.quote(["AAPL"]);
     const first: string = many[0].symbol;
     const map = await client.quote(["AAPL"], { return: "map" });
@@ -194,7 +199,7 @@ for (const extension of ["mts", "cts"]) {
     const time: Date = chart.quotes[0].date;
     // @ts-expect-error public options must remain checked
     client.quote("AAPL", { definitelyNotAnOption: true });
-    return { symbol, first, same, time };
+    return { symbol, optionalSymbol, first, same, time };
   }`);
   lines.push(
     `const handler: p${names.indexOf("./mcp/http")}.YahooFinanceMcpWebHandler = p${names.indexOf("./mcp/http")}.createYahooFinanceMcpWebHandler({ client: {} });`,
