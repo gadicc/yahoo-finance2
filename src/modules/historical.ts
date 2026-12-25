@@ -484,7 +484,7 @@ export default async function historical(
         }
       })
       .map((quote) => {
-        if (!quote.adjclose) return quote;
+        if (quote.adjclose == null) return quote;
         const { adjclose, ...rest } = quote;
         return { ...rest, adjClose: adjclose };
       });

@@ -19,6 +19,23 @@ const yf = new YahooFinance({
 describe("historical", () => {
   setupCache();
 
+  it("renames a zero adjusted close without dropping it", async () => {
+    const date = new Date("2020-01-02");
+    const row = { date, open: 1, high: 1, low: 1, close: 1, volume: 1 };
+    const Client = createTestYahooFinance({
+      modules: {
+        historical,
+        chart: async () => ({ quotes: [{ ...row, adjclose: 0 }, row] }),
+      },
+    });
+    const client = new Client({ suppressNotices: ["ripHistorical"] });
+    const rows = await client.historical("AAPL", {
+      period1: "2020-01-01",
+      period2: "2020-01-03",
+    });
+    expect(rows).toEqual([{ ...row, adjClose: 0 }, row]);
+  });
+
   // See also common module tests in moduleExec.spec.js
 
   const symbols = testSymbols({
