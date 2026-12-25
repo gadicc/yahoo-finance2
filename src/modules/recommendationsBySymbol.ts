@@ -12,6 +12,7 @@
  *
  * // Get recommendations for Apple
  * const recommendations = await yahooFinance.recommendationsBySymbol('AAPL');
+ * if (!recommendations) throw new Error("No recommendations for AAPL");
  *
  * console.log(`Recommendations for ${recommendations.symbol}:`);
  * recommendations.recommendedSymbols.forEach((rec, index) => {
@@ -95,6 +96,7 @@
  * @example High-Confidence Recommendations
  * ```typescript
  * const result = await yahooFinance.recommendationsBySymbol('NFLX');
+ * if (!result) throw new Error("No recommendations for NFLX");
  *
  * // Filter for high-confidence recommendations (score > 0.25)
  * const highConfidence = result.recommendedSymbols.filter(rec => rec.score > 0.25);
@@ -113,8 +115,8 @@
  *   const topRec = result.recommendedSymbols[0];
  *   const topRecQuote = await yahooFinance.quote(topRec.symbol);
  *   console.log(`\nTop recommendation ${topRec.symbol}:`);
- *   console.log(`Current price: $${topRecQuote.regularMarketPrice}`);
- *   console.log(`Market cap: $${topRecQuote.marketCap?.toLocaleString()}`);
+ *   console.log(`Current price: $${topRecQuote?.regularMarketPrice}`);
+ *   console.log(`Market cap: $${topRecQuote?.marketCap?.toLocaleString()}`);
  * }
  * ```
  *
@@ -217,7 +219,7 @@ export interface RecommendationsBySymbolOptions {
 const queryOptionsDefaults = {};
 
 /**
- * Given a symbol, return recommendations for finding related and similar stocks.
+ * Returns undefined if Yahoo omits the requested symbol.
  *
  * **See the {@link [modules/recommendationsBySymbol] recommendationsBySymbol module} docs for examples and more.**
  * @see {@link [modules/recommendationsBySymbol] recommendationsBySymbol module} docs for examples and more.
@@ -227,7 +229,7 @@ export default function recommendationsBySymbol(
   query: string,
   queryOptionsOverrides?: RecommendationsBySymbolOptions,
   moduleOptions?: ModuleOptionsWithValidateTrue,
-): Promise<RecommendationsBySymbolResponse>;
+): Promise<RecommendationsBySymbolResponse | undefined>;
 
 /**
  * Given a symbol, return recommendations for finding related and similar stocks.
@@ -235,12 +237,24 @@ export default function recommendationsBySymbol(
  * **See the {@link [modules/recommendationsBySymbol] recommendationsBySymbol module} docs for examples and more.**
  * @see {@link [modules/recommendationsBySymbol] recommendationsBySymbol module} docs for examples and more.
  */
+export default function recommendationsBySymbol(
+  this: ModuleThis,
+  query: string[],
+  queryOptionsOverrides?: RecommendationsBySymbolOptions,
+  moduleOptions?: ModuleOptionsWithValidateTrue,
+): Promise<RecommendationsBySymbolResponseArray>;
+
+/** The result follows the input shape when the caller accepts either form. */
 export default function recommendationsBySymbol(
   this: ModuleThis,
   query: string | string[],
   queryOptionsOverrides?: RecommendationsBySymbolOptions,
   moduleOptions?: ModuleOptionsWithValidateTrue,
-): Promise<RecommendationsBySymbolResponseArray>;
+): Promise<
+  | RecommendationsBySymbolResponse
+  | RecommendationsBySymbolResponseArray
+  | undefined
+>;
 
 /**
  * Given a symbol, return recommendations for finding related and similar stocks.
@@ -251,8 +265,8 @@ export default function recommendationsBySymbol(
 export default function recommendationsBySymbol(
   this: ModuleThis,
   query: string | string[],
-  queryOptionsOverrides?: RecommendationsBySymbolOptions,
-  moduleOptions?: ModuleOptionsWithValidateFalse,
+  queryOptionsOverrides: RecommendationsBySymbolOptions | undefined,
+  moduleOptions: ModuleOptionsWithValidateFalse,
 ): Promise<unknown>;
 
 export default function recommendationsBySymbol(
@@ -290,8 +304,6 @@ export default function recommendationsBySymbol(
 
     moduleOptions,
   }).then((results: RecommendationsBySymbolResponseArray) => {
-    return typeof query === "string"
-      ? (results[0] as RecommendationsBySymbolResponse)
-      : (results as RecommendationsBySymbolResponseArray);
+    return typeof query === "string" ? results[0] : results;
   });
 }

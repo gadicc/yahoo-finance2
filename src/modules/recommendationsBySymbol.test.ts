@@ -56,7 +56,14 @@ describe("recommendationsBySymbol", () => {
     const devel = { id: "recommendationsBySymbol-AAPL", t, onFinish };
     const result = await yf.recommendationsBySymbol("AAPL", {}, { devel });
     expect(Array.isArray(result)).toBe(false);
-    expect(result.symbol).toBe("AAPL");
+    expect(result?.symbol).toBe("AAPL");
+  });
+
+  it("distinguishes a missing symbol from an empty batch", async () => {
+    const client = new YahooFinance();
+    client._fetch = () => Promise.resolve({ finance: { result: [] } });
+    expect(await client.recommendationsBySymbol("BZ=F")).toBeUndefined();
+    expect(await client.recommendationsBySymbol(["BZ=F"])).toEqual([]);
   });
 
   it("throws on weird result", (t, onFinish) => {

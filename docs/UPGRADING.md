@@ -2,6 +2,7 @@
 
 This guide lists breaking changes and shows how to update your code.
 
+- [Missing symbols and return types in v5](#missing-symbols-and-return-types-in-v5) (unreleased)
 - [Financial statements in v5](#financial-statements-in-v5) (unreleased)
 - [Dates and share counts in v5](#dates-and-share-counts-in-v5) (unreleased)
 - [Custom clients in v5](#custom-clients-in-v5) (unreleased)
@@ -10,6 +11,17 @@ This guide lists breaking changes and shows how to update your code.
 - [From v3 to v4](#from-v3-to-v4) (2026)
 - [From v2 to v3](#from-v2-to-v3) (2025)
 - [From v1 to v2](#from-v1-to-v2) (2021)
+
+## Missing symbols and return types in v5
+
+For a single symbol, `recommendationsBySymbol()` can resolve to `undefined`
+when Yahoo returns no matching result. TypeScript now reflects this. Pass an
+array of symbols to receive an array, which may be empty.
+
+```ts
+const result = await yf.recommendationsBySymbol("BZ=F");
+const recommendations = result?.recommendedSymbols ?? [];
+```
 
 ## Financial statements in v5
 
