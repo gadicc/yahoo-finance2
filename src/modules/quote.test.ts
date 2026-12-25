@@ -68,10 +68,9 @@ describe("quote", () => {
   });
 
   it("allows blank options", async (t, onFinish) => {
-    await expect(() => {
-      const devel = { id: "quote-AAPL", t, onFinish };
-      yf.quote("AAPL", undefined, { devel });
-    }).not.toThrow();
+    const devel = { id: "quote-AAPL", t, onFinish };
+    const result = await yf.quote("AAPL", undefined, { devel });
+    expect(result.symbol).toBe("AAPL");
   });
 
   it("returns an array for an array", async (t, onFinish) => {
