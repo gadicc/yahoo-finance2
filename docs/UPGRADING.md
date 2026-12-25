@@ -71,6 +71,21 @@ or override it.
 
 ## Quote summary changes in v5
 
+### Cryptocurrency hash rates
+
+`assetProfile.netHashesPerSecond` now returns the same decimal string as
+`summaryProfile.netHashesPerSecond`. Parsing this value as a JavaScript
+number can lose digits. Keep the string for display or convert integer
+strings to `bigint` for exact arithmetic.
+
+```ts
+const { assetProfile } = await yf.quoteSummary("BTC-USD", {
+  modules: ["assetProfile"],
+});
+const rate = assetProfile?.netHashesPerSecond;
+if (rate !== undefined) console.log(BigInt(rate));
+```
+
 ### Sector weightings
 
 `topHoldings.sectorWeightings` now returns one object keyed by sector.

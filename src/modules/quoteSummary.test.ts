@@ -71,6 +71,29 @@ function itValidates(
 describe("quoteSummary", () => {
   setupCache();
 
+  it("preserves every digit of the BTC network hash rate in both profiles", async () => {
+    const client = new YahooFinance();
+    const netHashesPerSecond = "244051282584378770000";
+    const profile = { maxAge: 1, companyOfficers: [], netHashesPerSecond };
+    client._fetch = () =>
+      Promise.resolve({
+        quoteSummary: {
+          result: [
+            { assetProfile: { ...profile }, summaryProfile: { ...profile } },
+          ],
+        },
+      });
+    const { assetProfile, summaryProfile } = await client.quoteSummary(
+      "BTC-USD",
+      {
+        modules: ["assetProfile", "summaryProfile"],
+      },
+    );
+    const rate: string | undefined = assetProfile?.netHashesPerSecond;
+    expect(rate).toBe(netHashesPerSecond);
+    expect(summaryProfile?.netHashesPerSecond).toBe(netHashesPerSecond);
+  });
+
   describe("topHoldings sector weightings", () => {
     function withSectors(sectorWeightings: unknown) {
       const client = new YahooFinance({

@@ -96,7 +96,8 @@ export interface AssetProfile {
   blockNumber?: number; // 771565,
   blockReward?: number; // 6.25,
   blockRewardReduction?: string; // "50%",
-  netHashesPerSecond?: number; // "244051282584378770000",
+  /** Decimal hash rate preserved as text because it can exceed Number.MAX_SAFE_INTEGER. */
+  netHashesPerSecond?: string;
   whitepaper?: string; // "https://bitcoin.org/bitcoin.pdf"
 }
 
