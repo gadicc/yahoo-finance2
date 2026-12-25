@@ -798,7 +798,7 @@ export interface FundamentalsTimeSeriesCashFlowResult {
   cashReceiptsfromLoans?: number;
   cashReceiptsfromDepositsbyBanksandCustomers?: number;
   cashReceiptsfromTaxRefunds?: number;
-  AmortizationAmortizationCashFlow?: number;
+  amortizationAmortizationCashFlow?: number;
 }
 
 export type FundamentalsTimeSeriesAllResult = Omit<

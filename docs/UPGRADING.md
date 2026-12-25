@@ -2,6 +2,7 @@
 
 This guide lists breaking changes and shows how to update your code.
 
+- [Financial statements in v5](#financial-statements-in-v5) (unreleased)
 - [Dates and share counts in v5](#dates-and-share-counts-in-v5) (unreleased)
 - [Custom clients in v5](#custom-clients-in-v5) (unreleased)
 - [Quote summary changes in v5](#quote-summary-changes-in-v5) (unreleased)
@@ -9,6 +10,16 @@ This guide lists breaking changes and shows how to update your code.
 - [From v3 to v4](#from-v3-to-v4) (2026)
 - [From v2 to v3](#from-v2-to-v3) (2025)
 - [From v1 to v2](#from-v1-to-v2) (2021)
+
+## Financial statements in v5
+
+For cash flow and combined statements, use `amortizationAmortizationCashFlow`.
+The v4 declaration incorrectly capitalized its first letter. The runtime key
+is unchanged.
+
+`fundamentalsTimeSeries()` now includes reported zeros, even when every
+reported value for a period is zero. This can add rows. Use `value != null`
+to check whether a metric was reported and match periods by date.
 
 ## Dates and share counts in v5
 

@@ -57,6 +57,37 @@ describe("fundamentalsTimeSeries", () => {
     ]);
   });
 
+  it("types the normalized cash flow amortization key", async () => {
+    const client = new YahooFinance();
+    client._fetch = (_url, params) => {
+      expect(String(params?.type).split(",")).toContain(
+        "annualAmortizationAmortizationCashFlow",
+      );
+      return Promise.resolve({
+        timeseries: {
+          result: [
+            {
+              meta: {},
+              timestamp: [1664496000],
+              annualAmortizationAmortizationCashFlow: [
+                { periodType: "12M", reportedValue: { raw: 42 } },
+              ],
+            },
+          ],
+        },
+      });
+    };
+    const [row] = await client.fundamentalsTimeSeries("AAPL", {
+      type: "annual",
+      period1,
+      period2,
+      module: "cash-flow",
+    });
+    if (row.TYPE !== "CASH_FLOW") throw new Error("Expected cash flow");
+    expect(row.amortizationAmortizationCashFlow).toBe(42);
+    expect(row).not.toHaveProperty("AmortizationAmortizationCashFlow");
+  });
+
   it.each(allSymbols)(
     "passes validation for symbol '%s'",
     async (symbol, t, onFinish) => {
