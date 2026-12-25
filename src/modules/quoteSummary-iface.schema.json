@@ -467,8 +467,7 @@
           "type": "number"
         },
         "sharesShortPriorMonth": {
-          "type": "string",
-          "format": "date-time"
+          "type": "number"
         },
         "sharesShortPreviousMonthDate": {
           "type": "string",
@@ -557,7 +556,8 @@
           ]
         },
         "lastSplitDate": {
-          "type": "number"
+          "type": "string",
+          "format": "date-time"
         },
         "enterpriseToRevenue": {
           "type": "number"

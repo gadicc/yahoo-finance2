@@ -555,7 +555,7 @@ export interface QuoteFuture extends QuoteBase {
   /** Contract expiration date */
   expireDate?: Date; // 1656374400
 
-  /** ISO formatted expiration date */
+  /** Expiration date normalized from Yahoo’s ISO timestamp */
   expireIsoDate?: Date; // "2025-04-28T00:00:00Z"
 }
 
@@ -578,10 +578,10 @@ export interface QuoteOption extends QuoteBase {
   /** Open interest (number of open contracts) */
   openInterest: number;
 
-  /** Expiration date as timestamp */
-  expireDate: number;
+  /** Contract expiration date */
+  expireDate: Date;
 
-  /** ISO formatted expiration date */
+  /** Expiration date normalized from Yahoo’s ISO timestamp */
   expireIsoDate: Date; // "2025-04-28T00:00:00Z"
 
   /** Symbol of the underlying asset */
@@ -620,7 +620,7 @@ export interface QuoteAltSymbol extends QuoteBase {
   typeDisp: "ALTSYMBOL";
   underlyingExchangeSymbol: string; // "ZNCN19.CMX"
   expireDate: Date;
-  expireIsoDate: string;
+  expireIsoDate: Date;
 }
 
 /**

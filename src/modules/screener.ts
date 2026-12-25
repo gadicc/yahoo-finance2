@@ -241,6 +241,7 @@
  * @module screener
  */
 
+import type { DateInMs } from "../lib/commonTypes.ts";
 import type {
   ModuleOptions,
   ModuleOptionsWithValidateFalse,
@@ -268,8 +269,8 @@ export interface ScreenerResultBase {
   useRecords: boolean;
   predefinedScr: boolean;
   versionId: number;
-  creationDate: number;
-  lastUpdated: number;
+  creationDate: DateInMs;
+  lastUpdated: DateInMs;
   isPremium: boolean;
   iconUrl: string;
 }
@@ -537,14 +538,14 @@ export interface ScreenerQuote {
   customPriceAlertConfidence: string;
   lastCloseTevEbitLtm?: number;
   lastClosePriceToNNWCPerShare?: number;
-  firstTradeDateMilliseconds: number;
+  firstTradeDateMilliseconds: DateInMs;
   priceHint: number;
   postMarketChangePercent?: number;
-  postMarketTime?: number;
+  postMarketTime?: Date;
   postMarketPrice?: number;
   postMarketChange?: number;
   regularMarketChange: number;
-  regularMarketTime: number;
+  regularMarketTime: Date;
   regularMarketPrice: number;
   /** Full-day price reported by Yahoo. */
   fulldayPrice: number;
@@ -576,9 +577,9 @@ export interface ScreenerQuote {
   fiftyTwoWeekHighChange: number;
   fiftyTwoWeekHighChangePercent: number;
   fiftyTwoWeekChangePercent?: number;
-  earningsTimestamp?: number;
-  earningsTimestampStart?: number;
-  earningsTimestampEnd?: number;
+  earningsTimestamp?: Date;
+  earningsTimestampStart?: Date;
+  earningsTimestampEnd?: Date;
   trailingAnnualDividendRate?: number;
   trailingAnnualDividendYield?: number;
   marketState: string;
@@ -610,8 +611,8 @@ export interface ScreenerQuote {
   exchange: string;
   /** Previous exchange identifier reported by Yahoo. */
   prevExchange?: string;
-  /** Exchange transfer date reported by Yahoo, as a YYYY-MM-DD string. */
-  exchangeTransferDate?: string;
+  /** Exchange transfer date at midnight UTC. */
+  exchangeTransferDate?: Date;
   fiftyTwoWeekLow: number;
   fiftyTwoWeekHigh: number;
   shortName?: string;
@@ -622,14 +623,14 @@ export interface ScreenerQuote {
   prevTicker?: string;
   /** Ticker symbol change date, normalized to a Date. */
   tickerChangeDate?: Date;
-  dividendDate?: number;
+  dividendDate?: Date;
   displayName?: string;
   trailingPE?: number;
   prevName?: string;
-  nameChangeDate?: number;
+  nameChangeDate?: Date;
   /** New listing date reported by Yahoo, normalized to a Date. */
   newListingDate?: Date;
-  ipoExpectedDate?: number;
+  ipoExpectedDate?: Date;
   dividendYield?: number;
   dividendRate?: number;
   yieldTTM?: number;

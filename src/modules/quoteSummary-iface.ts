@@ -169,7 +169,8 @@ export interface DefaultKeyStatistics {
   floatShares?: number;
   sharesOutstanding?: number;
   sharesShort?: number;
-  sharesShortPriorMonth?: Date;
+  /** Number of shares sold short in the prior month. */
+  sharesShortPriorMonth?: number;
   sharesShortPreviousMonthDate?: Date;
   dateShortInterest?: Date;
   sharesPercentSharesOut?: number;
@@ -193,7 +194,7 @@ export interface DefaultKeyStatistics {
   forwardEps?: number;
   pegRatio?: number;
   lastSplitFactor: null | string;
-  lastSplitDate?: number;
+  lastSplitDate?: Date;
   enterpriseToRevenue?: number;
   enterpriseToEbitda?: number;
   "52WeekChange"?: number;

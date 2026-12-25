@@ -1,15 +1,14 @@
 # Next major release checklist
 
-Before preparing v5, review every `next-major` entry in
-[the date contract checker](../scripts/date-contracts.ts) and
-[issue #1040](https://github.com/gadicc/yahoo-finance2/issues/1040), assigned to
-the [v5.0 milestone](https://github.com/gadicc/yahoo-finance2/milestone/3).
-These are published API mistakes deliberately preserved until the next major.
-They are not patterns to copy into new declarations.
+The v5 date migration is tracked in
+[issue #1040](https://github.com/gadicc/yahoo-finance2/issues/1040) on the
+[v5.0 milestone](https://github.com/gadicc/yahoo-finance2/milestone/3).
+Review [the date contract checker](../scripts/date-contracts.ts) before each
+major release for any remaining temporary exceptions.
 
 ## Normalize published date contracts
 
-| Interface              | Fields                                                                | Current type | v5 type    |
+| Interface              | Fields                                                                | v4 type      | v5 type    |
 | ---------------------- | --------------------------------------------------------------------- | ------------ | ---------- |
 | `ScreenerResultBase`   | `creationDate`, `lastUpdated`                                         | `number`     | `DateInMs` |
 | `ScreenerQuote`        | `firstTradeDateMilliseconds`                                          | `number`     | `DateInMs` |
@@ -22,25 +21,21 @@ They are not patterns to copy into new declarations.
 | `DefaultKeyStatistics` | `lastSplitDate`                                                       | `number`     | `Date`     |
 | `DefaultKeyStatistics` | `sharesShortPriorMonth`                                               | `Date`       | `number`   |
 
-The first three fields in the table contain milliseconds; ordinary `Date`
-coercion interprets numeric input as seconds. The share-count field is an
-inverse error: its value is a count, not a timestamp. Currently an AAPL
-fixture's count `157008120` becomes `1974-12-23T05:22:00.000Z`. ISO strings in
-screener's numeric `nameChangeDate` and `ipoExpectedDate` fields are silently
-truncated to their years by numeric coercion. All these results can pass
-validation today.
+The first three fields in the table use milliseconds. Other numeric date
+inputs use seconds. In v4, validation turned AAPL's share count `157008120`
+into `1974-12-23T05:22:00.000Z` and truncated ISO strings in `nameChangeDate`
+and `ipoExpectedDate` to their years.
 
-- [ ] Correct the declarations, preserving evidence-backed optionality.
-- [ ] Remove each corresponding temporary checker exception as it is fixed.
-- [ ] Regenerate every affected schema, including shared consumers such as
+- [x] Correct the declarations, preserving evidence-backed optionality.
+- [x] Remove each corresponding temporary checker exception as it is fixed.
+- [x] Regenerate every affected schema, including shared consumers such as
       options after quote changes.
-- [ ] Assert both returned types and exact values using successful fixtures.
+- [x] Assert both returned types and exact values using successful fixtures.
       Include milliseconds, seconds, date-only/ISO strings, and the share count.
-- [ ] Add migration examples to [UPGRADING.md](./UPGRADING.md), including Date
+- [x] Add migration examples to [UPGRADING.md](./UPGRADING.md), including Date
       methods replacing numeric/string operations and the restored share count.
-- [ ] Use a breaking Conventional Commit and publish through the major-release
-      process. Close #1040 only when the migration and release guidance are
-      done.
+- [x] Mark the correction as breaking in the commit.
+- [ ] Publish through the major-release process.
 
 Keep the permanent `EarningsChart.currentQuarterEstimateDate: string` exception:
 it contains quarter labels such as `"2Q"`. Lowercase chart `date` labels/years

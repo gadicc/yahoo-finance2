@@ -1,19 +1,45 @@
 # MIGRATION GUIDE
 
-Please read this guide when upgrading MAJOR VERSIONS of the package, list the
-BREAKING CHANGES and required changes you'll need to make to your code.
+This guide lists breaking changes and shows how to update your code.
 
-Maintainers preparing v5: review the [next-major checklist](./next-major.md) and
-[milestone issue #1040](https://github.com/gadicc/yahoo-finance2/issues/1040).
-The listed date/share-count corrections are planned breaking changes, not
-changes already included in v4.
-
+- [Dates and share counts in v5](#dates-and-share-counts-in-v5) (unreleased)
 - [Custom clients in v5](#custom-clients-in-v5) (unreleased)
 - [Quote summary changes in v5](#quote-summary-changes-in-v5) (unreleased)
 - [Next major: Bun development and consumer floor](#next-major-bun-development-and-consumer-floor) (unreleased)
 - [From v3 to v4](#from-v3-to-v4) (2026)
 - [From v2 to v3](#from-v2-to-v3) (2025)
 - [From v1 to v2](#from-v1-to-v2) (2021)
+
+## Dates and share counts in v5
+
+The [fields listed in the v5 checklist](./next-major.md) on screener results,
+option and alternate symbol quotes, and default key statistics now return
+JavaScript `Date` objects for dates. This includes `DateInMs` fields such as
+`firstTradeDateMilliseconds`. The name describes Yahoo's input units.
+
+```ts
+const screen = await yf.screener("day_gainers");
+const row = screen.quotes[0];
+const createdMs = screen.creationDate.getTime();
+const marketSeconds = Math.floor(row.regularMarketTime.getTime() / 1000);
+const transferDay = row.exchangeTransferDate?.toISOString().slice(0, 10);
+const ipoYear = row.ipoExpectedDate?.getUTCFullYear();
+```
+
+Use UTC methods for calendar dates. In v4, `ipoExpectedDate` and
+`nameChangeDate` could lose the month and day during numeric conversion.
+
+`sharesShortPriorMonth` now gives the **number of shares** directly.
+Use `sharesShortPreviousMonthDate` for the associated reporting date.
+
+```ts
+const { defaultKeyStatistics: stats } = await yf.quoteSummary("AAPL", {
+  modules: ["defaultKeyStatistics"],
+});
+const shares = stats?.sharesShortPriorMonth;
+const reported = stats?.sharesShortPreviousMonthDate?.toISOString();
+const split = stats?.lastSplitDate?.toISOString();
+```
 
 ## Custom clients in v5
 

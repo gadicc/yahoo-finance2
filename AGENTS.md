@@ -82,7 +82,7 @@ must not recache. Preserve fixture bytes and modes unless capture is authorized.
   exceptions during schema generation and trusted repair verification. Do not
   copy temporary legacy exceptions into new fields. Before preparing any major
   release, review [the next-major checklist](./docs/next-major.md) and its
-  milestone issue; published contract corrections are intentionally deferred.
+  milestone issue for published contract corrections.
 - TypeScript interfaces in module files are the source of truth for runtime
   validation schemas.
 - If a module file has `@yf-schema`, keep the generated `.schema.json` file in

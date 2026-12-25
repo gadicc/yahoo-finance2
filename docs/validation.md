@@ -200,8 +200,8 @@ turn Yahoo's strings/numbers into Dates. Reuse the date checker, schema checks,
 and shared coercion tests for ordinary declarations. Add dedicated tests for
 uncovered formats, units, or module-specific transformations, checking exact
 values as well as types: validation can otherwise pass while an incorrect
-numeric declaration truncates an ISO date to its year. Published exceptions
-awaiting migration are listed in the [next-major checklist](./next-major.md).
+numeric declaration truncates an ISO date to its year. See the v5 corrections
+in the [next-major checklist](./next-major.md).
 
 1. Fork the repo, clone locally and setup dev environment. See
    [CONTRIBUTING](../CONTRIBUTING.md).

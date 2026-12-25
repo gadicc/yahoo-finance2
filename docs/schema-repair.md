@@ -8,7 +8,7 @@ Result declarations follow the normalized consumer
 [date contract](../CONTRIBUTING.md#dates-in-result-interfaces), even when Yahoo
 sends strings or numbers. Schema generation and the trusted verifier share the
 date checker. Its permanent semantic exceptions and temporary published-contract
-exceptions are separate; temporary debt is tracked in the
+exceptions are separate; the v5 migration is documented in the
 [next-major checklist](./next-major.md) and
 [issue #1040](https://github.com/gadicc/yahoo-finance2/issues/1040). Repair
 proposals cannot edit the checker or grant themselves exceptions.

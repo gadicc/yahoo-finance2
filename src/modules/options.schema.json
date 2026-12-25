@@ -462,7 +462,8 @@
           "format": "date-time"
         },
         "expireIsoDate": {
-          "type": "string"
+          "type": "string",
+          "format": "date-time"
         }
       },
       "required": [
@@ -4037,7 +4038,8 @@
           "type": "number"
         },
         "expireDate": {
-          "type": "number"
+          "type": "string",
+          "format": "date-time"
         },
         "expireIsoDate": {
           "type": "string",

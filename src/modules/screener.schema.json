@@ -48,10 +48,10 @@
           "type": "number"
         },
         "creationDate": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "lastUpdated": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "isPremium": {
           "type": "boolean"
@@ -195,7 +195,7 @@
           "type": "number"
         },
         "firstTradeDateMilliseconds": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "priceHint": {
           "type": "number"
@@ -204,7 +204,8 @@
           "type": "number"
         },
         "postMarketTime": {
-          "type": "number"
+          "type": "string",
+          "format": "date-time"
         },
         "postMarketPrice": {
           "type": "number"
@@ -216,7 +217,8 @@
           "type": "number"
         },
         "regularMarketTime": {
-          "type": "number"
+          "type": "string",
+          "format": "date-time"
         },
         "regularMarketPrice": {
           "type": "number"
@@ -303,13 +305,16 @@
           "type": "number"
         },
         "earningsTimestamp": {
-          "type": "number"
+          "type": "string",
+          "format": "date-time"
         },
         "earningsTimestampStart": {
-          "type": "number"
+          "type": "string",
+          "format": "date-time"
         },
         "earningsTimestampEnd": {
-          "type": "number"
+          "type": "string",
+          "format": "date-time"
         },
         "trailingAnnualDividendRate": {
           "type": "number"
@@ -399,7 +404,8 @@
           "type": "string"
         },
         "exchangeTransferDate": {
-          "type": "string"
+          "type": "string",
+          "format": "date-time"
         },
         "fiftyTwoWeekLow": {
           "type": "number"
@@ -427,7 +433,8 @@
           "format": "date-time"
         },
         "dividendDate": {
-          "type": "number"
+          "type": "string",
+          "format": "date-time"
         },
         "displayName": {
           "type": "string"
@@ -439,14 +446,16 @@
           "type": "string"
         },
         "nameChangeDate": {
-          "type": "number"
+          "type": "string",
+          "format": "date-time"
         },
         "newListingDate": {
           "type": "string",
           "format": "date-time"
         },
         "ipoExpectedDate": {
-          "type": "number"
+          "type": "string",
+          "format": "date-time"
         },
         "dividendYield": {
           "type": "number"
@@ -553,6 +562,10 @@
         "symbol"
       ],
       "additionalProperties": false
+    },
+    "DateInMs": {
+      "type": "string",
+      "format": "date-time"
     },
     "ScreenerResultAggressiveSmallCaps": {
       "type": "object",
@@ -708,10 +721,10 @@
           "type": "number"
         },
         "creationDate": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "lastUpdated": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "isPremium": {
           "type": "boolean"
@@ -869,10 +882,10 @@
           "type": "number"
         },
         "creationDate": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "lastUpdated": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "isPremium": {
           "type": "boolean"
@@ -1056,10 +1069,10 @@
           "type": "number"
         },
         "creationDate": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "lastUpdated": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "isPremium": {
           "type": "boolean"
@@ -1243,10 +1256,10 @@
           "type": "number"
         },
         "creationDate": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "lastUpdated": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "isPremium": {
           "type": "boolean"
@@ -1430,10 +1443,10 @@
           "type": "number"
         },
         "creationDate": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "lastUpdated": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "isPremium": {
           "type": "boolean"
@@ -1617,10 +1630,10 @@
           "type": "number"
         },
         "creationDate": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "lastUpdated": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "isPremium": {
           "type": "boolean"
@@ -1740,10 +1753,10 @@
           "type": "number"
         },
         "creationDate": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "lastUpdated": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "isPremium": {
           "type": "boolean"
@@ -1927,10 +1940,10 @@
           "type": "number"
         },
         "creationDate": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "lastUpdated": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "isPremium": {
           "type": "boolean"
@@ -2050,10 +2063,10 @@
           "type": "number"
         },
         "creationDate": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "lastUpdated": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "isPremium": {
           "type": "boolean"
@@ -2237,10 +2250,10 @@
           "type": "number"
         },
         "creationDate": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "lastUpdated": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "isPremium": {
           "type": "boolean"
@@ -2360,10 +2373,10 @@
           "type": "number"
         },
         "creationDate": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "lastUpdated": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "isPremium": {
           "type": "boolean"
@@ -2483,10 +2496,10 @@
           "type": "number"
         },
         "creationDate": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "lastUpdated": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "isPremium": {
           "type": "boolean"
@@ -2606,10 +2619,10 @@
           "type": "number"
         },
         "creationDate": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "lastUpdated": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "isPremium": {
           "type": "boolean"
@@ -2793,10 +2806,10 @@
           "type": "number"
         },
         "creationDate": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "lastUpdated": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "isPremium": {
           "type": "boolean"
@@ -2980,10 +2993,10 @@
           "type": "number"
         },
         "creationDate": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "lastUpdated": {
-          "type": "number"
+          "$ref": "#/definitions/DateInMs"
         },
         "isPremium": {
           "type": "boolean"

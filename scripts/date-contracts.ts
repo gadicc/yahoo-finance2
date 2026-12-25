@@ -12,144 +12,15 @@ export interface DateContractException {
   targetType?: "Date" | "DateInMs" | "number";
 }
 
-const screener = "src/modules/screener.ts";
-const quote = "src/modules/quote.ts";
-const summary = "src/modules/quoteSummary-iface.ts";
-
-function migration(
-  file: string,
-  member: string,
-  type: string,
-  targetType: NonNullable<DateContractException["targetType"]>,
-  reason: string,
-): DateContractException {
-  return { file, member, type, kind: "next-major", reason, targetType };
-}
-
-/**
- * Permanent semantics and frozen v5 debt: docs/next-major.md and GitHub #1040.
- * Remove next-major entries when migrating the corresponding declarations.
- */
+/** Reviewed exceptions for fields that do not represent calendar dates. */
 export const dateContractExceptions: readonly DateContractException[] = [
   {
-    file: summary,
+    file: "src/modules/quoteSummary-iface.ts",
     member: "EarningsChart.currentQuarterEstimateDate",
     type: "string",
     kind: "semantic",
     reason: 'Quarter label such as "2Q", not a calendar date.',
   },
-  migration(
-    screener,
-    "ScreenerResultBase.creationDate",
-    "number",
-    "DateInMs",
-    "Creation timestamp in milliseconds.",
-  ),
-  migration(
-    screener,
-    "ScreenerResultBase.lastUpdated",
-    "number",
-    "DateInMs",
-    "Update timestamp in milliseconds.",
-  ),
-  migration(
-    screener,
-    "ScreenerQuote.firstTradeDateMilliseconds",
-    "number",
-    "DateInMs",
-    "First-trade timestamp in milliseconds.",
-  ),
-  migration(
-    screener,
-    "ScreenerQuote.postMarketTime",
-    "number",
-    "Date",
-    "Market timestamp in seconds.",
-  ),
-  migration(
-    screener,
-    "ScreenerQuote.regularMarketTime",
-    "number",
-    "Date",
-    "Market timestamp in seconds.",
-  ),
-  migration(
-    screener,
-    "ScreenerQuote.earningsTimestamp",
-    "number",
-    "Date",
-    "Earnings timestamp in seconds.",
-  ),
-  migration(
-    screener,
-    "ScreenerQuote.earningsTimestampStart",
-    "number",
-    "Date",
-    "Earnings timestamp in seconds.",
-  ),
-  migration(
-    screener,
-    "ScreenerQuote.earningsTimestampEnd",
-    "number",
-    "Date",
-    "Earnings timestamp in seconds.",
-  ),
-  migration(
-    screener,
-    "ScreenerQuote.exchangeTransferDate",
-    "string",
-    "Date",
-    "Calendar date string; published in v4.0.3.",
-  ),
-  migration(
-    screener,
-    "ScreenerQuote.dividendDate",
-    "number",
-    "Date",
-    "Dividend timestamp in seconds.",
-  ),
-  migration(
-    screener,
-    "ScreenerQuote.nameChangeDate",
-    "number",
-    "Date",
-    "ISO input is currently truncated to its year.",
-  ),
-  migration(
-    screener,
-    "ScreenerQuote.ipoExpectedDate",
-    "number",
-    "Date",
-    "ISO input is currently truncated to its year.",
-  ),
-  migration(
-    quote,
-    "QuoteOption.expireDate",
-    "number",
-    "Date",
-    "Expiration timestamp in seconds.",
-  ),
-  migration(
-    quote,
-    "QuoteAltSymbol.expireIsoDate",
-    "string",
-    "Date",
-    "ISO expiration timestamp.",
-  ),
-  migration(
-    summary,
-    "DefaultKeyStatistics.lastSplitDate",
-    "number",
-    "Date",
-    "Split timestamp in seconds.",
-  ),
-  migration(
-    summary,
-    "DefaultKeyStatistics.sharesShortPriorMonth",
-    "Date",
-    "number",
-    "Share count incorrectly converted to a date.",
-  ),
 ];
 
 const printer = ts.createPrinter({ removeComments: true });
