@@ -26,15 +26,9 @@ export const string: Validator = function string(
       return true;
     }
 
+    const unit = refs?.at(-1) === "DateInMs" ? 1 : 1000;
     if (typeof input === "number") {
-      if (refs && refs[refs.length - 1] === "DateInMs") {
-        // XXX TODO tmp workaround; actually need get the $ref name and check for "DateInMs"
-        // if (input.toString().length >= 13) {
-        set(dataCtx, new Date(input), instancePath);
-        return true;
-      }
-
-      set(dataCtx, new Date(input * 1000), instancePath);
+      set(dataCtx, new Date(input * unit), instancePath);
       return true;
     }
 
@@ -61,7 +55,7 @@ export const string: Validator = function string(
         }
       }
       if ("raw" in input && typeof input.raw === "number") {
-        set(dataCtx, new Date(input.raw * 1000), instancePath);
+        set(dataCtx, new Date(input.raw * unit), instancePath);
         return true;
       }
     }

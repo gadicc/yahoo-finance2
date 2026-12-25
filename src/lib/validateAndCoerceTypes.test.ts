@@ -266,10 +266,15 @@ describe("validateAndCoerceTypes", () => {
     });
 
     describe("DateInMs", () => {
-      it("works with date in milliseconds", () => {
-        const object = { dateInMs: 917015400000 };
-        validateAndCoerceTypes({ ...defLogParams, object });
-        expect(object.dateInMs).toBeInstanceOf(Date);
+      it("keeps bare and wrapped millisecond timestamps in the same units", () => {
+        for (const ms of [0, 917015400123]) {
+          for (const value of [ms, { raw: ms }]) {
+            const object: { dateInMs: unknown } = { dateInMs: value };
+            validateAndCoerceTypes({ ...defLogParams, object });
+            expect(object.dateInMs).toBeInstanceOf(Date);
+            expect(object.dateInMs).toEqual(new Date(ms));
+          }
+        }
       });
     });
 
