@@ -216,7 +216,11 @@ test("ordinary modeled publisher lifecycle routes only staged version/lock and n
     api: {
       async verifyConditions(config) {
         assert(seenStage && config.cwd);
-        expect(config.cwd).toBe(seenStage.stage);
+        expect(config).toEqual({
+          cwd: seenStage.stage,
+          allowDirty: true,
+          publishArgs: [],
+        });
         expect(existsSync(join(config.cwd, "package.json"))).toBe(false);
         events.push("verify");
       },
@@ -238,7 +242,8 @@ test("ordinary modeled publisher lifecycle routes only staged version/lock and n
         events.push("modeled-publish-only");
         return { name: "modeled" };
       },
-      async success() {
+      async success(config) {
+        expect(config).toEqual({});
         events.push("success");
       },
       async fail() {
@@ -246,15 +251,57 @@ test("ordinary modeled publisher lifecycle routes only staged version/lock and n
       },
     },
   });
-  // Minimal contexts model only consumed lifecycle fields. The real JSR API is never called here.
-  const context = { cwd: root, nextRelease: { version: "9.8.7-next.2" } };
+  // The CLI forwards yargs fields and semantic-release merges global settings
+  // into each plugin's config. Use the real loader with only our modeled API.
+  const require = createRequire(import.meta.url);
+  const { default: getConfig } = await import(
+    pathToFileURL(
+      join(dirname(require.resolve("semantic-release")), "lib/get-config.js"),
+    ).href
+  );
+  const logger = {
+    scope: () => logger,
+    log() {},
+    success() {},
+    error() {},
+    warn() {},
+  };
+  const base = { cwd: root, env: {}, logger };
+  const { options, plugins } = await getConfig(base, {
+    _: [],
+    $0: "semantic-release",
+    plugins: [hooks],
+  });
+  expect(options.preset).toBe("conventionalcommits");
+  const context = {
+    ...base,
+    options,
+    nextRelease: { version: "9.8.7-next.2" },
+  };
+  for (const key of [
+    "cwd",
+    "pkgJsonPath",
+    "allowDirty",
+    "publishArgs",
+    "unknown",
+  ]) {
+    const override = { [key]: true };
+    const modified =
+      key === "unknown"
+        ? context
+        : { ...context, options: { ...options, ...override } };
+    await expect(
+      hooks.verifyConditions(
+        override,
+        modified as unknown as VerifyConditionsContext,
+      ),
+    ).rejects.toThrow("JSR stage policy");
+  }
+  expect(seenStage).toBeUndefined();
   await expect(
     hooks.prepare({}, context as unknown as PrepareContext),
   ).rejects.toThrow("verification");
-  await hooks.verifyConditions(
-    {},
-    context as unknown as VerifyConditionsContext,
-  );
+  await plugins.verifyConditions(context);
   await expect(
     hooks.publish({}, context as unknown as PublishContext),
   ).rejects.toThrow("prepare");
@@ -266,11 +313,11 @@ test("ordinary modeled publisher lifecycle routes only staged version/lock and n
     hooks.verifyConditions({}, context as unknown as VerifyConditionsContext),
   ).rejects.toThrow("resolution lock changed");
   writeFileSync(lockPath, lockBytes);
-  await hooks.prepare({}, context as unknown as PrepareContext);
-  await hooks.publish({}, context as unknown as PublishContext);
+  await plugins.prepare(context);
+  await plugins.publish(context);
   assert(seenStage);
   const stagePath = seenStage.owner;
-  await hooks.success({}, context as never);
+  await plugins.success({ ...context, releases: [] });
   expect(existsSync(stagePath)).toBe(false);
   expect(events).toEqual([
     "verify",

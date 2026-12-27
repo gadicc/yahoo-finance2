@@ -65,12 +65,21 @@ export function createJsrHooks(services = {}) {
       );
     return state;
   };
-  /** @param {object} config */
-  const policy = (config) => {
+  // semantic-release merges global options into each plugin's config.
+  // Ignore those settings, but never accept a JSR override from either source.
+  const jsrOptions = new Set([
+    "cwd",
+    "pkgJsonPath",
+    "allowDirty",
+    "publishArgs",
+  ]);
+  /** @param {object} config @param {object} options */
+  const policy = (config, options) => {
     assertPublisherTemporaryPath(tmpdir());
-    assert.equal(
-      Object.keys(config).length,
-      0,
+    assert(
+      Object.keys(config).every(
+        (key) => !jsrOptions.has(key) && Object.hasOwn(options, key),
+      ),
       "JSR stage policy does not accept cwd/pkgJsonPath/verification overrides",
     );
     assert(
@@ -90,7 +99,7 @@ export function createJsrHooks(services = {}) {
   return {
     /** @param {object} config @param {import('semantic-release').VerifyConditionsContext} context */
     async verifyConditions(config, context) {
-      policy(config);
+      policy(config, context.options);
       const current = ensure(context);
       const lock = join(current.stage, "deno.lock");
       if (lockHash)
@@ -120,7 +129,7 @@ export function createJsrHooks(services = {}) {
     },
     /** @param {object} config @param {import('semantic-release').PrepareContext} context */
     async prepare(config, context) {
-      policy(config);
+      policy(config, context.options);
       const current = ensure(context);
       assert(lockHash, "Publisher verification must precede prepare");
       assert.equal(
@@ -136,7 +145,7 @@ export function createJsrHooks(services = {}) {
     },
     /** @param {object} config @param {import('semantic-release').PublishContext} context */
     async publish(config, context) {
-      policy(config);
+      policy(config, context.options);
       const current = ensure(context);
       assert(
         preparedVersion && preparedVersion === context.nextRelease.version,
@@ -149,10 +158,10 @@ export function createJsrHooks(services = {}) {
       );
       return api.publish(configuration(current), context);
     },
-    /** @param {object} config @param {import('semantic-release').SuccessContext} context */
-    async success(config, context) {
+    /** @param {object} _config @param {import('semantic-release').SuccessContext} context */
+    async success(_config, context) {
       try {
-        await api.success(config, context);
+        await api.success({}, context);
       } finally {
         if (state) {
           removeStage(state);
@@ -160,10 +169,10 @@ export function createJsrHooks(services = {}) {
         }
       }
     },
-    /** @param {object} config @param {import('semantic-release').FailContext} context */
-    async fail(config, context) {
+    /** @param {object} _config @param {import('semantic-release').FailContext} context */
+    async fail(_config, context) {
       try {
-        await api.fail(config, context);
+        await api.fail({}, context);
       } finally {
         if (state) {
           removeStage(state);
