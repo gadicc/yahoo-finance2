@@ -19,7 +19,11 @@ export default {
   ],
   plugins: [
     "@semantic-release/commit-analyzer",
-    "@semantic-release/release-notes-generator",
+    [
+      "@semantic-release/release-notes-generator",
+      // Keep Git co-author trailers out of multiline BREAKING CHANGE notes.
+      { parserOpts: { commentChar: "Co-authored-by:" } },
+    ],
     [
       "@semantic-release/exec",
       {
