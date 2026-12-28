@@ -216,6 +216,70 @@ interface SchemaResult {
 
 type DependencyGraph = Map<string, Set<string>>;
 
+interface WatchState {
+  previous: DependencyGraph;
+  hint?: string;
+}
+
+function selectionHint(
+  flags: SchemaFlags,
+  root: string,
+  requested: string[],
+  selected: Set<string>,
+  results: Map<string, SchemaResult>,
+): string {
+  // A current upstream schema is still watched, even when it needs no write.
+  const related = new Set(selected);
+  if (flags.watch) {
+    for (const file of selected) {
+      for (const input of results.get(file)?.dependencies ?? []) {
+        if (results.has(input)) related.add(input);
+      }
+    }
+  }
+  for (const file of requested) related.delete(file);
+  if (!related.size) return "";
+
+  const files = [...related].sort();
+  const names = files
+    .slice(0, flags.verbose ? files.length : 3)
+    .map((file) => path.relative(root, file));
+  if (names.length < files.length)
+    names.push(`${files.length - names.length} more`);
+  const list = new Intl.ListFormat("en").format(names);
+  const action = flags.watch
+    ? "watching"
+    : flags.check
+      ? "checking"
+      : "including";
+  let reason = "the schemas share types";
+  if (files.length === 1 && requested.length === 1) {
+    if (results.get(files[0])?.dependencies.has(requested[0])) {
+      reason = "its schema uses types from the requested file";
+    } else if (results.get(requested[0])?.dependencies.has(files[0])) {
+      reason = "the requested schema uses its types";
+    } else if (flags.watch) {
+      return `Checking ${list} once more because it no longer uses the requested types.`;
+    }
+  }
+  const hint = `Also ${action} ${list} because ${reason}.`;
+  if (!requested.some((file) => results.has(file))) {
+    return hint + "\nOnly files marked @yf-schema have their own schema.";
+  }
+  const args = ["bun run schema"];
+  if (flags.watch) args.push("--watch");
+  if (flags.check) args.push("--check");
+  if (flags.verbose) args.push("--verbose");
+  args.push("--no-dependents");
+  if (flags.files.some((file) => file.startsWith("-"))) args.push("--");
+  for (const file of flags.files) {
+    args.push(
+      /^[\w./-]+$/.test(file) ? file : `'${file.replaceAll("'", "'\\''")}'`,
+    );
+  }
+  return `${hint}\nTo limit schema outputs to the requested files, run\n  ${args.join(" ")}`;
+}
+
 function affectedSchemas(
   requested: string[],
   results: Map<string, SchemaResult>,
@@ -242,7 +306,7 @@ function affectedSchemas(
 export function runSchemas(
   flags: SchemaFlags,
   options: SchemaRunOptions = {},
-  previous?: DependencyGraph,
+  watchState?: WatchState,
 ): number {
   const root = path.resolve(options.root ?? process.cwd());
   const log = options.log ?? console.log;
@@ -313,8 +377,13 @@ export function runSchemas(
       results.set(file, { output, content, dependencies, stale });
     }
     const selected = scoped
-      ? affectedSchemas(requested, results, previous)
+      ? affectedSchemas(requested, results, watchState?.previous)
       : sources;
+    if (scoped) {
+      const hint = selectionHint(flags, root, requested, selected, results);
+      if (hint && hint !== watchState?.hint) log(hint);
+      if (watchState) watchState.hint = hint;
+    }
     for (const [file, { output, content, stale }] of results) {
       if (!selected.has(file)) {
         if (stale)
@@ -361,7 +430,8 @@ export function runSchemas(
   } finally {
     for (const { temporary } of staged) rmSync(temporary, { force: true });
   }
-  if (previous && scoped) {
+  if (watchState && scoped) {
+    const { previous } = watchState;
     previous.clear();
     for (const [file, result] of results)
       previous.set(file, result.dependencies);
@@ -439,12 +509,12 @@ export function schemaMain(
   try {
     if (!flags.watch) return runSchemas(flags, options);
     const root = path.resolve(options.root ?? process.cwd());
-    const previous: DependencyGraph = new Map();
+    const watchState: WatchState = { previous: new Map() };
     // Open watchers before initial generation, so startup edits are not lost.
     const scheduler = createSchemaScheduler(
       async () => {
         log("Schema scan started.");
-        const code = runSchemas(flags, options, previous);
+        const code = runSchemas(flags, options, watchState);
         log(
           code
             ? "Schema generation failed; still watching."

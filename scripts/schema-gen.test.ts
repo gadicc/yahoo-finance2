@@ -415,6 +415,9 @@ test("shared and isolated compilation both match all committed schemas byte for 
     }),
   ).toBe(0);
   expect(messages).toEqual([
+    "Also checking src/modules/options.ts because its schema uses types from the requested file.\n" +
+      "To limit schema outputs to the requested files, run\n" +
+      "  bun run schema --check --verbose --no-dependents src/modules/quote.ts",
     "* src/modules/options.schema.json: unchanged.",
     "* src/modules/quote.schema.json: unchanged.",
   ]);
@@ -427,6 +430,48 @@ test("shared and isolated compilation both match all committed schemas byte for 
     );
   }
 }, 120000);
+
+test("explicit schema hints summarize extra files and preserve the command arguments", () => {
+  const f = fixture();
+  try {
+    const run = (...args: string[]) => {
+      const messages: string[] = [];
+      expect(
+        runSchemas(flags(args), {
+          root: f.root,
+          log: (message) => messages.push(message),
+        }),
+      ).toBe(0);
+      return messages.join("\n");
+    };
+    const file = "src/shared types.ts";
+    f.write(
+      "shared types.ts",
+      "// @yf-schema\nexport interface Data { n: number; }",
+    );
+    for (const name of ["A", "B", "C", "D"]) {
+      f.write(
+        `${name}.ts`,
+        `// @yf-schema
+        import type { Data } from "./shared types.ts";
+        export interface ${name} { data: Data; }`,
+      );
+    }
+    expect(run()).not.toContain("--no-dependents");
+    const hint = run(file);
+    expect(hint).toContain("Also including");
+    expect(hint).toContain("and 1 more because the schemas share types.");
+    expect(hint).toContain(
+      "bun run schema --no-dependents 'src/shared types.ts'",
+    );
+    expect(run("-v", file)).toContain(path.join("src", "D.ts"));
+    expect(run("--no-dependents", file)).toBe("");
+    expect(run("--force", file)).toBe("");
+    expect(run("src/shared.ts")).toContain("Only files marked @yf-schema");
+  } finally {
+    f.cleanup();
+  }
+}, 30000);
 
 async function checkWatch(selection: string[]) {
   const f = fixture();
@@ -479,6 +524,21 @@ async function checkWatch(selection: string[]) {
       });
     await waitFor(() => scanEvents().includes("success"));
     expect(scanEvents()).toEqual(["start", "success"]);
+    const hint = "bun run schema --watch --no-dependents";
+    if (selection.length) {
+      const consumer = selection[0] === "src/example.ts";
+      expect(output).toContain(
+        `Also watching ${path.join("src", consumer ? "shared.ts" : "example.ts")}`,
+      );
+      expect(output).toContain(
+        consumer
+          ? "the requested schema uses its types"
+          : "its schema uses types from the requested file",
+      );
+      expect(output).toContain(`${hint} ${selection[0]}`);
+    } else {
+      expect(output).not.toContain(hint);
+    }
     expect(existsSync(other)).toBe(selection.length === 0);
     const initialSchema = readFileSync(f.schema, "utf8");
     const initialShared = readFileSync(shared, "utf8");
@@ -519,6 +579,7 @@ async function checkWatch(selection: string[]) {
     );
     if (otherTime === undefined) expect(existsSync(other)).toBe(false);
     else expect(statSync(other).mtimeMs).toBe(otherTime);
+    expect(output.split(hint).length - 1).toBe(selection.length);
     if (selection[0] === "src/shared.ts") {
       const original = readFileSync(
         path.join(f.root, "src/example.ts"),
@@ -529,6 +590,9 @@ async function checkWatch(selection: string[]) {
         "// @yf-schema\nexport interface Example { solo: string; }",
       );
       await waitFor(() => scanEvents().length >= 8);
+      expect(output).toContain(
+        "once more because it no longer uses the requested types",
+      );
       const standalone = readFileSync(f.schema, "utf8");
       expect(JSON.parse(standalone).definitions.Shared).toBeUndefined();
       f.write(
@@ -539,6 +603,7 @@ async function checkWatch(selection: string[]) {
       expect(readFileSync(f.schema, "utf8")).toBe(standalone);
       f.write("example.ts", original);
       await waitFor(() => scanEvents().length >= 12);
+      expect(output.split(hint)).toHaveLength(3);
       expect(
         JSON.parse(readFileSync(f.schema, "utf8")).definitions.Shared,
       ).toBeDefined();

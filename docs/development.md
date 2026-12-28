@@ -59,6 +59,9 @@ Only changed outputs are written. For example, editing a quote type used by
 options updates both schemas automatically. No `-f` or `--force` is needed.
 
 Explicit paths select outputs by type dependency, including in watch mode.
+When the selection expands, the CLI names the related files and explains why.
+Use `--verbose` for the full list. Watch repeats the hint only when the
+selection changes.
 
 - `bun run schema src/modules/quote.ts` also refreshes options because
   `OptionsResult` embeds `Quote`. An unmarked shared type file can also select
