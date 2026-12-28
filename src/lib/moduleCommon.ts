@@ -1,4 +1,3 @@
-// import type ModuleExec from "./moduleExec.js";
 import type { YahooFinanceFetchModuleOptions } from "./yahooFinanceFetch.ts";
 export type { YahooFinanceFetchModuleOptions };
 
@@ -8,7 +7,7 @@ export type { YahooFinanceFetchModuleOptions };
  *
  * @example
  * ```ts
- * const moduleOptions = { validateResults: false };
+ * const moduleOptions = { validateResult: false };
  * await yf.quote("AAPL", quoteOptions, moduleOptions);
  * ```
  *
@@ -29,18 +28,15 @@ export interface ModuleOptionsWithValidateTrue extends ModuleOptions {
   validateResult?: true;
 }
 
+/** Public receiver for custom modules and existing overloads.
+ * Built-in implementations check executor calls against the client instead.
+ */
 export interface ModuleThis {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Modules attach their own methods and options to this existing shared instance contract.
   [key: string]: any;
-  // TODO: should be ModuleExec function but requiring functions breaks
-  // schema generation because json-schema does not support functions.
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Schema generation cannot represent a function-valued module executor in this shared contract.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Legacy custom executors may return an arbitrary module-specific result.
   _moduleExec: any;
-  // _moduleExec: typeof ModuleExec;
-  // _notices: Notices;
 }
 
-/**
- * test
- */
+/** Base error type for module failures. */
 export type ModuleError = Error;

@@ -50,6 +50,7 @@
 
 import type { QuoteSummaryResult } from "./quoteSummary-iface.ts";
 
+import type { ModuleContext, ModuleClient } from "../lib/moduleExec.ts";
 import type {
   ModuleOptions,
   ModuleOptionsWithValidateFalse,
@@ -262,11 +263,12 @@ export default function quoteSummary(
  * @see {@link quoteSummary_modules} for list of all available modules
  */
 export default function quoteSummary(
-  this: ModuleThis,
+  this: ModuleContext,
   symbol: string,
   queryOptionsOverrides?: QuoteSummaryOptions,
   moduleOptions?: ModuleOptions,
-): Promise<QuoteSummaryResult> {
+): Promise<unknown> {
+  const client = this as ModuleClient;
   return this._moduleExec({
     moduleName: "quoteSummary",
 
@@ -292,7 +294,7 @@ export default function quoteSummary(
           Array.isArray(options.modules) &&
           options.modules.some((m) => statementModules.has(m))
         ) {
-          this._notices.show("quoteSummaryFinancialStatements");
+          client._notices.show("quoteSummaryFinancialStatements");
         }
         return options;
       },

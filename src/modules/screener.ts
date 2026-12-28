@@ -242,6 +242,7 @@
  */
 
 import type { DateInMs } from "../lib/commonTypes.ts";
+import type { ModuleContext } from "../lib/moduleExec.ts";
 import type {
   ModuleOptions,
   ModuleOptionsWithValidateFalse,
@@ -727,7 +728,7 @@ export default function screener(
  * @see {@link [modules/screener] screener module} docs for examples and more.
  */
 export default function screener(
-  this: ModuleThis,
+  this: ModuleContext,
   scrIdOrOverrides: PredefinedScreenerModules | ScreenerOptions,
   queryOptionsOverrides?: ScreenerOptions,
   moduleOptions?: ModuleOptions,

@@ -44,6 +44,7 @@
  * @module quoteCombine
  */
 
+import type { ModuleContext, ModuleClient } from "../lib/moduleExec.ts";
 import type {
   ModuleOptions,
   ModuleOptionsWithValidateFalse,
@@ -155,11 +156,12 @@ export default function quoteCombine(
 ): Promise<unknown>;
 
 export default function quoteCombine(
-  this: ModuleThis,
+  this: ModuleContext,
   query: string,
   _queryOptionsOverrides: QuoteOptions = {},
   moduleOptions?: ModuleOptions,
 ): Promise<unknown> {
+  const client = this as ModuleClient;
   const symbol = query;
 
   if (typeof symbol !== "string") {
@@ -190,10 +192,10 @@ export default function quoteCombine(
       object: queryOptionsOverrides,
       definitions,
       schemaOrSchemaKey: "#/definitions/QuoteOptions",
-      options: this._opts.validation,
-      logger: this._opts.logger,
-      logObj: this._logObj,
-      versionCheck: this._opts.versionCheck,
+      options: client._opts.validation,
+      logger: client._opts.logger,
+      logObj: client._logObj,
+      versionCheck: client._opts.versionCheck,
     });
   } catch (error) {
     if (validateOptions) throw error;
@@ -205,7 +207,7 @@ export default function quoteCombine(
     batches.set(this, slugMap);
   }
   const { maxSymbolsPerRequest, debounceTime, maxWait } =
-    this._opts.quoteCombine;
+    client._opts.quoteCombine;
   const key = JSON.stringify([
     queryOptionsOverrides,
     validateOptions,
@@ -237,7 +239,11 @@ export default function quoteCombine(
     // they must not postpone its dispatch or reopen it to new symbols.
     if (group.pending.has(symbol) && entry !== group.open) return;
     group.pending.set(symbol, entry);
-    group.open = entry.symbols.size >= maxSymbolsPerRequest ? undefined : entry;
+    group.open =
+      maxSymbolsPerRequest !== undefined &&
+      entry.symbols.size >= maxSymbolsPerRequest
+        ? undefined
+        : entry;
     clearTimeout(entry.timeout);
 
     const dispatch = () => {

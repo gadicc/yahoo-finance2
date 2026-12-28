@@ -79,6 +79,7 @@
  * @module search
  */
 
+import type { ModuleContext } from "../lib/moduleExec.ts";
 import type {
   ModuleOptions,
   ModuleOptionsWithValidateFalse,
@@ -380,7 +381,7 @@ export default function search(
 ): Promise<unknown>;
 
 export default function search(
-  this: ModuleThis,
+  this: ModuleContext,
   query: string,
   queryOptionsOverrides?: SearchOptions,
   moduleOptions?: ModuleOptions,

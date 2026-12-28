@@ -185,6 +185,7 @@
  * @module fundamentalsTimeSeries
  */
 
+import type { ModuleContext } from "../lib/moduleExec.ts";
 import type {
   ModuleOptions,
   ModuleOptionsWithValidateFalse,
@@ -862,7 +863,7 @@ export default function fundamentalsTimeSeries(
 ): Promise<any>;
 
 export default function fundamentalsTimeSeries(
-  this: ModuleThis,
+  this: ModuleContext,
   symbol: string,
   queryOptionsOverrides: FundamentalsTimeSeriesOptions,
   moduleOptions?: ModuleOptions,

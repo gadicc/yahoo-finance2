@@ -66,6 +66,7 @@
  * @module trendingSymbols
  */
 
+import type { ModuleContext } from "../lib/moduleExec.ts";
 import type {
   ModuleOptions,
   ModuleOptionsWithValidateFalse,
@@ -172,7 +173,7 @@ export default function trendingSymbols(
  *         - Validation fails (if enabled)
  */
 export default function trendingSymbols(
-  this: ModuleThis,
+  this: ModuleContext,
   query: string,
   queryOptionsOverrides?: TrendingSymbolsOptions,
   moduleOptions?: ModuleOptions,

@@ -5,6 +5,8 @@ import validateAndCoerceTypes, {
   strictResultDefinitions,
 } from "./validateAndCoerceTypes.ts";
 import type { JSONSchema } from "./validate/index.ts";
+import type { YahooFinance } from "../createYahooFinance.ts";
+import type defaults from "./options/defaults.ts";
 import type { ModuleOptions } from "./moduleCommon.ts";
 
 // The consuming module itself will have a stricter return type.
@@ -74,7 +76,7 @@ interface ModuleExecOptions {
     /**
      * Default: false.  This request requires Yahoo cookies & crumb.
      */
-    needsCrumb: boolean;
+    needsCrumb?: boolean;
   };
 
   result: {
@@ -96,8 +98,11 @@ interface ModuleExecOptions {
   moduleOptions?: ModuleOptions;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Module execution retains the existing module-specific instance extension contract.
-type ThisWithModExec = { [key: string]: any; _moduleExec: typeof moduleExec };
+/** Receiver for built-in modules. Instance overrides of the executor are supported. */
+export type ModuleContext = Pick<YahooFinance, "_moduleExec">;
+
+/** Client state populated by the defaults before any module is called. */
+export type ModuleClient = YahooFinance & { _opts: typeof defaults };
 
 /**
  * Executes a module with the given options.
@@ -120,9 +125,10 @@ type ThisWithModExec = { [key: string]: any; _moduleExec: typeof moduleExec };
  *   module should cast to the correct type.
  */
 async function moduleExec(
-  this: ThisWithModExec,
+  this: ModuleContext,
   opts: ModuleExecOptions,
 ): Promise<unknown> {
+  const client = this as ModuleClient;
   const queryOpts = opts.query;
   const moduleOpts = opts.moduleOptions;
   const moduleName = opts.moduleName;
@@ -162,10 +168,10 @@ async function moduleExec(
       object: queryOpts.overrides ?? {},
       definitions: queryOpts.definitions,
       schemaOrSchemaKey: queryOpts.schemaKey,
-      options: this._opts.validation,
-      logger: this._opts.logger,
-      logObj: this._logObj,
-      versionCheck: this._opts.versionCheck,
+      options: client._opts.validation,
+      logger: client._opts.logger,
+      logObj: client._logObj,
+      versionCheck: client._opts.versionCheck,
     });
   } catch (error) {
     if (validateOptions) throw error;
@@ -186,8 +192,8 @@ async function moduleExec(
     queryOptions = queryOpts.transformWith(queryOptions);
   }
 
-  // this._fetch is lib/yahooFinanceFetch
-  let result = await this._fetch(
+  // client._fetch is lib/yahooFinanceFetch
+  let result = await client._fetch(
     queryOpts.url,
     queryOptions,
     moduleOpts,
@@ -207,9 +213,9 @@ async function moduleExec(
     moduleOpts.validateResult === true;
 
   const validationOpts = {
-    ...this._opts.validation,
+    ...client._opts.validation,
     // Set logErrors=false if validateResult=false
-    logErrors: validateResult ? this._opts.validation.logErrors : false,
+    logErrors: validateResult ? client._opts.validation.logErrors : false,
   };
 
   /*
@@ -240,15 +246,15 @@ async function moduleExec(
           : resultOpts.definitions,
       schemaOrSchemaKey: resultOpts.schemaKey,
       options: validationOpts,
-      logger: this._opts.logger,
-      logObj: this._logObj,
-      versionCheck: this._opts.versionCheck,
+      logger: client._opts.logger,
+      logObj: client._logObj,
+      versionCheck: client._opts.versionCheck,
     });
   } catch (error) {
     if (validateResult) throw error;
   }
 
-  return result as unknown;
+  return result;
 }
 
 export default moduleExec;

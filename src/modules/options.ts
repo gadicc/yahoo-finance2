@@ -123,6 +123,7 @@
  * @module options
  */
 
+import type { ModuleContext } from "../lib/moduleExec.ts";
 import type {
   ModuleOptions,
   ModuleOptionsWithValidateFalse,
@@ -216,7 +217,7 @@ export default function options(
 ): Promise<unknown>;
 
 export default function options(
-  this: ModuleThis,
+  this: ModuleContext,
   symbol: string,
   queryOptionsOverrides?: OptionsOptions,
   moduleOptions?: ModuleOptions,

@@ -186,6 +186,7 @@
  * @module recommendationsBySymbol
  */
 
+import type { ModuleContext } from "../lib/moduleExec.ts";
 import type {
   ModuleOptions,
   ModuleOptionsWithValidateFalse,
@@ -270,7 +271,7 @@ export default function recommendationsBySymbol(
 ): Promise<unknown>;
 
 export default function recommendationsBySymbol(
-  this: ModuleThis,
+  this: ModuleContext,
   query: string | string[],
   queryOptionsOverrides?: RecommendationsBySymbolOptions,
   moduleOptions?: ModuleOptions,
@@ -303,7 +304,8 @@ export default function recommendationsBySymbol(
     },
 
     moduleOptions,
-  }).then((results: RecommendationsBySymbolResponseArray) => {
+  }).then((value) => {
+    const results = value as RecommendationsBySymbolResponseArray;
     return typeof query === "string" ? results[0] : results;
   });
 }

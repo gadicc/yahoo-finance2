@@ -12,9 +12,27 @@ import chart from "../modules/chart.ts";
 import { YahooFinance as Client } from "../createYahooFinance.ts";
 import { FailedYahooValidationError, InvalidOptionsError } from "./errors.ts";
 import type { JSONSchema } from "./validate/index.ts";
+import type { ModuleContext } from "./moduleExec.ts";
+import type { ModuleThis } from "./moduleCommon.ts";
 
 const YahooFinance = createTestYahooFinance({ modules: { search, chart } });
 const yf = new YahooFinance({ validation: { logErrors: false } });
+
+// Check the receiver separately from the public module overloads.
+function checkModuleContext(
+  context: ModuleContext,
+  request: Parameters<ModuleContext["_moduleExec"]>[0],
+) {
+  const result = context._moduleExec(request);
+  // @ts-expect-error Results need narrowing at the module boundary.
+  const unverified: Promise<string> = result;
+  // @ts-expect-error Built-in modules must specify a result schema.
+  context._moduleExec({ moduleName: "search", query: request.query });
+  // @ts-expect-error A client may only have a subset of modules.
+  context.chart("AAPL");
+  return unverified;
+}
+void checkModuleContext;
 
 function createNewLogger() {
   return {
@@ -28,6 +46,14 @@ function createNewLogger() {
 
 describe("moduleExec", () => {
   setupCache();
+
+  it("keeps public module overloads compatible with a custom executor", async () => {
+    const receiver = {
+      search,
+      _moduleExec: async () => ({ quotes: [] }),
+    } satisfies ModuleThis;
+    await expect(receiver.search("AAPL")).resolves.toEqual({ quotes: [] });
+  });
 
   describe("assertSymbol", () => {
     const periodOpts = {

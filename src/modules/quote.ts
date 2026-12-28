@@ -46,6 +46,7 @@
  * @module quote
  */
 
+import type { ModuleContext } from "../lib/moduleExec.ts";
 import type {
   ModuleOptions,
   ModuleOptionsWithValidateFalse,
@@ -880,7 +881,7 @@ export default function quote(
  * @see {@link Quote} for all possible return fields
  */
 export default async function quote(
-  this: ModuleThis,
+  this: ModuleContext,
   query: string | string[],
   queryOptionsOverrides?: QuoteOptions,
   moduleOptions?: ModuleOptions,
@@ -889,7 +890,7 @@ export default async function quote(
   const symbols = typeof query === "string" ? query : query.join(",");
   const returnAs = queryOptionsOverrides && queryOptionsOverrides.return;
 
-  const results: Quote[] = await this._moduleExec({
+  const results = (await this._moduleExec({
     moduleName: "quote",
 
     query: {
@@ -932,7 +933,7 @@ export default async function quote(
     },
 
     moduleOptions,
-  });
+  })) as Quote[];
 
   if (returnAs) {
     switch (returnAs) {

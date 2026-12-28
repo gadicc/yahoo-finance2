@@ -64,6 +64,7 @@
  * @module historical
  */
 
+import type { ModuleContext, ModuleClient } from "../lib/moduleExec.ts";
 import type {
   ModuleOptions,
   ModuleOptionsWithValidateFalse,
@@ -372,14 +373,15 @@ export default function historical(
  * @see {@link chart} for a more flexible alternative
  */
 export default async function historical(
-  this: ModuleThis,
+  this: ModuleContext & { chart?: typeof chart },
   symbol: string,
   queryOptionsOverrides: HistoricalOptions,
   moduleOptions?: ModuleOptions,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The implementation unifies the existing validated and unvalidated overloads.
 ): Promise<any> {
+  const client = this as ModuleClient;
   let _schemaKey: string;
-  this._notices.show("ripHistorical");
+  client._notices.show("ripHistorical");
 
   if (
     !queryOptionsOverrides.events ||
@@ -399,10 +401,10 @@ export default async function historical(
     object: queryOpts,
     definitions: historicalDefinitions,
     schemaOrSchemaKey: "#/definitions/HistoricalOptions",
-    options: this._opts.validation,
-    logger: this._opts.logger,
-    logObj: this._logObj,
-    versionCheck: this._opts.versionCheck,
+    options: client._opts.validation,
+    logger: client._opts.logger,
+    logObj: client._logObj,
+    versionCheck: client._opts.versionCheck,
   });
 
   // Don't forget that queryOpts are already validated and safe-safe.
@@ -419,10 +421,10 @@ export default async function historical(
     object: chartQueryOpts,
     definitions: chartDefinitions,
     schemaOrSchemaKey: "#/definitions/ChartOptions",
-    options: this._opts.validation,
-    logger: this._opts.logger,
-    logObj: this._logObj,
-    versionCheck: this._opts.versionCheck,
+    options: client._opts.validation,
+    logger: client._opts.logger,
+    logObj: client._logObj,
+    versionCheck: client._opts.versionCheck,
   });
 
   /*
@@ -496,9 +498,9 @@ export default async function historical(
     moduleOptions.validateResult === true;
 
   const validationOpts = {
-    ...this._opts.validation,
+    ...client._opts.validation,
     // Set logErrors=false if validateResult=false
-    logErrors: validateResult ? this._opts.validation.logErrors : false,
+    logErrors: validateResult ? client._opts.validation.logErrors : false,
   };
 
   validateAndCoerceTypes({
@@ -508,9 +510,9 @@ export default async function historical(
     definitions: historicalDefinitions,
     schemaOrSchemaKey: "#/definitions/HistoricalResult",
     options: validationOpts,
-    logger: this._opts.logger,
-    logObj: this._logObj,
-    versionCheck: this._opts.versionCheck,
+    logger: client._opts.logger,
+    logObj: client._logObj,
+    versionCheck: client._opts.versionCheck,
   });
 
   return out;

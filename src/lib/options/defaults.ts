@@ -11,7 +11,16 @@ import pkg from "../../../deno.json" with { type: "json" };
 const userAgent = `Mozilla/5.0 (compatible; yahoo-finance2/${pkg.version})`;
 // const userAgent = `${pkg.name}/${pkg.version} (+${repository})`;
 
-const options: YahooFinanceOptions = {
+// Keep constructor inputs optional while checking the defaults used by modules.
+type InitializedOptions = YahooFinanceOptions &
+  Required<
+    Pick<
+      YahooFinanceOptions,
+      "validation" | "versionCheck" | "logger" | "quoteCombine"
+    >
+  >;
+
+const options: InitializedOptions = {
   YF_QUERY_HOST: "query2.finance.yahoo.com",
   cookieJar: new ExtendedCookieJar(),
   queue: {

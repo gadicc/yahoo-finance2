@@ -84,6 +84,7 @@
  * @module insights
  */
 
+import type { ModuleContext } from "../lib/moduleExec.ts";
 import type {
   ModuleOptions,
   ModuleOptionsWithValidateFalse,
@@ -368,7 +369,7 @@ export default function insights(
  *         - Validation fails (if enabled)
  */
 export default function insights(
-  this: ModuleThis,
+  this: ModuleContext,
   symbol: string,
   queryOptionsOverrides?: InsightsOptions,
   moduleOptions?: ModuleOptions,

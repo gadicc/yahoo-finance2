@@ -28,7 +28,7 @@ export interface ValidationOptions {
 export interface ValidateParams {
   source: string;
   type: "options" | "result";
-  object: object;
+  object: unknown;
   definitions: JSONSchema["definitions"];
   schemaOrSchemaKey: JSONSchema | string;
   options: ValidationOptions;

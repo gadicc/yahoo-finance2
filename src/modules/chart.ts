@@ -151,6 +151,7 @@
 
 // Co-authored by @gadicc, @PythonCreator27 and @huned.
 
+import type { ModuleContext } from "../lib/moduleExec.ts";
 import type {
   ModuleOptions,
   ModuleOptionsWithValidateFalse,
@@ -393,7 +394,7 @@ export default function chart(
 ): Promise<unknown>;
 
 export default async function chart(
-  this: ModuleThis,
+  this: ModuleContext,
   symbol: string,
   queryOptionsOverrides: ChartOptions,
   moduleOptions?: ModuleOptions,
