@@ -260,7 +260,31 @@ test("watch scheduling coalesces bursts, preserves in-flight edits and recovers 
   }
 });
 
-test("all committed production schemas retain byte parity after the comment migration", () => {
+test("shared compilation keeps same-named definitions local to their own schema", () => {
+  const f = fixture();
+  try {
+    f.write(
+      "second.ts",
+      "// @yf-schema\nexport interface Example { other: boolean; }",
+    );
+    expect(runSchemas(flags(), { root: f.root, log: quiet })).toBe(0);
+    const second = path.join(f.root, "src/second.schema.json");
+    expect(
+      JSON.parse(readFileSync(second, "utf8")).definitions.Example.properties,
+    ).toEqual({
+      other: { type: "boolean" },
+    });
+    expect(
+      JSON.parse(readFileSync(f.schema, "utf8")).definitions.Example.properties
+        .shared,
+    ).toBeDefined();
+  } finally {
+    f.cleanup();
+  }
+});
+
+test("shared and isolated compilation both match all committed schemas byte for byte", () => {
+  expect(runSchemas(flags(["--check"]), { log: quiet })).toBe(0);
   const config = path.resolve("scripts/schema-tsconfig.json");
   const sources = findSchemaSources(path.resolve("src"));
   expect(sources).toHaveLength(13);

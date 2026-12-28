@@ -113,14 +113,12 @@ function formatDiagnostics(diagnostics: readonly ts.Diagnostic[]): string {
   });
 }
 
-/** Compile without creating the placeholder JSON files used by the old CLI. */
-export function generateSchema(
-  input: string,
+/** One type checker per scan. Missing generated JSON only exists in memory. */
+function compileSchemas(
+  inputs: string[],
   configFile: string,
-  generatedOutputs: ReadonlySet<string> = new Set([
-    input.replace(/\.ts$/, ".schema.json"),
-  ]),
-): string {
+  generatedOutputs: ReadonlySet<string>,
+): ts.Program {
   const options = compilerOptions(configFile);
   const host = ts.createCompilerHost(options);
   const read = host.readFile.bind(host);
@@ -148,9 +146,27 @@ export function generateSchema(
   };
   host.fileExists = (file) => virtual(file) || exists(file);
   host.readFile = (file) => (virtual(file) ? "{}" : read(file));
-  const program = ts.createProgram([input], options, host);
+  const program = ts.createProgram(inputs, options, host);
   const diagnostics = ts.getPreEmitDiagnostics(program);
   if (diagnostics.length) throw new Error(formatDiagnostics(diagnostics));
+  return program;
+}
+
+/** Keep an independent single-root path for parity checks. */
+export function generateSchema(
+  input: string,
+  configFile: string,
+  generatedOutputs: ReadonlySet<string> = new Set([
+    input.replace(/\.ts$/, ".schema.json"),
+  ]),
+): string {
+  return renderSchema(
+    compileSchemas([input], configFile, generatedOutputs),
+    input,
+  );
+}
+
+function renderSchema(program: ts.Program, input: string): string {
   const config = {
     path: input,
     type: "*",
@@ -160,7 +176,10 @@ export function generateSchema(
     expose: "export",
     topRef: true,
   } as CompletedConfig;
-  const schema = createSchemaGenerator(program, config).createSchema(
+  // "*" uses getRootFileNames(). Keep parsers and definition caches local
+  // to this output while sharing the underlying program and type checker.
+  const scoped = { ...program, getRootFileNames: () => [input] };
+  const schema = createSchemaGenerator(scoped, config).createSchema(
     config.type,
   );
   return JSON.stringify(
@@ -211,9 +230,8 @@ export function runSchemas(
     ),
   );
   const changes: { output: string; content: string }[] = [];
-  let failed = false;
-  for (const file of sources) {
-    try {
+  try {
+    const inputs = sources.filter((file) => {
       if (!file.endsWith(".ts")) {
         throw new Error(`Expected a .ts source: ${file}`);
       }
@@ -222,15 +240,20 @@ export function runSchemas(
         log(
           `* ${path.relative(root, file)}: no @yf-schema marker; skipped. Run bun run schema without paths to include all consumers.`,
         );
-        continue;
+        return false;
       }
-      const output = file.replace(/\.ts$/, ".schema.json");
       assertDateContracts(path.relative(root, file), source);
-      const content = generateSchema(
-        file,
-        path.join(root, "scripts/schema-tsconfig.json"),
-        generatedOutputs,
-      );
+      return true;
+    });
+    if (!inputs.length) return 0;
+    const program = compileSchemas(
+      inputs,
+      path.join(root, "scripts/schema-tsconfig.json"),
+      generatedOutputs,
+    );
+    for (const file of inputs) {
+      const output = file.replace(/\.ts$/, ".schema.json");
+      const content = renderSchema(program, file);
       if (!existsSync(output) || readFileSync(output, "utf8") !== content) {
         changes.push({ output, content });
         log(
@@ -241,17 +264,13 @@ export function runSchemas(
       } else if (flags.verbose) {
         log(`* ${path.relative(root, output)}: unchanged.`);
       }
-    } catch (error) {
-      failed = true;
-      log(
-        `* ${path.relative(root, file)}: ${
-          error instanceof Error ? error.message : String(error)
-        }`,
-      );
     }
+  } catch (error) {
+    log(error instanceof Error ? error.message : String(error));
+    return 1;
   }
   // No writes at all when any generation failed, or during a check.
-  if (failed || flags.check) return failed || changes.length > 0 ? 1 : 0;
+  if (flags.check) return changes.length > 0 ? 1 : 0;
   const staged: { temporary: string; output: string }[] = [];
   try {
     for (const { output, content } of changes) {
