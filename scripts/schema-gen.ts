@@ -219,7 +219,9 @@ export function runSchemas(
       }
       const source = readFileSync(file, "utf8");
       if (!/@yf-schema/.test(source)) {
-        log(`* ${path.relative(root, file)}: no @yf-schema marker; skipped.`);
+        log(
+          `* ${path.relative(root, file)}: no @yf-schema marker; skipped. Run bun run schema without paths to include all consumers.`,
+        );
         continue;
       }
       const output = file.replace(/\.ts$/, ".schema.json");
@@ -320,7 +322,8 @@ export const schemaUsage = `Usage: bun run schema [options] [files...]
   -w, --watch    Regenerate on source/config changes until interrupted
   -f, --force    Accepted for compatibility; every run checks imported types
   -v, --verbose Report unchanged files too
-Explicit paths always regenerate. Unchanged outputs retain their timestamps.
+Explicit paths select only those schemas, including in watch mode.
+Omit paths to include all consumers. Unchanged outputs retain their timestamps.
 `;
 
 export function schemaMain(

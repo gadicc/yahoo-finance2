@@ -113,6 +113,17 @@ test("schema check is read-only and detects imported changes regardless of times
     expect(runSchemas(flags(["--check"]), options)).toBe(1);
     expect(readFileSync(f.schema, "utf8")).toBe(first);
     expect(statSync(f.schema).mtimeMs).toBe(initialTime);
+    const messages: string[] = [];
+    expect(
+      runSchemas(flags(["src/shared.ts"]), {
+        root: f.root,
+        log: (line) => messages.push(line),
+      }),
+    ).toBe(0);
+    expect(messages.join("\n")).toContain(
+      "without paths to include all consumers",
+    );
+    expect(readFileSync(f.schema, "utf8")).toBe(first);
     expect(runSchemas(flags(["src/example.ts"]), options)).toBe(0);
     expect(
       JSON.parse(readFileSync(f.schema, "utf8")).definitions.Shared.properties
@@ -262,9 +273,21 @@ test("all committed production schemas retain byte parity after the comment migr
 
 test("real watch brackets initial, failed and repaired scans and closes on SIGTERM", async () => {
   const f = fixture();
+  // Like quote.ts and options.ts, both the imported type and its consumer
+  // own schemas. An edit should reach both in default watch mode.
+  f.write(
+    "shared.ts",
+    "// @yf-schema\nexport interface Shared { value: string; }",
+  );
+  f.write(
+    "other.ts",
+    "// @yf-schema\nexport interface Other { keep: boolean; }",
+  );
+  const shared = path.join(f.root, "src/shared.schema.json");
+  const other = path.join(f.root, "src/other.schema.json");
   const child = spawn(
     "bun",
-    [path.resolve("scripts/schema-gen.ts"), "--watch", "src/example.ts"],
+    [path.resolve("scripts/schema-gen.ts"), "--watch"],
     {
       cwd: f.root,
       stdio: ["ignore", "pipe", "pipe"],
@@ -300,18 +323,21 @@ test("real watch brackets initial, failed and repaired scans and closes on SIGTE
     await waitFor(() => scanEvents().includes("success"));
     expect(scanEvents()).toEqual(["start", "success"]);
     const initialSchema = readFileSync(f.schema, "utf8");
+    const initialShared = readFileSync(shared, "utf8");
+    const otherTime = statSync(other).mtimeMs;
     expect(
       JSON.parse(initialSchema).definitions.Shared.properties.value.type,
     ).toBe("string");
-    f.write("shared.ts", "export interface Shared {");
+    f.write("shared.ts", "// @yf-schema\nexport interface Shared {");
     await waitFor(() => scanEvents().includes("failure"));
     expect(scanEvents()).toEqual(["start", "success", "start", "failure"]);
     expect(readFileSync(f.schema, "utf8")).toBe(initialSchema);
+    expect(readFileSync(shared, "utf8")).toBe(initialShared);
     expect(output).toContain("src/shared.ts");
     expect(output).toContain("TS1005");
     f.write(
       "shared.ts",
-      "export interface Shared { value: number; final: boolean; }",
+      "// @yf-schema\nexport interface Shared { value: number; final: boolean; }",
     );
     await waitFor(() => scanEvents().length >= 6);
     expect(scanEvents()).toEqual([
@@ -330,6 +356,10 @@ test("real watch brackets initial, failed and repaired scans and closes on SIGTE
       JSON.parse(readFileSync(f.schema, "utf8")).definitions.Shared.properties
         .final.type,
     ).toBe("boolean");
+    expect(JSON.parse(readFileSync(shared, "utf8")).definitions.Shared).toEqual(
+      JSON.parse(readFileSync(f.schema, "utf8")).definitions.Shared,
+    );
+    expect(statSync(other).mtimeMs).toBe(otherTime);
     child.kill("SIGTERM");
     const [code, signal] = await exited;
     expect(code).toBe(0);
