@@ -58,11 +58,12 @@ the restricted automatic repair policy and independent docs/types/replay gates.
 After interface changes, generate affected schemas from current imported types:
 
 ```sh
-bun run schema src/modules/quote.ts src/modules/options.ts
+bun run schema src/modules/quote.ts
 bun run test:serial -- src/modules/quote.test.ts src/modules/options.test.ts
 ```
 
-Plain `bun run schema` regenerates all schemas; include shared-type consumers.
+This includes options because it uses the quote type. Explicit paths also
+refresh stale upstream schemas. Plain `bun run schema` regenerates all schemas.
 Regenerate before retesting, inspect generated diffs, then run the complete gate.
 Never recache as verification. API docs use `bun run docs:gen`, `docs:lint` and
 `docs:watch`; `docs:open` explicitly invokes a platform opener. New diagnostics

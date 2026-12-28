@@ -68,6 +68,10 @@ test("schema CLI flags and errors have predictable exit codes", () => {
   expect(() => flags(["--unknown"])).toThrow("Unknown option");
   expect(() => flags(["--constructor"])).toThrow("Unknown option");
   expect(() => flags(["--check", "--watch"])).toThrow("cannot be combined");
+  expect(() => flags(["--no-dependents"])).toThrow("requires explicit paths");
+  expect(() => flags(["--no-dependents", "-f", "src/example.ts"])).toThrow(
+    "cannot be combined",
+  );
   expect(schemaMain(["--help"], { root: "/missing", log: quiet })).toBe(0);
   expect(schemaMain(["--unknown"], { log: quiet })).toBe(2);
   expect(schemaMain([], { root: "/missing", log: quiet })).toBe(1);
@@ -115,16 +119,15 @@ test("schema check is read-only and detects imported changes regardless of times
     expect(statSync(f.schema).mtimeMs).toBe(initialTime);
     const messages: string[] = [];
     expect(
-      runSchemas(flags(["src/shared.ts"]), {
+      runSchemas(flags(["--no-dependents", "src/shared.ts"]), {
         root: f.root,
         log: (line) => messages.push(line),
       }),
     ).toBe(0);
-    expect(messages.join("\n")).toContain(
-      "without paths to include all consumers",
-    );
+    expect(messages.join("\n")).toContain("no @yf-schema marker");
     expect(readFileSync(f.schema, "utf8")).toBe(first);
-    expect(runSchemas(flags(["src/example.ts"]), options)).toBe(0);
+    expect(runSchemas(flags(["src/shared.ts"]), options)).toBe(0);
+    expect(existsSync(path.join(f.root, "src/shared.schema.json"))).toBe(false);
     expect(
       JSON.parse(readFileSync(f.schema, "utf8")).definitions.Shared.properties
         .value,
@@ -141,6 +144,120 @@ test("schema check is read-only and detects imported changes regardless of times
     f.cleanup();
   }
 }, 30_000);
+
+test("explicit schemas include stale upstreams and their consumers, leaving unrelated work alone", () => {
+  const f = fixture();
+  const options = { root: f.root, log: quiet };
+  const run = (...args: string[]) => runSchemas(flags(args), options);
+  const shared = path.join(f.root, "src/shared.schema.json");
+  const sibling = path.join(f.root, "src/sibling.schema.json");
+  const other = path.join(f.root, "src/other.schema.json");
+  const change = (type: string) =>
+    f.write(
+      "shared.ts",
+      `// @yf-schema\nexport interface Shared { value: ${type}; }`,
+    );
+  try {
+    change("string");
+    f.write(
+      "sibling.ts",
+      '// @yf-schema\nexport interface Sibling { data: import("./shared.ts").Shared; }',
+    );
+    f.write(
+      "other.ts",
+      '// @yf-schema\nimport type { Shared } from "./shared.ts";\nexport function run(input: Shared): void {}\nexport interface Other { a: string; }',
+    );
+    expect(run()).toBe(0);
+    const first = readFileSync(shared, "utf8");
+    const initialSibling = readFileSync(sibling, "utf8");
+    const initialOther = readFileSync(other, "utf8");
+    f.write(
+      "other.ts",
+      readFileSync(path.join(f.root, "src/other.ts"), "utf8").replace(
+        "a: string",
+        "a: number",
+      ),
+    );
+    change("number");
+    expect(run("--check", "src/example.ts")).toBe(1);
+    expect(readFileSync(shared, "utf8")).toBe(first);
+    expect(run("--no-dependents", "src/example.ts")).toBe(0);
+    expect(readFileSync(shared, "utf8")).toBe(first);
+    expect(readFileSync(sibling, "utf8")).toBe(initialSibling);
+    // The consumer is current, but its upstream is stale.
+    expect(run("--check", "src/example.ts")).toBe(1);
+    expect(run("src/example.ts")).toBe(0);
+    expect(readFileSync(shared, "utf8")).not.toBe(first);
+    expect(readFileSync(sibling, "utf8")).not.toBe(initialSibling);
+    expect(readFileSync(other, "utf8")).toBe(initialOther);
+    change("boolean");
+    expect(run("src/shared.ts")).toBe(0);
+    expect(
+      JSON.parse(readFileSync(f.schema, "utf8")).definitions.Shared.properties
+        .value.type,
+    ).toBe("boolean");
+    expect(readFileSync(other, "utf8")).toBe(initialOther);
+    rmSync(sibling);
+    expect(run("src/example.ts")).toBe(0);
+    expect(existsSync(sibling)).toBe(false);
+    rmSync(shared);
+    expect(run("src/example.ts")).toBe(0);
+    expect(existsSync(shared)).toBe(true);
+    expect(existsSync(sibling)).toBe(true);
+    expect(run("--check", "src/example.ts")).toBe(0);
+    expect(run("--check")).toBe(1);
+    expect(run("-f", "src/example.ts")).toBe(0);
+    expect(readFileSync(other, "utf8")).not.toBe(initialOther);
+  } finally {
+    f.cleanup();
+  }
+}, 30_000);
+
+test("type dependencies cross barrels, typeof, namespace imports and cycles", () => {
+  const f = fixture();
+  const run = (file: string) =>
+    runSchemas(flags([file]), { root: f.root, log: quiet });
+  try {
+    f.write("value.ts", "export const value = 1 as const;");
+    f.write("inner.ts", 'export { value } from "./value.ts";');
+    f.write(
+      "unrelated.ts",
+      "// @yf-schema\nexport interface Unrelated { x: string; }",
+    );
+    f.write(
+      "barrel.ts",
+      'export * from "./inner.ts"; export * from "./unrelated.ts";',
+    );
+    f.write(
+      "shared.ts",
+      `// @yf-schema
+      import * as values from "./barrel.ts";
+      import type { Example } from "./example.ts";
+      export interface Shared { value: typeof values.value; owner?: Example; }`,
+    );
+    f.write(
+      "leaf.ts",
+      `// @yf-schema
+      import type { Example } from "./example.ts";
+      export interface Leaf extends Example { extra: string; }`,
+    );
+    const leaf = path.join(f.root, "src/leaf.schema.json");
+    expect(run("src/inner.ts")).toBe(0);
+    expect(existsSync(path.join(f.root, "src/unrelated.schema.json"))).toBe(
+      false,
+    );
+    const first = readFileSync(leaf, "utf8");
+    f.write("value.ts", "export const value = 2 as const;");
+    expect(run("src/value.ts")).toBe(0);
+    expect(readFileSync(leaf, "utf8")).not.toBe(first);
+    expect(
+      JSON.parse(readFileSync(f.schema, "utf8")).definitions.Shared.properties
+        .value.const,
+    ).toBe(2);
+  } finally {
+    f.cleanup();
+  }
+});
 
 test("generation failures preserve every output and create no JSON placeholders", () => {
   const f = fixture();
@@ -159,6 +276,12 @@ test("generation failures preserve every output and create no JSON placeholders"
     expect(runSchemas(flags(), options)).toBe(1);
     expect(readFileSync(f.schema, "utf8")).toBe(first);
     expect(existsSync(path.join(f.root, "src/broken.schema.json"))).toBe(false);
+    expect(runSchemas(flags(["src/example.ts"]), options)).toBe(1);
+    expect(readFileSync(f.schema, "utf8")).toBe(first);
+    expect(
+      runSchemas(flags(["--no-dependents", "src/example.ts"]), options),
+    ).toBe(0);
+    expect(readFileSync(f.schema, "utf8")).not.toBe(first);
     expect(runSchemas(flags(["missing.ts"]), options)).toBe(1);
     expect(runSchemas(flags(["example.json"]), options)).toBe(1);
   } finally {
@@ -285,6 +408,16 @@ test("shared compilation keeps same-named definitions local to their own schema"
 
 test("shared and isolated compilation both match all committed schemas byte for byte", () => {
   expect(runSchemas(flags(["--check"]), { log: quiet })).toBe(0);
+  const messages: string[] = [];
+  expect(
+    runSchemas(flags(["--check", "-v", "src/modules/quote.ts"]), {
+      log: (line) => messages.push(line.replaceAll("\\", "/")),
+    }),
+  ).toBe(0);
+  expect(messages).toEqual([
+    "* src/modules/options.schema.json: unchanged.",
+    "* src/modules/quote.schema.json: unchanged.",
+  ]);
   const config = path.resolve("scripts/schema-tsconfig.json");
   const sources = findSchemaSources(path.resolve("src"));
   expect(sources).toHaveLength(13);
@@ -295,7 +428,7 @@ test("shared and isolated compilation both match all committed schemas byte for 
   }
 }, 120000);
 
-test("real watch brackets initial, failed and repaired scans and closes on SIGTERM", async () => {
+async function checkWatch(selection: string[]) {
   const f = fixture();
   // Like quote.ts and options.ts, both the imported type and its consumer
   // own schemas. An edit should reach both in default watch mode.
@@ -311,7 +444,7 @@ test("real watch brackets initial, failed and repaired scans and closes on SIGTE
   const other = path.join(f.root, "src/other.schema.json");
   const child = spawn(
     "bun",
-    [path.resolve("scripts/schema-gen.ts"), "--watch"],
+    [path.resolve("scripts/schema-gen.ts"), "--watch", ...selection],
     {
       cwd: f.root,
       stdio: ["ignore", "pipe", "pipe"],
@@ -346,9 +479,10 @@ test("real watch brackets initial, failed and repaired scans and closes on SIGTE
       });
     await waitFor(() => scanEvents().includes("success"));
     expect(scanEvents()).toEqual(["start", "success"]);
+    expect(existsSync(other)).toBe(selection.length === 0);
     const initialSchema = readFileSync(f.schema, "utf8");
     const initialShared = readFileSync(shared, "utf8");
-    const otherTime = statSync(other).mtimeMs;
+    const otherTime = existsSync(other) ? statSync(other).mtimeMs : undefined;
     expect(
       JSON.parse(initialSchema).definitions.Shared.properties.value.type,
     ).toBe("string");
@@ -383,7 +517,32 @@ test("real watch brackets initial, failed and repaired scans and closes on SIGTE
     expect(JSON.parse(readFileSync(shared, "utf8")).definitions.Shared).toEqual(
       JSON.parse(readFileSync(f.schema, "utf8")).definitions.Shared,
     );
-    expect(statSync(other).mtimeMs).toBe(otherTime);
+    if (otherTime === undefined) expect(existsSync(other)).toBe(false);
+    else expect(statSync(other).mtimeMs).toBe(otherTime);
+    if (selection[0] === "src/shared.ts") {
+      const original = readFileSync(
+        path.join(f.root, "src/example.ts"),
+        "utf8",
+      );
+      f.write(
+        "example.ts",
+        "// @yf-schema\nexport interface Example { solo: string; }",
+      );
+      await waitFor(() => scanEvents().length >= 8);
+      const standalone = readFileSync(f.schema, "utf8");
+      expect(JSON.parse(standalone).definitions.Shared).toBeUndefined();
+      f.write(
+        "example.ts",
+        "// @yf-schema\nexport interface Example { solo: number; }",
+      );
+      await waitFor(() => scanEvents().length >= 10);
+      expect(readFileSync(f.schema, "utf8")).toBe(standalone);
+      f.write("example.ts", original);
+      await waitFor(() => scanEvents().length >= 12);
+      expect(
+        JSON.parse(readFileSync(f.schema, "utf8")).definitions.Shared,
+      ).toBeDefined();
+    }
     child.kill("SIGTERM");
     const [code, signal] = await exited;
     expect(code).toBe(0);
@@ -393,7 +552,15 @@ test("real watch brackets initial, failed and repaired scans and closes on SIGTE
     await exited;
     f.cleanup();
   }
-}, 30000);
+}
+
+for (const selection of [[], ["src/shared.ts"], ["src/example.ts"]]) {
+  test(
+    `real watch (${selection[0] ?? "all"}) recovers after failure and closes on SIGTERM`,
+    () => checkWatch(selection),
+    30000,
+  );
+}
 
 test("default scans reject empty inventories and orphan schemas without deleting them", () => {
   const f = fixture();

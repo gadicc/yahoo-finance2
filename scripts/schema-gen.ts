@@ -24,6 +24,7 @@ export interface SchemaFlags {
   check: boolean;
   watch: boolean;
   force: boolean;
+  dependents: boolean;
   verbose: boolean;
   help: boolean;
   files: string[];
@@ -34,6 +35,7 @@ export function parseSchemaArgs(args: string[]): SchemaFlags {
     check: false,
     watch: false,
     force: false,
+    dependents: true,
     verbose: false,
     help: false,
     files: [],
@@ -66,6 +68,11 @@ export function parseSchemaArgs(args: string[]): SchemaFlags {
   }
   if (flags.check && flags.watch) {
     throw new Error("--check cannot be combined with --watch");
+  }
+  if (!flags.dependents && (flags.force || !flags.files.length)) {
+    throw new Error(
+      "--no-dependents requires explicit paths and cannot be combined with --force",
+    );
   }
   return flags;
 }
@@ -166,7 +173,11 @@ export function generateSchema(
   );
 }
 
-function renderSchema(program: ts.Program, input: string): string {
+function renderSchema(
+  program: ts.Program,
+  input: string,
+  dependencies?: Set<string>,
+): string {
   const config = {
     path: input,
     type: "*",
@@ -179,9 +190,11 @@ function renderSchema(program: ts.Program, input: string): string {
   // "*" uses getRootFileNames(). Keep parsers and definition caches local
   // to this output while sharing the underlying program and type checker.
   const scoped = { ...program, getRootFileNames: () => [input] };
-  const schema = createSchemaGenerator(scoped, config).createSchema(
-    config.type,
-  );
+  const schema = createSchemaGenerator(
+    scoped,
+    config,
+    dependencies,
+  ).createSchema(config.type);
   return JSON.stringify(
     { $schema: schema.$schema, $comment: schemaComment, ...schema },
     null,
@@ -194,15 +207,48 @@ export interface SchemaRunOptions {
   log?: (message: string) => void;
 }
 
-/** Full regeneration is intentional: mtimes do not track imported type changes. */
+interface SchemaResult {
+  dependencies: Set<string>;
+  output: string;
+  content: string;
+  stale: boolean;
+}
+
+type DependencyGraph = Map<string, Set<string>>;
+
+function affectedSchemas(
+  requested: string[],
+  results: Map<string, SchemaResult>,
+  previous?: DependencyGraph,
+) {
+  const affected = new Set(requested);
+  // Set iteration visits additions once, including in cyclic graphs. Walk
+  // downstream freely, but cross upstream only when its output needs repair.
+  for (const file of affected) {
+    for (const [consumer, result] of results) {
+      // Refresh a former consumer once when an edit removes an import.
+      if (result.dependencies.has(file) || previous?.get(consumer)?.has(file)) {
+        affected.add(consumer);
+      }
+    }
+    for (const dependency of results.get(file)?.dependencies ?? []) {
+      if (results.get(dependency)?.stale) affected.add(dependency);
+    }
+  }
+  return affected;
+}
+
+/** Rebuild the graph from current types and output bytes, never mtimes. */
 export function runSchemas(
   flags: SchemaFlags,
   options: SchemaRunOptions = {},
+  previous?: DependencyGraph,
 ): number {
   const root = path.resolve(options.root ?? process.cwd());
   const log = options.log ?? console.log;
   const discovered = findSchemaSources(path.join(root, "src"));
-  if (!flags.files.length) {
+  const full = !flags.files.length || flags.force;
+  if (full) {
     const orphans = findSchemaOutputs(path.join(root, "src")).filter(
       (output) =>
         !discovered.includes(output.replace(/\.schema\.json$/, ".ts")),
@@ -220,32 +266,35 @@ export function runSchemas(
       return 1;
     }
   }
-  const selected = flags.files.length
-    ? flags.files.map((file) => path.resolve(root, file))
-    : discovered;
-  const sources = [...new Set(selected)].sort();
-  const generatedOutputs = new Set(
-    [...discovered, ...sources].map((file) =>
-      file.replace(/\.ts$/, ".schema.json"),
-    ),
-  );
+  const requested = flags.files.map((file) => path.resolve(root, file));
+  const scoped = !full && flags.dependents;
   const changes: { output: string; content: string }[] = [];
+  const results = new Map<string, SchemaResult>();
   try {
-    const inputs = sources.filter((file) => {
+    const sources = new Set(flags.dependents ? discovered : []);
+    for (const file of requested) {
       if (!file.endsWith(".ts")) {
         throw new Error(`Expected a .ts source: ${file}`);
       }
-      const source = readFileSync(file, "utf8");
-      if (!/@yf-schema/.test(source)) {
-        log(
-          `* ${path.relative(root, file)}: no @yf-schema marker; skipped. Run bun run schema without paths to include all consumers.`,
-        );
-        return false;
+      if (/@yf-schema/.test(readFileSync(file, "utf8"))) {
+        sources.add(file);
+      } else if (!flags.dependents) {
+        log(`* ${path.relative(root, file)}: no @yf-schema marker; skipped.`);
       }
-      assertDateContracts(path.relative(root, file), source);
-      return true;
-    });
+    }
+    const inputs = [...sources].sort();
     if (!inputs.length) return 0;
+    const generatedOutputs = new Set(
+      [...discovered, ...inputs].map((file) =>
+        file.replace(/\.ts$/, ".schema.json"),
+      ),
+    );
+    for (const file of inputs) {
+      assertDateContracts(
+        path.relative(root, file),
+        readFileSync(file, "utf8"),
+      );
+    }
     const program = compileSchemas(
       inputs,
       path.join(root, "scripts/schema-tsconfig.json"),
@@ -253,8 +302,28 @@ export function runSchemas(
     );
     for (const file of inputs) {
       const output = file.replace(/\.ts$/, ".schema.json");
-      const content = renderSchema(program, file);
-      if (!existsSync(output) || readFileSync(output, "utf8") !== content) {
+      const dependencies = new Set<string>();
+      const content = renderSchema(
+        program,
+        file,
+        scoped ? dependencies : undefined,
+      );
+      const stale =
+        !existsSync(output) || readFileSync(output, "utf8") !== content;
+      results.set(file, { output, content, dependencies, stale });
+    }
+    const selected = scoped
+      ? affectedSchemas(requested, results, previous)
+      : sources;
+    for (const [file, { output, content, stale }] of results) {
+      if (!selected.has(file)) {
+        if (stale)
+          log(
+            `* ${path.relative(root, output)}: stale outside selection. Use \`bun run schema\` to refresh all.`,
+          );
+        continue;
+      }
+      if (stale) {
         changes.push({ output, content });
         log(
           `* ${path.relative(root, output)}: ${
@@ -291,6 +360,11 @@ export function runSchemas(
     return 1;
   } finally {
     for (const { temporary } of staged) rmSync(temporary, { force: true });
+  }
+  if (previous && scoped) {
+    previous.clear();
+    for (const [file, result] of results)
+      previous.set(file, result.dependencies);
   }
   return 0;
 }
@@ -337,12 +411,13 @@ export function createSchemaScheduler(
 
 export const schemaUsage = `Usage: bun run schema [options] [files...]
   -h, --help     Show this help
-  -c, --check    Compare full regeneration without writing files
+  -c, --check    Compare selected schemas without writing files
   -w, --watch    Regenerate on source/config changes until interrupted
-  -f, --force    Accepted for compatibility; every run checks imported types
+  -f, --force    Check all schemas even with explicit paths
+  --no-dependents  Limit generation to explicitly listed schemas
   -v, --verbose Report unchanged files too
-Explicit paths select only those schemas, including in watch mode.
-Omit paths to include all consumers. Unchanged outputs retain their timestamps.
+Explicit paths include consumers and stale upstream schemas, also in watch mode.
+Omit paths to check all schemas. Unchanged outputs retain their timestamps.
 `;
 
 export function schemaMain(
@@ -364,11 +439,12 @@ export function schemaMain(
   try {
     if (!flags.watch) return runSchemas(flags, options);
     const root = path.resolve(options.root ?? process.cwd());
+    const previous: DependencyGraph = new Map();
     // Open watchers before initial generation, so startup edits are not lost.
     const scheduler = createSchemaScheduler(
       async () => {
         log("Schema scan started.");
-        const code = runSchemas(flags, options);
+        const code = runSchemas(flags, options, previous);
         log(
           code
             ? "Schema generation failed; still watching."

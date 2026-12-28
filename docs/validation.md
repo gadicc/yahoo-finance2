@@ -278,9 +278,8 @@ export interface TopHoldings {
 Now let's test our fix.
 
 1. Run `bun run schema src/modules/quoteSummary-iface.ts` to rebuild the
-   schema. Explicit filenames force regeneration. Include any files that import
-   changed types, or use `bun run schema --force`: the timestamp check does
-   not track imported type dependencies.
+   schema and its consumers. The generator uses current imported types even
+   when the consuming files have unchanged timestamps.
 
 1. Re-run `bun run test:replay` and make sure the test now passes.
 

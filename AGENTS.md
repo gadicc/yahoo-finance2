@@ -105,10 +105,10 @@ must not recache. Preserve fixture bytes and modes unless capture is authorized.
   record representative filenames in the change description.
 - Edit TypeScript interfaces, then regenerate every affected schema **before**
   retrying tests. Every selected generation run compiles current imported types;
-  there is no source/output timestamp shortcut. Explicit file arguments select
-  consumers, e.g. `bun run schema src/modules/quote.ts src/modules/options.ts`;
-  plain `bun run schema` regenerates all schemas. `--force` remains accepted for
-  command compatibility. Also test consumers of shared schemas, such as
+  there is no source/output timestamp shortcut. Explicit paths include consumers
+  and stale upstream schemas. For example, `bun run schema src/modules/quote.ts`
+  also updates options. Use `--no-dependents` for exact paths. Plain
+  `bun run schema` or `--force` covers all schemas. Test consumers too, such as
   historical after chart changes.
 - Automated fixture repair is limited to interfaces, additions of observed
   strings to existing nongeneric string-literal-union aliases, and generated
