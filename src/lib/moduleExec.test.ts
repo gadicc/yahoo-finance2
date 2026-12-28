@@ -9,7 +9,9 @@ import { spy } from "../../tests/helpers/mock.ts";
 
 import search from "../modules/search.ts";
 import chart from "../modules/chart.ts";
-import { InvalidOptionsError } from "./errors.ts";
+import { YahooFinance as Client } from "../createYahooFinance.ts";
+import { FailedYahooValidationError, InvalidOptionsError } from "./errors.ts";
+import type { JSONSchema } from "./validate/index.ts";
 
 const YahooFinance = createTestYahooFinance({ modules: { search, chart } });
 const yf = new YahooFinance({ validation: { logErrors: false } });
@@ -105,6 +107,52 @@ describe("moduleExec", () => {
   });
 
   describe("result validation", () => {
+    it("keeps strict result checks out of shared schemas and query validation", async () => {
+      const definitions = {
+        QueryOptions: {
+          type: "object",
+          properties: { filter: { $ref: "#/definitions/Row" } },
+        },
+        Response: {
+          type: "object",
+          properties: { row: { $ref: "#/definitions/Row" } },
+        },
+        Row: { type: "object", additionalProperties: {} },
+      } satisfies NonNullable<JSONSchema["definitions"]>;
+      const request = {
+        moduleName: "example",
+        query: {
+          url: "https://example.invalid",
+          definitions,
+          schemaKey: "#/definitions/QueryOptions",
+          defaults: {},
+          overrides: {},
+          needsCrumb: false,
+        },
+        result: { definitions, schemaKey: "#/definitions/Response" },
+      };
+      const normal = new Client({ validation: { logOptionsErrors: false } });
+      const strict = new Client({
+        validation: { allowAdditionalProps: false, logErrors: false },
+      });
+      const data = { row: { extra: 1 } };
+      normal._fetch = strict._fetch = async () => data;
+      const withFilter = {
+        ...request,
+        query: { ...request.query, overrides: { filter: data.row } },
+      };
+      await expect(normal._moduleExec(withFilter)).resolves.toEqual(data);
+      await expect(strict._moduleExec(request)).rejects.toThrow(
+        FailedYahooValidationError,
+      );
+      await expect(normal._moduleExec(withFilter)).resolves.toEqual(data);
+      await expect(strict._moduleExec(withFilter)).rejects.toThrow(
+        FailedYahooValidationError,
+      );
+      expect(definitions.Row.additionalProperties).toEqual({});
+      expect(definitions.Response).not.toHaveProperty("additionalProperties");
+    });
+
     it("throws on unexpected input", async (t, onFinish) => {
       const devel = { id: "search-badResult.fake", t, onFinish };
       await expect(yf.search("AAPL", {}, { devel })).rejects.toThrow(

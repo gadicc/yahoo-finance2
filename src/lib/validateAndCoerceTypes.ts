@@ -37,39 +37,32 @@ export interface ValidateParams {
   versionCheck: boolean;
 }
 
-const doneAlready = new Map();
+type Definitions = NonNullable<JSONSchema["definitions"]>;
+const strictDefinitions = new WeakMap<Definitions, Definitions>();
 
-function disallowAdditionalProps(
-  definitions: Record<string, unknown>,
-  show = false,
-) {
-  if (doneAlready.has(definitions)) return;
-  doneAlready.set(definitions, true);
+/** Modules share imported definitions between clients and sometimes with query validation. */
+export function strictResultDefinitions(definitions: Definitions): Definitions {
+  const cached = strictDefinitions.get(definitions);
+  if (cached) return cached;
 
-  const disallowed = new Set();
-  for (const key of Object.keys(definitions)) {
-    if (key.match(/Options$/)) {
+  const strict = { ...definitions };
+  for (const [key, def] of Object.entries(definitions)) {
+    if (
+      key.endsWith("Options") ||
+      typeof def !== "object" ||
+      def.type !== "object"
+    )
       continue;
-    }
-
-    const def = definitions[key] as JSONSchema;
-    if (def.type === "object") {
-      if (
-        def.additionalProperties === undefined ||
-        (typeof def.additionalProperties === "object" &&
-          Object.keys(def.additionalProperties).length === 0)
-      ) {
-        def.additionalProperties = false;
-        disallowed.add(key);
-      }
+    const extra = def.additionalProperties;
+    if (
+      extra === undefined ||
+      (typeof extra === "object" && Object.keys(extra).length === 0)
+    ) {
+      strict[key] = { ...def, additionalProperties: false };
     }
   }
-  /* istanbul ignore next */
-  if (show) {
-    console.log(
-      "Disallowed additional props in " + Array.from(disallowed).join(", "),
-    );
-  }
+  strictDefinitions.set(definitions, strict);
+  return strict;
 }
 
 function aggregateErrors(inputErrors: ValidationError[]) {
@@ -301,5 +294,4 @@ The "Help Fix Validation Errors" section also explains how to contribute a schem
   }
 }
 
-export { disallowAdditionalProps };
 export default validate;

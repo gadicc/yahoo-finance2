@@ -3,11 +3,33 @@ import { stub } from "../../tests/helpers/mock.ts";
 import pkg from "../../deno.json" with { type: "json" };
 import { _clearCache } from "./versions.ts";
 
-import validateAndCoerceTypes from "./validateAndCoerceTypes.ts";
+import validateAndCoerceTypes, {
+  strictResultDefinitions,
+} from "./validateAndCoerceTypes.ts";
 import type { ValidateParams } from "./validateAndCoerceTypes.ts";
 import { InvalidOptionsError } from "./errors.ts";
 import type { FailedYahooValidationError } from "./errors.ts";
 import type { JSONSchema } from "./validate/index.ts";
+
+it("only tightens open result definitions, even with frozen shared schemas", () => {
+  const inline = { type: "object" } as const;
+  const shared = Object.freeze({
+    Row: Object.freeze({ type: "object", properties: { inline } }),
+    QueryOptions: { type: "object" },
+    Dictionary: { type: "object", additionalProperties: { type: "number" } },
+    Open: { type: "object", additionalProperties: true },
+  } satisfies NonNullable<JSONSchema["definitions"]>);
+  const strict = strictResultDefinitions(shared);
+  expect(strictResultDefinitions(shared)).toBe(strict);
+  expect(strict.Row).toEqual({
+    type: "object",
+    properties: { inline },
+    additionalProperties: false,
+  });
+  expect(strict.QueryOptions).toBe(shared.QueryOptions);
+  expect(strict.Dictionary).toBe(shared.Dictionary);
+  expect(strict.Open).toBe(shared.Open);
+});
 
 const schema: JSONSchema = {
   $id: "testSchema",

@@ -2,7 +2,7 @@
  * @module moduleExec
  */
 import validateAndCoerceTypes, {
-  disallowAdditionalProps,
+  strictResultDefinitions,
 } from "./validateAndCoerceTypes.ts";
 import type { JSONSchema } from "./validate/index.ts";
 import type { ModuleOptions } from "./moduleCommon.ts";
@@ -149,11 +149,6 @@ async function moduleExec(
     }
   }
 
-  // TODO XXX, allow this to be reversed
-  if (this._opts.validation?.allowAdditionalProps === false) {
-    disallowAdditionalProps(resultOpts.definitions as Record<string, unknown>);
-  }
-
   const validateOptions =
     !moduleOpts ||
     moduleOpts.validateOptions === undefined ||
@@ -239,7 +234,10 @@ async function moduleExec(
       source: moduleName,
       type: "result",
       object: result,
-      definitions: resultOpts.definitions,
+      definitions:
+        validationOpts.allowAdditionalProps === false
+          ? strictResultDefinitions(resultOpts.definitions)
+          : resultOpts.definitions,
       schemaOrSchemaKey: resultOpts.schemaKey,
       options: validationOpts,
       logger: this._opts.logger,

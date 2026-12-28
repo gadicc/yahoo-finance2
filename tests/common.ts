@@ -136,7 +136,7 @@ export function fetchDevel(options: FetchDevelOptions = {}) {
 
 /**
  * Like `createYahooFinance` but with some common settings for testing,
- * e.g. `disallowAdditionalProps`
+ * e.g. strict result validation (`allowAdditionalProps: false`)
  * @param opts
  * @returns
  */
