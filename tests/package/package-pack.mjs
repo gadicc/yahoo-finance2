@@ -50,13 +50,10 @@ for (const file of packed.files) {
   assert(!file.path.endsWith(".ts") || file.path.endsWith(".d.ts"), file.path);
 }
 assert(!files.includes(".yahoo-finance2-build.json"));
+const schemas = files.filter((file) => file.endsWith(".schema.json"));
+assert.equal(schemas.length, 13);
+assert(schemas.every((file) => file.startsWith("esm/src/")));
 for (const format of ["esm", "script"]) {
-  assert.equal(
-    files.filter(
-      (file) => file.startsWith(format + "/") && file.endsWith(".schema.json"),
-    ).length,
-    13,
-  );
   assert(files.includes(format + "/deno.json"));
   assert(files.includes(format + "/package.json"));
 }
@@ -87,7 +84,7 @@ console.log(
     entryCount: packed.entryCount,
     unpackedSize: packed.unpackedSize,
     sha256,
-    schemas: 26,
+    schemas: schemas.length,
     bundled: packed.bundled,
   }),
 );

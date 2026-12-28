@@ -20,7 +20,9 @@ import/require and corresponding declaration conditions. ESM lives in `npm/esm/`
 CJS in `npm/script/`; CommonJS retains `require("yahoo-finance2").default`.
 Relative module references become `.js` using AST-aware transforms, while ordinary
 strings stay unchanged. JSON import attributes remain in ESM and are removed for
-CJS. Every committed schema is copied into both formats. Executables are ESM only.
+CJS. Each committed schema is packaged once under `esm/src/`. CommonJS uses
+relative paths to those same JSON files. Other JSON imports remain local to
+each format. Executables are ESM only.
 
 The root manifest stays private. Public npm ranges come from the retained
 production mappings, with Node >=22.0.0 and Bun >=1.4.3 engines. Runtime dependencies

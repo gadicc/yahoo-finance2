@@ -107,6 +107,8 @@ test("npm build rejects unsafe destinations before touching their contents", () 
 
 test("npm import rewriting covers JS and declaration references while preserving plain strings", () => {
   const input = `import data from "./data.json" with { type: "json" };
+import schema from "../modules/quote.schema.json" with { type: "json" };
+export const schemaPath = "./leave.schema.json";
 import type { A } from "./a.ts";
 export { A } from "./a.ts";
 export type B = import("../b.ts").B;
@@ -114,7 +116,7 @@ export type C = typeof import("../c.ts");
 export const lazy = () => import("./lazy.ts");
 export const text = "./leave.ts";`;
   const source = ts.createSourceFile(
-    "example.ts",
+    path.join(repository, "src/other/example.ts"),
     input,
     ts.ScriptTarget.Latest,
     true,
@@ -126,6 +128,13 @@ export const text = "./leave.ts";`;
       for (const specifier of ["./a.js", "../b.js", "../c.js", "./lazy.js"])
         expect(text).toContain(specifier);
       expect(text).toContain('"./leave.ts"');
+      expect(text).toContain('"./leave.schema.json"');
+      expect(text).toContain('from "./data.json"');
+      expect(text).toContain(
+        commonJS
+          ? 'from "../../../esm/src/modules/quote.schema.json"'
+          : 'from "../modules/quote.schema.json"',
+      );
       expect(text.includes('with { type: "json" }')).toBe(!commonJS);
     } finally {
       result.dispose();
@@ -285,12 +294,19 @@ void reverse;`;
           expect(existsSync(path.join(first, target))).toBe(true);
       }
     }
-    for (const format of ["esm", "script"]) {
+    const schemas = files(first).filter((file) =>
+      file.endsWith(".schema.json"),
+    );
+    expect(schemas).toHaveLength(13);
+    for (const file of schemas) {
+      const source = path.relative(path.join(first, "esm"), file);
+      expect(source.startsWith("src" + path.sep)).toBe(true);
       expect(
-        files(path.join(first, format)).filter((file) =>
-          file.endsWith(".schema.json"),
-        ),
-      ).toHaveLength(13);
+        readFileSync(file).equals(readFileSync(path.join(repository, source))),
+      ).toBe(true);
+    }
+    for (const format of ["esm", "script"]) {
+      const referenced = new Set<string>();
       expect(
         JSON.parse(readFileSync(path.join(first, format, "deno.json"), "utf8")),
       ).toEqual({ name: source.name, version: pkg.version });
@@ -302,8 +318,15 @@ void reverse;`;
           .importedFiles) {
           expect(reference.fileName).not.toMatch(/\.ts$/);
           expect(reference.fileName).not.toMatch(/^(?:jsr:|npm:|@deno\/)/);
+          if (reference.fileName.endsWith(".schema.json")) {
+            expect(reference.fileName).not.toContain("\\");
+            referenced.add(
+              path.resolve(path.dirname(file), reference.fileName),
+            );
+          }
         }
       }
+      expect(referenced).toEqual(new Set(schemas));
     }
     for (const file of [...new Set(Object.values(pkg.bin))] as string[]) {
       expect(
@@ -565,6 +588,17 @@ test("compiler inputs reject imported JSON/source/schema links and escapes while
     expect(built.status).toBe(0);
     expect(built.stderr).toBe("");
     const output = path.join(clone, "npm");
+    expect(existsSync(path.join(output, "esm/src/unused.schema.json"))).toBe(
+      true,
+    );
+    expect(existsSync(path.join(output, "script/src/unused.schema.json"))).toBe(
+      false,
+    );
+    for (const format of ["esm", "script"]) {
+      expect(existsSync(path.join(output, format, "src/payload.json"))).toBe(
+        true,
+      );
+    }
     const baseline = digest(output);
     const refuses = (message: string) => {
       const result = run();

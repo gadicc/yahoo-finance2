@@ -242,20 +242,36 @@ export function compilerHost(options: ts.CompilerOptions): {
   };
 }
 
-function moduleSpecifier(value: ts.Expression): ts.Expression {
-  return ts.isStringLiteral(value) &&
-    /^\.\.?\//.test(value.text) &&
-    value.text.endsWith(".ts")
-    ? ts.factory.createStringLiteral(value.text.slice(0, -3) + ".js")
-    : value;
-}
-
 /** Shared by JS and declarations; change module references, never arbitrary strings. */
 export function rewriteModules(
   commonJS: boolean,
   declarations = false,
 ): ts.TransformerFactory<ts.SourceFile> {
-  return (context) => {
+  return (context) => (source) => {
+    const directory = path.dirname(path.resolve(repository, source.fileName));
+    function moduleSpecifier(value: ts.Expression): ts.Expression {
+      if (!ts.isStringLiteral(value) || !/^\.\.?\//.test(value.text))
+        return value;
+      if (value.text.endsWith(".ts")) {
+        return ts.factory.createStringLiteral(value.text.slice(0, -3) + ".js");
+      }
+      // Both formats use the same schema bytes at the existing ESM path.
+      // Resolve from the importing file, including nested and sibling modules.
+      if (commonJS && value.text.endsWith(".schema.json")) {
+        const target = path.resolve(directory, value.text);
+        if (inside(target, path.join(repository, "src"))) {
+          const from = path.join(
+            "script",
+            path.relative(repository, directory),
+          );
+          const to = path.join("esm", path.relative(repository, target));
+          return ts.factory.createStringLiteral(
+            path.relative(from, to).split(path.sep).join("/"),
+          );
+        }
+      }
+      return value;
+    }
     const visit: ts.Visitor = (node) => {
       if (ts.isImportDeclaration(node)) {
         // SDK 1.32's extensionless types map selects ESM even for require.
@@ -321,7 +337,7 @@ export function rewriteModules(
       }
       return ts.visitEachChild(node, visit, context);
     };
-    return (source) => ts.visitNode(source, visit) as ts.SourceFile;
+    return ts.visitNode(source, visit) as ts.SourceFile;
   };
 }
 
@@ -511,7 +527,17 @@ export function buildNpm(options: BuildOptions = {}): string {
         ? ts.createProgram(roots, formatOptions, inputs.host)
         : program;
       inputs.audit(instance);
-      const result = instance.emit(undefined, undefined, undefined, undefined, {
+      // resolveJsonModule normally copies imported JSON into each output tree.
+      // Copy the complete schema inventory once below, including unused files.
+      const writeFile: ts.WriteFileCallback = (file, ...args) => {
+        if (
+          file.endsWith(".schema.json") &&
+          inside(path.resolve(file), path.join(formatOptions.outDir, "src"))
+        )
+          return;
+        inputs.host.writeFile(file, ...args);
+      };
+      const result = instance.emit(undefined, writeFile, undefined, undefined, {
         before: [rewriteModules(commonJS)],
         afterDeclarations: [
           rewriteModules(commonJS, true) as ts.TransformerFactory<
@@ -529,12 +555,12 @@ export function buildNpm(options: BuildOptions = {}): string {
         name: sourceMetadata.name,
         version,
       });
-      for (const file of schemaFiles(path.join(repository, "src"))) {
-        copyTree(
-          file,
-          path.join(staging, format, path.relative(repository, file)),
-        );
-      }
+    }
+    for (const file of schemaFiles(path.join(repository, "src"))) {
+      copyTree(
+        file,
+        path.join(staging, "esm", path.relative(repository, file)),
+      );
     }
     const exports = Object.fromEntries(
       publicEntries.map(([name, source]) => {
