@@ -63,7 +63,9 @@ bun run test:serial -- src/modules/quote.test.ts src/modules/options.test.ts
 ```
 
 This includes options because it uses the quote type. Explicit paths also
-refresh stale upstream schemas. Plain `bun run schema` regenerates all schemas.
+refresh stale upstream schemas. Use `--no-deps` to limit outputs to listed files.
+Plain `bun run schema` regenerates all schemas in memory. Only changed or
+missing files are written, even with `--force`. The same rules apply in watch mode.
 Regenerate before retesting, inspect generated diffs, then run the complete gate.
 Never recache as verification. API docs use `bun run docs:gen`, `docs:lint` and
 `docs:watch`; `docs:open` explicitly invokes a platform opener. New diagnostics

@@ -53,12 +53,13 @@ linked or unowned cache contents fail without adoption or automatic deletion.
 Negative controls use disposable projects and must detect actual type errors.
 Compiler diagnostics and invalid strict configuration fail the check.
 
-Interfaces marked `@yf-schema` own runtime validation. Use `bun run schema` or
-`bun run schema --watch` to check all schemas against current imported types.
-Only changed outputs are written. For example, editing a quote type used by
-options updates both schemas automatically. No `-f` or `--force` is needed.
+Interfaces marked `@yf-schema` own runtime validation. Without paths,
+`bun run schema` regenerates all schemas in memory using current imported
+types. It compares contents and writes only changed or missing files. Source
+and output timestamps never determine which schemas to regenerate.
 
-Explicit paths select outputs by type dependency, including in watch mode.
+Explicit paths select consumers and stale or missing upstream schemas.
+`--watch` repeats the same selection on source or config changes.
 When the selection expands, the CLI names the related files and explains why.
 Use `--verbose` for the full list. Watch repeats the hint only when the
 selection changes.
@@ -69,10 +70,11 @@ selection changes.
 - `bun run schema --watch src/modules/options.ts` refreshes a missing or stale
   quote schema and its consumers too. Editing only options leaves siblings
   of an unchanged quote schema alone.
-- `--no-dependents` compiles just the listed roots with their imports and
+- `--no-deps` compiles just the listed roots with their imports and
   updates only the listed schemas. Use this when another root is broken.
-- `--force` includes all roots even with explicit paths. It cannot be combined
-  with `--no-dependents`.
+- `-f` or `--force` includes all schemas even with explicit paths. Without
+  paths it has no additional effect. It preserves unchanged files and cannot
+  be combined with `--no-deps`.
 
 Each default scan shares one TypeScript program across all marked sources and
 generates every candidate in memory. This lets the generator compare current

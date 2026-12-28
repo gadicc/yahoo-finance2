@@ -24,7 +24,7 @@ export interface SchemaFlags {
   check: boolean;
   watch: boolean;
   force: boolean;
-  dependents: boolean;
+  deps: boolean;
   verbose: boolean;
   help: boolean;
   files: string[];
@@ -35,7 +35,7 @@ export function parseSchemaArgs(args: string[]): SchemaFlags {
     check: false,
     watch: false,
     force: false,
-    dependents: true,
+    deps: true,
     verbose: false,
     help: false,
     files: [],
@@ -69,9 +69,9 @@ export function parseSchemaArgs(args: string[]): SchemaFlags {
   if (flags.check && flags.watch) {
     throw new Error("--check cannot be combined with --watch");
   }
-  if (!flags.dependents && (flags.force || !flags.files.length)) {
+  if (!flags.deps && (flags.force || !flags.files.length)) {
     throw new Error(
-      "--no-dependents requires explicit paths and cannot be combined with --force",
+      "--no-deps requires explicit paths and cannot be combined with --force",
     );
   }
   return flags;
@@ -270,7 +270,7 @@ function selectionHint(
   if (flags.watch) args.push("--watch");
   if (flags.check) args.push("--check");
   if (flags.verbose) args.push("--verbose");
-  args.push("--no-dependents");
+  args.push("--no-deps");
   if (flags.files.some((file) => file.startsWith("-"))) args.push("--");
   for (const file of flags.files) {
     args.push(
@@ -331,18 +331,18 @@ export function runSchemas(
     }
   }
   const requested = flags.files.map((file) => path.resolve(root, file));
-  const scoped = !full && flags.dependents;
+  const scoped = !full && flags.deps;
   const changes: { output: string; content: string }[] = [];
   const results = new Map<string, SchemaResult>();
   try {
-    const sources = new Set(flags.dependents ? discovered : []);
+    const sources = new Set(flags.deps ? discovered : []);
     for (const file of requested) {
       if (!file.endsWith(".ts")) {
         throw new Error(`Expected a .ts source: ${file}`);
       }
       if (/@yf-schema/.test(readFileSync(file, "utf8"))) {
         sources.add(file);
-      } else if (!flags.dependents) {
+      } else if (!flags.deps) {
         log(`* ${path.relative(root, file)}: no @yf-schema marker; skipped.`);
       }
     }
@@ -482,12 +482,14 @@ export function createSchemaScheduler(
 export const schemaUsage = `Usage: bun run schema [options] [files...]
   -h, --help     Show this help
   -c, --check    Compare selected schemas without writing files
-  -w, --watch    Regenerate on source/config changes until interrupted
-  -f, --force    Check all schemas even with explicit paths
-  --no-dependents  Limit generation to explicitly listed schemas
-  -v, --verbose Report unchanged files too
-Explicit paths include consumers and stale upstream schemas, also in watch mode.
-Omit paths to check all schemas. Unchanged outputs retain their timestamps.
+  -w, --watch    Repeat the same selection on source or config changes
+  -f, --force    Include all schemas even when paths are given
+      --no-deps  Limit outputs to listed files while still reading their imports
+  -v, --verbose  Report unchanged files and list all related paths
+
+Without paths, regenerate all schemas. Explicit paths also select consumers
+and stale or missing upstream schemas, with or without --watch.
+Only changed or missing files are written, even with --force.
 `;
 
 export function schemaMain(

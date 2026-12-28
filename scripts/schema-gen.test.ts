@@ -68,8 +68,8 @@ test("schema CLI flags and errors have predictable exit codes", () => {
   expect(() => flags(["--unknown"])).toThrow("Unknown option");
   expect(() => flags(["--constructor"])).toThrow("Unknown option");
   expect(() => flags(["--check", "--watch"])).toThrow("cannot be combined");
-  expect(() => flags(["--no-dependents"])).toThrow("requires explicit paths");
-  expect(() => flags(["--no-dependents", "-f", "src/example.ts"])).toThrow(
+  expect(() => flags(["--no-deps"])).toThrow("requires explicit paths");
+  expect(() => flags(["--no-deps", "-f", "src/example.ts"])).toThrow(
     "cannot be combined",
   );
   expect(schemaMain(["--help"], { root: "/missing", log: quiet })).toBe(0);
@@ -119,7 +119,7 @@ test("schema check is read-only and detects imported changes regardless of times
     expect(statSync(f.schema).mtimeMs).toBe(initialTime);
     const messages: string[] = [];
     expect(
-      runSchemas(flags(["--no-dependents", "src/shared.ts"]), {
+      runSchemas(flags(["--no-deps", "src/shared.ts"]), {
         root: f.root,
         log: (line) => messages.push(line),
       }),
@@ -181,7 +181,7 @@ test("explicit schemas include stale upstreams and their consumers, leaving unre
     change("number");
     expect(run("--check", "src/example.ts")).toBe(1);
     expect(readFileSync(shared, "utf8")).toBe(first);
-    expect(run("--no-dependents", "src/example.ts")).toBe(0);
+    expect(run("--no-deps", "src/example.ts")).toBe(0);
     expect(readFileSync(shared, "utf8")).toBe(first);
     expect(readFileSync(sibling, "utf8")).toBe(initialSibling);
     // The consumer is current, but its upstream is stale.
@@ -278,9 +278,7 @@ test("generation failures preserve every output and create no JSON placeholders"
     expect(existsSync(path.join(f.root, "src/broken.schema.json"))).toBe(false);
     expect(runSchemas(flags(["src/example.ts"]), options)).toBe(1);
     expect(readFileSync(f.schema, "utf8")).toBe(first);
-    expect(
-      runSchemas(flags(["--no-dependents", "src/example.ts"]), options),
-    ).toBe(0);
+    expect(runSchemas(flags(["--no-deps", "src/example.ts"]), options)).toBe(0);
     expect(readFileSync(f.schema, "utf8")).not.toBe(first);
     expect(runSchemas(flags(["missing.ts"]), options)).toBe(1);
     expect(runSchemas(flags(["example.json"]), options)).toBe(1);
@@ -417,7 +415,7 @@ test("shared and isolated compilation both match all committed schemas byte for 
   expect(messages).toEqual([
     "Also checking src/modules/options.ts because its schema uses types from the requested file.\n" +
       "To limit schema outputs to the requested files, run\n" +
-      "  bun run schema --check --verbose --no-dependents src/modules/quote.ts",
+      "  bun run schema --check --verbose --no-deps src/modules/quote.ts",
     "* src/modules/options.schema.json: unchanged.",
     "* src/modules/quote.schema.json: unchanged.",
   ]);
@@ -457,15 +455,13 @@ test("explicit schema hints summarize extra files and preserve the command argum
         export interface ${name} { data: Data; }`,
       );
     }
-    expect(run()).not.toContain("--no-dependents");
+    expect(run()).not.toContain("--no-deps");
     const hint = run(file);
     expect(hint).toContain("Also including");
     expect(hint).toContain("and 1 more because the schemas share types.");
-    expect(hint).toContain(
-      "bun run schema --no-dependents 'src/shared types.ts'",
-    );
+    expect(hint).toContain("bun run schema --no-deps 'src/shared types.ts'");
     expect(run("-v", file)).toContain(path.join("src", "D.ts"));
-    expect(run("--no-dependents", file)).toBe("");
+    expect(run("--no-deps", file)).toBe("");
     expect(run("--force", file)).toBe("");
     expect(run("src/shared.ts")).toContain("Only files marked @yf-schema");
   } finally {
@@ -524,7 +520,7 @@ async function checkWatch(selection: string[]) {
       });
     await waitFor(() => scanEvents().includes("success"));
     expect(scanEvents()).toEqual(["start", "success"]);
-    const hint = "bun run schema --watch --no-dependents";
+    const hint = "bun run schema --watch --no-deps";
     if (selection.length) {
       const consumer = selection[0] === "src/example.ts";
       expect(output).toContain(
